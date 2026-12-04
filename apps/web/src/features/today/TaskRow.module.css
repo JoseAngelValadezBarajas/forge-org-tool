@@ -74,7 +74,7 @@
 }
 
 .selected {
-  background: var(--forge-surface-selected);
+  background: var(--app-surface-selected);
 }
 
 @media (max-width: 720px) {

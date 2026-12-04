@@ -20,6 +20,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 14px;
+  padding-inline-end: 12px;
   border: 1px solid var(--forge-border);
   border-radius: 9px;
   background: var(--forge-surface);
@@ -32,9 +33,6 @@
   /* Fields are outlined on the surface, not filled, as in the frames. */
   --cf-v2-surface-container: transparent;
   --cf-v2-surface-container-hover: var(--forge-surface-raised);
-  --cf-v2-form-field-gap: 5px;
-  --cf-v2-form-field-label-font-size: 11px;
-  --cf-v2-form-field-label-font-weight: 500;
   --cf-v2-field-radius: 7px;
   --cf-v2-field-padding: 11px;
   --cf-v2-field-font-size-md: 13px;
@@ -42,19 +40,36 @@
   --cf-v2-textarea-padding-block: 12px;
   --cf-v2-textarea-line-height: normal;
 }
-.field label {
+.formField[class] {
+  gap: 5px;
+}
+.formField label[class] {
   color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1818;
 }
 .field input,
 .field textarea,
 .field select {
   color: var(--forge-text);
 }
-/* Figma 394:465: project and date are 40 px select boxes with a 13 px chevron. */
 .selectField {
+  position: relative;
   --cf-v2-field-height-md: 40px;
   --cf-v2-field-padding: 10px;
-  --cf-v2-select-icon-size: 13px;
+}
+/* The public className styles the SelectV2 root. Its decorative SVG yields to the frame icon. */
+.select > svg[aria-hidden='true'] {
+  display: none;
+}
+.chevron {
+  position: absolute;
+  inset-inline-end: 11px;
+  inset-block-start: calc(1.1818em + 18.5px);
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  pointer-events: none;
 }
 .context {
   display: grid;
@@ -66,6 +81,7 @@
   align-items: center;
   gap: 8px;
   min-height: 42px;
+  flex-wrap: wrap;
 }
 .destination {
   flex: 1 1 auto;
@@ -89,6 +105,16 @@
 }
 .cancel[class]:hover:not(:disabled) {
   background: var(--forge-surface-raised);
+}
+.submit[class]:not(:disabled) {
+  background: var(--forge-accent);
+  color: var(--forge-accent-contrast);
+}
+.submit[class]:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+:global([data-cf-mode='high-contrast']) .submit[class]:not(:disabled) {
+  color: var(--cf-v2-on-action-primary);
 }
 .help {
   margin: 0;

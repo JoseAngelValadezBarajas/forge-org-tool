@@ -87,6 +87,9 @@
 .agendaItem[class] [data-part='title'] {
   font-size: 13px;
 }
+.agendaItem[class] [data-part='secondary'] {
+  line-height: 1.1818;
+}
 .agendaItem[class] [data-part='actions'] {
   position: absolute;
   inset-block-start: 4px;

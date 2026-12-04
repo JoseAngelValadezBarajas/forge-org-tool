@@ -138,7 +138,12 @@ export function InboxPage() {
 
           <hr className={styles.divider} />
           <div className={styles.triage}>
-            <span className={styles.count} data-testid="inbox-count">
+            <span
+              className={styles.count}
+              data-testid="inbox-count"
+              data-selected={selectedCount > 0}
+              aria-live="polite"
+            >
               {countText}
             </span>
             <ButtonV2
@@ -147,8 +152,7 @@ export function InboxPage() {
               className={styles.organize}
               onClick={inbox.openBulk}
             >
-              <span className={styles.desktopOnly}>Organize selection</span>
-              <span className={styles.mobileOnly}>Organize tasks</span>
+              {selectedCount > 0 ? 'Organize selection' : 'Organize all tasks'}
             </ButtonV2>
           </div>
           <p className={styles.help}>
@@ -156,7 +160,7 @@ export function InboxPage() {
               Assign a project, date or priority when useful. It is not required to capture an idea.
             </span>
             <span className={styles.mobileOnly}>
-              Open an item to assign a project, date or priority.
+              Use a task’s action menu to select it for organizing.
             </span>
           </p>
         </>

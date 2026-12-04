@@ -53,6 +53,10 @@
 .weekdays {
   height: 22px;
 }
+.grid {
+  display: grid;
+  gap: 3px;
+}
 .weekday {
   display: flex;
   align-items: center;
@@ -110,6 +114,21 @@
 }
 
 @media (max-width: 720px) {
+  .controls {
+    position: relative;
+    padding-inline-end: 88px;
+  }
+  .step {
+    position: absolute;
+    inset-block-start: -6px;
+    inset-inline-end: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .step:last-child {
+    inset-inline-end: 0;
+    margin-inline-end: 0;
+  }
   .weekdays,
   .week {
     grid-template-columns: repeat(7, minmax(0, 48px));
@@ -117,12 +136,19 @@
   .week {
     height: 32px;
   }
+  .day {
+    padding-block: 1px;
+    justify-content: center;
+  }
   /* On a phone the days that have tasks are tinted instead of carrying a label. */
   .event {
     display: none;
   }
   .day[data-has-tasks='true'] {
-    background: var(--forge-surface-selected);
+    background: var(--app-surface-selected);
     color: var(--forge-accent);
+  }
+  :global([data-theme='light']) .day[data-has-tasks='true'] {
+    color: var(--cf-v2-on-primary-container);
   }
 }

@@ -237,6 +237,29 @@ describe('Inbox', () => {
       expect(screen.getByRole('link', { name: 'Evaluate component' })).toBeInTheDocument();
     });
 
+    it('does not widen the open dialog when the only selected task disappears', async () => {
+      const update = vi
+        .spyOn(organizationApi, 'updateFeature')
+        .mockImplementation(async (_w, _p, id, values) => feature(String(id), values as never));
+      renderInbox();
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Actions for Improve first load' }),
+      );
+      fireEvent.click(await screen.findByRole('menuitem', { name: 'Select to organize' }));
+      const complete = screen.getByRole('checkbox', { name: 'Complete Improve first load' });
+      const dialog = await openBulk();
+      fireEvent.click(complete);
+      await waitFor(() =>
+        expect(screen.getByTestId('inbox-count')).toHaveTextContent('1 item to organize'),
+      );
+      fireEvent.change(within(dialog).getByLabelText('Priority'), { target: { value: 'high' } });
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Organize' }));
+      expect(update).toHaveBeenCalledTimes(1);
+      expect(update).toHaveBeenCalledWith('w1', 'p-inbox', 'Improve first load', {
+        status: 'done',
+      });
+    });
+
     it('keeps the tasks that failed, lists why, and does not lose the others', async () => {
       vi.spyOn(organizationApi, 'moveFeature').mockImplementation(async (_w, _p, id) => {
         if (id === 'Improve first load') throw new Error('Dependencies block the move');

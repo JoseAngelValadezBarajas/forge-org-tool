@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   formatLocalDate,
@@ -27,7 +27,8 @@ export function useInboxController() {
   const navigate = useNavigate();
   const location = useLocation();
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
-  const [bulkOpen, setBulkOpen] = useState(false);
+  const [bulkKeys, setBulkKeys] = useState<ReadonlySet<string> | null>(null);
+  const bulkInFlight = useRef(false);
   const [bulkSaving, setBulkSaving] = useState(false);
   const [bulkProblems, setBulkProblems] = useState<string[]>([]);
 
@@ -51,13 +52,7 @@ export function useInboxController() {
     const live = new Set(pending.map(itemKey));
     return new Set([...selected].filter((key) => live.has(key)));
   }, [pending, selected]);
-  const targets = useMemo(
-    () =>
-      effectiveSelected.size > 0
-        ? pending.filter((item) => effectiveSelected.has(itemKey(item)))
-        : pending,
-    [pending, effectiveSelected],
-  );
+  const targets = pending.filter((item) => bulkKeys?.has(itemKey(item)));
   const loading = today.status === 'loading' || (today.status === 'ready' && !today.data);
   const error = feedback.error || (today.status === 'error' ? today.error : '');
 
@@ -72,6 +67,8 @@ export function useInboxController() {
   }
 
   async function runBulk(values: BulkValues) {
+    if (bulkInFlight.current || targets.length === 0) return;
+    bulkInFlight.current = true;
     setBulkSaving(true);
     setBulkProblems([]);
     const results: BulkResult[] = await organizeMany(
@@ -80,6 +77,7 @@ export function useInboxController() {
       actions.projects,
       actions.replaceItem,
     );
+    bulkInFlight.current = false;
     setBulkSaving(false);
     const failed = results.filter((result) => result.outcome === 'failed');
     const partial = results.filter((result) => result.outcome === 'moved-with-errors');
@@ -90,9 +88,10 @@ export function useInboxController() {
         `“${result.item.feature.title}”: ${'message' in result ? result.message : 'Unable to organize the task.'}`,
     );
     // Whatever could not be organized stays selected, so one retry covers exactly those.
-    setSelected(new Set(failed.map((result) => itemKey(result.item))));
+    const retryKeys = new Set(failed.map((result) => itemKey(result.item)));
+    setSelected(retryKeys);
     if (problems.length === 0) {
-      setBulkOpen(false);
+      setBulkKeys(null);
       feedback.setNotice({
         message:
           organized === 0
@@ -101,6 +100,7 @@ export function useInboxController() {
       });
       return;
     }
+    setBulkKeys(retryKeys);
     setBulkProblems(problems);
     feedback.setNotice({
       message: `Organized ${organized} of ${results.length}; ${problems.length} need attention.`,
@@ -130,14 +130,16 @@ export function useInboxController() {
     expandCapture: () => navigate('/inbox/new', { state: { draft: capture.text } }),
     notice: feedback.notice,
     dismissNotice: () => feedback.setNotice(null),
-    bulkOpen,
+    bulkOpen: bulkKeys !== null,
     bulkSaving,
     bulkProblems,
     openBulk: () => {
       setBulkProblems([]);
-      setBulkOpen(true);
+      setBulkKeys(effectiveSelected.size ? effectiveSelected : new Set(pending.map(itemKey)));
     },
-    closeBulk: () => setBulkOpen(false),
+    closeBulk: () => {
+      if (!bulkInFlight.current) setBulkKeys(null);
+    },
     saveBulk: (values: BulkValues) => void runBulk(values),
     retry: () => {
       feedback.setError('');

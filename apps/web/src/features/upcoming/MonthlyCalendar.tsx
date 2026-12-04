@@ -97,7 +97,12 @@ export function MonthlyCalendar({
       </div>
       {/* Focus lives on the day buttons (roving tabindex); their key events bubble to the grid. */}
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}
-      <div role="grid" aria-labelledby="calendar-title" onKeyDown={onKeyDown}>
+      <div
+        className={styles.grid}
+        role="grid"
+        aria-labelledby="calendar-title"
+        onKeyDown={onKeyDown}
+      >
         <div role="row" className={styles.weekdays}>
           {weekdays.map((initial, index) => (
             <div

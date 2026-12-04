@@ -35,7 +35,19 @@ export function CaptureField({
   return (
     <>
       <form className={styles.capture} onSubmit={onSubmit} aria-label="Quick capture">
-        <FigmaIcon name="Plus" size={18} className={styles.capturePlus} />
+        {onExpand ? (
+          <button
+            type="button"
+            className={styles.captureExpand}
+            aria-label="New task"
+            title="New task"
+            onClick={onExpand}
+          >
+            <FigmaIcon name="Plus" size={18} />
+          </button>
+        ) : (
+          <FigmaIcon name="Plus" size={18} className={styles.capturePlus} />
+        )}
         <input
           ref={inputRef}
           className={styles.captureInput}

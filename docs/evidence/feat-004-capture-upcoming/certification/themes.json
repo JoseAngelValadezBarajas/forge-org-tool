@@ -1,0 +1,6378 @@
+[
+  {
+    "platform": "windows",
+    "preference": "dark",
+    "effective": "dark",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "2 items to organize",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Assign a project, date or pr",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#30363d",
+        "bg": "#111315",
+        "ratio": 1.53
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(245, 243, 238)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(158, 165, 173)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(158, 165, 173)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "dark",
+    "effective": "dark",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#111315",
+        "bg": "#d8874d",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Only the title is required. ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(169, 171, 175)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 1 1 1 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(17, 19, 21)",
+        "background": "rgb(216, 135, 77)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "dark",
+    "effective": "dark",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Certificar release",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Revisar roadmap",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Evaluar resultados",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "p",
+        "text": "Select a day to review its t",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "dark",
+    "effective": "dark",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Use a task’s action menu to ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#30363d",
+        "bg": "#111315",
+        "ratio": 1.53
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(245, 243, 238)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(158, 165, 173)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(158, 165, 173)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "dark",
+    "effective": "dark",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#111315",
+        "bg": "#d8874d",
+        "ratio": 6.64
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(169, 171, 175)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 1 1 1 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(17, 19, 21)",
+        "background": "rgb(216, 135, 77)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "dark",
+    "effective": "dark",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#d8874d",
+        "bg": "#30261e",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#d8874d",
+        "bg": "#30261e",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#d8874d",
+        "bg": "#30261e",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "light",
+    "effective": "light",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "2 items to organize",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Assign a project, date or pr",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#dddad4",
+        "bg": "#f6f5f2",
+        "ratio": 1.28
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(24, 26, 29)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(109, 112, 111)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(109, 112, 111)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "light",
+    "effective": "light",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#ffffff",
+        "bg": "#a94f18",
+        "ratio": 5.5
+      },
+      {
+        "element": "p",
+        "text": "Only the title is required. ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 0 0 0 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(169, 79, 24)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "light",
+    "effective": "light",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Certificar release",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Revisar roadmap",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Evaluar resultados",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "p",
+        "text": "Select a day to review its t",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "light",
+    "effective": "light",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Use a task’s action menu to ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#dddad4",
+        "bg": "#f6f5f2",
+        "ratio": 1.28
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(24, 26, 29)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(109, 112, 111)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(109, 112, 111)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "light",
+    "effective": "light",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#ffffff",
+        "bg": "#a94f18",
+        "ratio": 5.5
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 0 0 0 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(169, 79, 24)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "light",
+    "effective": "light",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2 items to organize",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Assign a project, date or pr",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#e1e2e6",
+        "bg": "#000000",
+        "ratio": 16.22
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "p",
+        "text": "Only the title is required. ",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(225, 226, 230)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(225, 226, 230)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 1 1 1 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(225, 226, 230)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(225, 226, 230)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgb(255, 220, 198)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Certificar release",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Revisar roadmap",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Evaluar resultados",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "p",
+        "text": "Select a day to review its t",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Use a task’s action menu to ",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#e1e2e6",
+        "bg": "#000000",
+        "ratio": 16.22
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(225, 226, 230)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(225, 226, 230)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 1 1 1 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(225, 226, 230)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(225, 226, 230)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgb(255, 220, 198)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#ffdcc6",
+        "bg": "#502400",
+        "ratio": 10.23
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#ffdcc6",
+        "bg": "#502400",
+        "ratio": 10.23
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#ffdcc6",
+        "bg": "#502400",
+        "ratio": 10.23
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "system",
+    "effective": "light",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "2 items to organize",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Assign a project, date or pr",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#dddad4",
+        "bg": "#f6f5f2",
+        "ratio": 1.28
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(24, 26, 29)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(109, 112, 111)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(109, 112, 111)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "system",
+    "effective": "light",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#ffffff",
+        "bg": "#a94f18",
+        "ratio": 5.5
+      },
+      {
+        "element": "p",
+        "text": "Only the title is required. ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 0 0 0 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(169, 79, 24)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "system",
+    "effective": "light",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Certificar release",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Revisar roadmap",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Evaluar resultados",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "p",
+        "text": "Select a day to review its t",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "system",
+    "effective": "light",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Use a task’s action menu to ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#dddad4",
+        "bg": "#f6f5f2",
+        "ratio": 1.28
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(24, 26, 29)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(109, 112, 111)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(109, 112, 111)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "system",
+    "effective": "light",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#ffffff",
+        "bg": "#a94f18",
+        "ratio": 5.5
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 0 0 0 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(24, 26, 29)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(197, 198, 202)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(169, 79, 24)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "system",
+    "effective": "light",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(0, 0, 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(0, 0, 0)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "system",
+    "effective": "dark",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "2 items to organize",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Assign a project, date or pr",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#30363d",
+        "bg": "#111315",
+        "ratio": 1.53
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(245, 243, 238)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(158, 165, 173)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(158, 165, 173)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "system",
+    "effective": "dark",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#111315",
+        "bg": "#d8874d",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Only the title is required. ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(169, 171, 175)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 1 1 1 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(17, 19, 21)",
+        "background": "rgb(216, 135, 77)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "windows",
+    "preference": "system",
+    "effective": "dark",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Certificar release",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Revisar roadmap",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Evaluar resultados",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "p",
+        "text": "Select a day to review its t",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "system",
+    "effective": "dark",
+    "route": "/inbox",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Inbox",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Capture first. Organize late",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "↵",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Unorganized",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Evaluar nuevo componente",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "No project · Captured today",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Mejorar carga inicial",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Organize all tasks",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Use a task’s action menu to ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "outline",
+        "text": "Quick capture",
+        "fg": "#30363d",
+        "bg": "#111315",
+        "ratio": 1.53
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(245, 243, 238)",
+        "radius": "0px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(158, 165, 173)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(158, 165, 173)",
+        "radius": "8px"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "system",
+    "effective": "dark",
+    "route": "/inbox/new",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "New task",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "An idea is enough to start.",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Title",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "label",
+        "text": "Notes (optional)",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "textarea",
+        "text": "Validar actualización del Th",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "label",
+        "text": "Project",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "label",
+        "text": "Date",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "p",
+        "text": "Will be saved in Inbox",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Cancel",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "span",
+        "text": "Capture task",
+        "fg": "#111315",
+        "bg": "#d8874d",
+        "ratio": 6.64
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "TEXTAREA",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(169, 171, 175)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "color(srgb 1 1 1 / 0.83)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "SELECT",
+        "foreground": "rgb(245, 243, 238)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(92, 95, 98)",
+        "radius": "7px"
+      },
+      {
+        "control": "BUTTON",
+        "foreground": "rgb(17, 19, 21)",
+        "background": "rgb(216, 135, 77)",
+        "border": "rgba(0, 0, 0, 0)",
+        "radius": "7px"
+      }
+    ]
+  },
+  {
+    "platform": "android",
+    "preference": "system",
+    "effective": "dark",
+    "route": "/upcoming",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Upcoming",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Your commitments, without lo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Diciembre 2026",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "30",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "1",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "4",
+        "fg": "#d8874d",
+        "bg": "#30261e",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "5",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "6",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#d8874d",
+        "bg": "#30261e",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "8",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "9",
+        "fg": "#d8874d",
+        "bg": "#30261e",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "10",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "11",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "12",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "13",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "14",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "15",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "16",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "17",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "18",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "19",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "20",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "21",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "22",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "23",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "25",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "26",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "27",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "28",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "29",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "31",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Upcoming days",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Certificar release",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "4 dic · CoreFoundry",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "···",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Revisar roadmap",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "7 dic · Forge",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Evaluar resultados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "9 dic · FormiAI",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ],
+    "styles": [
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      },
+      {
+        "control": "INPUT",
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "rgb(255, 255, 255)",
+        "radius": "50%"
+      }
+    ]
+  }
+]

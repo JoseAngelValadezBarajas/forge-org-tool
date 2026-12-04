@@ -173,8 +173,8 @@
   text-align: left;
   text-decoration: none;
 }
-.epicSearch {
-  flex: 0 0 215px;
+.epicToolbar > .epicSearch {
+  flex: 0 1 215px;
   width: 215px;
 }
 .epicStatusFilter {

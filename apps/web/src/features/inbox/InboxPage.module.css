@@ -89,11 +89,15 @@
   .triage {
     display: contents;
   }
-  .count {
+  .count:not([data-selected='true']) {
     display: none;
+  }
+  .count {
+    order: 1;
   }
   .help {
     order: 2;
+    min-height: 32px;
   }
   .organize[class] {
     order: 3;

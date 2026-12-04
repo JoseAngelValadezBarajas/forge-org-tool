@@ -6,6 +6,7 @@ import {
   TextareaV2,
   TextInputV2,
 } from '@corefoundry-labs/forge-ui';
+import { FigmaIcon } from '../../design/figmaIcons';
 import { PageHeading } from '../today/index';
 import { DATE_CHOICES, type DateChoice } from './newTaskModel';
 import styles from './NewTaskPage.module.css';
@@ -50,6 +51,7 @@ export function NewTaskPage() {
       <form className={styles.editor} onSubmit={submit} aria-label="New task" noValidate>
         <div className={styles.field}>
           <FormField
+            className={styles.formField}
             label="Title"
             required
             error={titleProblem ? 'Enter a title to capture the task.' : undefined}
@@ -63,7 +65,7 @@ export function NewTaskPage() {
           </FormField>
         </div>
         <div className={styles.field}>
-          <FormField label="Notes (optional)">
+          <FormField className={styles.formField} label="Notes (optional)">
             <TextareaV2
               rows={1}
               resize="none"
@@ -74,8 +76,9 @@ export function NewTaskPage() {
         </div>
         <div className={styles.context}>
           <div className={`${styles.field} ${styles.selectField}`}>
-            <FormField label="Project">
+            <FormField className={styles.formField} label="Project">
               <SelectV2
+                className={styles.select}
                 value={values.projectId}
                 onChange={(event) => setValue('projectId', event.target.value)}
               >
@@ -87,10 +90,12 @@ export function NewTaskPage() {
                 ))}
               </SelectV2>
             </FormField>
+            <FigmaIcon name="ChevronDown" size={13} className={styles.chevron} />
           </div>
           <div className={`${styles.field} ${styles.selectField}`}>
-            <FormField label="Date">
+            <FormField className={styles.formField} label="Date">
               <SelectV2
+                className={styles.select}
                 value={values.dateChoice}
                 onChange={(event) => setValue('dateChoice', event.target.value as DateChoice)}
               >
@@ -101,6 +106,7 @@ export function NewTaskPage() {
                 ))}
               </SelectV2>
             </FormField>
+            <FigmaIcon name="ChevronDown" size={13} className={styles.chevron} />
             {values.dateChoice === 'custom' && (
               <TextInputV2
                 type="date"

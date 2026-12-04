@@ -81,14 +81,24 @@ export async function capture(page: Page, name: string) {
  * the native chrome areas of the frame are cropped from the reference; nothing is drawn in the app.
  */
 export async function compare(page: Page, frame: FrameKey, name: string) {
+  const { file, node, cropTop } = FRAMES[frame];
+  await compareFrame(page, join(REFERENCE_DIR, file), node, cropTop, VIEWPORTS[frame], name);
+}
+
+export async function compareFrame(
+  page: Page,
+  reference: string,
+  node: string,
+  cropTop: number,
+  viewport: { width: number; height: number },
+  name: string,
+) {
   if (!EVIDENCE_DIR) return;
-  const { file, node, cropTop, cropBottom } = FRAMES[frame];
-  const { width: w, height: h } = VIEWPORTS[frame];
-  const ref = readFileSync(join(REFERENCE_DIR, file)).toString('base64');
+  const { width: w, height: h } = viewport;
+  const ref = readFileSync(reference).toString('base64');
   const impl = readFileSync(join(EVIDENCE_DIR, `${name}.png`)).toString('base64');
   const refImg = (extra = '') =>
     `<div style="${extra}width:${w}px;height:${h}px;overflow:hidden;position:relative"><img style="position:absolute;left:0;top:-${cropTop}px" src="data:image/png;base64,${ref}"></div>`;
-  void cropBottom;
   const view = await page.context().newPage();
   await view.setViewportSize({ width: w * 2 + 24, height: h + 40 });
   await view.setContent(

@@ -150,7 +150,7 @@ export function OrganizeManyDialog({
           <ButtonV2 type="button" variant="ghost" onClick={onClose}>
             {problems.length > 0 ? 'Close' : 'Cancel'}
           </ButtonV2>
-          <ButtonV2 type="submit" loading={saving}>
+          <ButtonV2 type="submit" loading={saving} disabled={count === 0}>
             Organize
           </ButtonV2>
         </div>
