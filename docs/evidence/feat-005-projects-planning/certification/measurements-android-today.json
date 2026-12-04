@@ -1,0 +1,838 @@
+{
+  "rows": [
+    {
+      "element": "header",
+      "expected": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 59
+      },
+      "observed": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 59
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "FORGE mark",
+      "expected": {
+        "x": 24,
+        "y": 13,
+        "w": 32,
+        "h": 32
+      },
+      "observed": {
+        "x": 24,
+        "y": 13,
+        "w": 32,
+        "h": 32
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "workspace circle",
+      "expected": {
+        "x": 336,
+        "y": 14,
+        "w": 30,
+        "h": 30
+      },
+      "observed": {
+        "x": 336,
+        "y": 14,
+        "w": 30,
+        "h": 30
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "title",
+      "expected": {
+        "x": 24,
+        "y": 81
+      },
+      "observed": {
+        "x": 24,
+        "y": 81,
+        "w": 128.1,
+        "h": 34
+      },
+      "delta": {
+        "x": 0,
+        "y": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "capture",
+      "expected": {
+        "x": 24,
+        "y": 152,
+        "w": 342,
+        "h": 48
+      },
+      "observed": {
+        "x": 24,
+        "y": 152,
+        "w": 342,
+        "h": 48
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "capture plus",
+      "expected": {
+        "x": 40,
+        "y": 167,
+        "w": 18,
+        "h": 18
+      },
+      "observed": {
+        "x": 40,
+        "y": 167,
+        "w": 18,
+        "h": 18
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "section 1",
+      "expected": {
+        "x": 24,
+        "y": 216,
+        "w": 342,
+        "h": 152
+      },
+      "observed": {
+        "x": 24,
+        "y": 216,
+        "w": 342,
+        "h": 152
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "section 2",
+      "expected": {
+        "x": 24,
+        "y": 384,
+        "w": 342,
+        "h": 169
+      },
+      "observed": {
+        "x": 24,
+        "y": 384,
+        "w": 342,
+        "h": 169
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 1",
+      "expected": {
+        "x": 24,
+        "y": 242,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 242,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 1 touch target",
+      "expected": {
+        "x": 24,
+        "y": 251,
+        "w": 44,
+        "h": 44
+      },
+      "observed": {
+        "x": 24,
+        "y": 251,
+        "w": 44,
+        "h": 44
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 1 circle",
+      "expected": {
+        "x": 36,
+        "y": 263,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 36,
+        "y": 263,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 1 title",
+      "expected": {
+        "x": 80
+      },
+      "observed": {
+        "x": 80,
+        "y": 255,
+        "w": 244,
+        "h": 17
+      },
+      "delta": {
+        "x": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 2",
+      "expected": {
+        "x": 24,
+        "y": 306,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 306,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 2 touch target",
+      "expected": {
+        "x": 24,
+        "y": 315,
+        "w": 44,
+        "h": 44
+      },
+      "observed": {
+        "x": 24,
+        "y": 315,
+        "w": 44,
+        "h": 44
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 2 circle",
+      "expected": {
+        "x": 36,
+        "y": 327,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 36,
+        "y": 327,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 2 title",
+      "expected": {
+        "x": 80
+      },
+      "observed": {
+        "x": 80,
+        "y": 319,
+        "w": 244,
+        "h": 17
+      },
+      "delta": {
+        "x": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 3",
+      "expected": {
+        "x": 24,
+        "y": 427,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 427,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 3 touch target",
+      "expected": {
+        "x": 24,
+        "y": 436,
+        "w": 44,
+        "h": 44
+      },
+      "observed": {
+        "x": 24,
+        "y": 436,
+        "w": 44,
+        "h": 44
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 3 circle",
+      "expected": {
+        "x": 36,
+        "y": 448,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 36,
+        "y": 448,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 3 title",
+      "expected": {
+        "x": 80
+      },
+      "observed": {
+        "x": 80,
+        "y": 440,
+        "w": 244,
+        "h": 17
+      },
+      "delta": {
+        "x": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 4",
+      "expected": {
+        "x": 24,
+        "y": 491,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 491,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 4 touch target",
+      "expected": {
+        "x": 24,
+        "y": 500,
+        "w": 44,
+        "h": 44
+      },
+      "observed": {
+        "x": 24,
+        "y": 500,
+        "w": 44,
+        "h": 44
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 4 circle",
+      "expected": {
+        "x": 36,
+        "y": 512,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 36,
+        "y": 512,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 4 title",
+      "expected": {
+        "x": 80
+      },
+      "observed": {
+        "x": 80,
+        "y": 504,
+        "w": 244,
+        "h": 17
+      },
+      "delta": {
+        "x": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "progress",
+      "expected": {
+        "x": 24,
+        "y": 569,
+        "w": 342,
+        "h": 37
+      },
+      "observed": {
+        "x": 24,
+        "y": 569,
+        "w": 342,
+        "h": 37
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "FAB",
+      "expected": {
+        "x": 318,
+        "y": 661,
+        "w": 48,
+        "h": 48
+      },
+      "observed": {
+        "x": 318,
+        "y": 661,
+        "w": 48,
+        "h": 48
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "FAB plus",
+      "expected": {
+        "x": 331,
+        "y": 674,
+        "w": 22,
+        "h": 22
+      },
+      "observed": {
+        "x": 331,
+        "y": 674,
+        "w": 22,
+        "h": 22
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bottom bar",
+      "expected": {
+        "x": 0,
+        "y": 723,
+        "w": 390,
+        "h": 71
+      },
+      "observed": {
+        "x": 0,
+        "y": 723,
+        "w": 390,
+        "h": 71
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar Today",
+      "expected": {
+        "x": 20,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "observed": {
+        "x": 20,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar Today icon",
+      "expected": {
+        "x": 45,
+        "y": 740,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 45,
+        "y": 739.8,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.2,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar Inbox",
+      "expected": {
+        "x": 90,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "observed": {
+        "x": 90,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar Inbox icon",
+      "expected": {
+        "x": 115,
+        "y": 740,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 115,
+        "y": 739.8,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.2,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar Upcoming",
+      "expected": {
+        "x": 160,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "observed": {
+        "x": 160,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar Upcoming icon",
+      "expected": {
+        "x": 185,
+        "y": 740,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 185,
+        "y": 739.8,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.2,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar Projects",
+      "expected": {
+        "x": 230,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "observed": {
+        "x": 230,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar Projects icon",
+      "expected": {
+        "x": 255,
+        "y": 740,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 255,
+        "y": 739.8,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.2,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar More",
+      "expected": {
+        "x": 300,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "observed": {
+        "x": 300,
+        "y": 731,
+        "w": 70,
+        "h": 56
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "bar More icon",
+      "expected": {
+        "x": 325,
+        "y": 740,
+        "w": 20,
+        "h": 20
+      },
+      "observed": {
+        "x": 325,
+        "y": 739.8,
+        "w": 20,
+        "h": 20
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.2,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "title",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "task title",
+      "expected": "Inter 14/500 ls normal",
+      "observed": "Inter 14px/500 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "bar label",
+      "expected": "Inter 10/500 ls normal",
+      "observed": "Inter 10px/500 lh 12.5px ls normal",
+      "ok": true
+    },
+    {
+      "element": "progress text",
+      "expected": "Inter 11/400 ls normal",
+      "observed": "Inter 11px/400 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

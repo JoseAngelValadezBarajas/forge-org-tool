@@ -111,6 +111,7 @@ export const planningCapability = {
         | 'tags'
         | 'notes'
         | 'due_date'
+        | 'status'
       >
     >,
   ) =>

@@ -1,0 +1,57 @@
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 6;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 31px;
+  padding: 0 18px;
+  border-top: 1px solid var(--forge-border);
+  background: var(--forge-surface-sidebar);
+  color: var(--forge-text-muted);
+  font-size: 11px;
+}
+.storage {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 6px;
+  margin-inline-start: -6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.storage:hover,
+.storage[aria-expanded='true'] {
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+.storage:focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: -2px;
+}
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--forge-success, currentColor);
+}
+.storage:not([data-status='ready']):not([data-status='local']) .dot {
+  background: var(--forge-warning, currentColor);
+}
+.name {
+  color: inherit;
+}
+@media (max-width: 720px) {
+  .bar {
+    display: none;
+  }
+}

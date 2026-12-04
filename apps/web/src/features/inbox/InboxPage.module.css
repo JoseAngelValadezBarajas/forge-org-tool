@@ -1,0 +1,106 @@
+/* Inbox, from Figma 394:121 (Windows) and 394:262 (Android). Sizes are the frame's; colours are
+   Forge tokens. Rows are spaced by the page rhythm (16 px on Windows, 12 px on a phone). */
+.page {
+  --inbox-gap: 16px;
+  --task-section-gap: var(--inbox-gap);
+  --task-list-gap: var(--inbox-gap);
+  --section-heading-height: 25px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--inbox-gap);
+  width: 100%;
+  min-width: 0;
+  /* The shell's content starts 2 px lower for Today's 18 px rhythm; this frame uses 16. */
+  margin-top: -2px;
+}
+.status,
+.empty {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+}
+.empty {
+  max-width: 52ch;
+  line-height: 20px;
+}
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+}
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--forge-border);
+}
+.triage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+}
+.count {
+  flex: 1 1 auto;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+/* Figma 394:252: a 36 px outlined action, radius 7, 12 px / 500 label, 12 px padding. */
+.organize[class] {
+  --cf-v2-button-height-sm: 36px;
+  --cf-v2-button-padding-sm: 12px;
+  --cf-v2-button-font-size-sm: 12px;
+  --cf-v2-button-font-weight: 500;
+  --cf-v2-button-radius: 7px;
+  flex: none;
+  border-color: var(--forge-border);
+  background: transparent;
+  color: var(--forge-text);
+}
+.organize[class]:hover:not(:disabled) {
+  background: var(--forge-surface-raised);
+}
+.help {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+  line-height: normal;
+}
+.mobileOnly {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .page {
+    --inbox-gap: 12px;
+    --quick-capture-height: 46px;
+  }
+  .desktopOnly {
+    display: none;
+  }
+  .mobileOnly {
+    display: inline;
+  }
+  /* Figma 394:262: divider, a hint, then the full width action. */
+  .triage {
+    display: contents;
+  }
+  .count:not([data-selected='true']) {
+    display: none;
+  }
+  .count {
+    order: 1;
+  }
+  .help {
+    order: 2;
+    min-height: 32px;
+  }
+  .organize[class] {
+    order: 3;
+    width: 100%;
+  }
+}

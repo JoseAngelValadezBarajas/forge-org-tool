@@ -20,8 +20,3 @@
   padding-block: 0;
   font-size: 12px;
 }
-.compact > span:has(input[type='checkbox']) {
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-}

@@ -1,0 +1,140 @@
+/* Settings, from Figma 395:1775 (Windows) and 395:1938 (Android). Rows are the frame's 53 px
+   (title 13/500 over a 11 px value); the chevron is the 16 px one of the frame, in the end slot,
+   outside the control, so the control stretches over the whole row as one tap target. */
+.settings {
+  margin-top: -2px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  min-width: 0;
+}
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.title {
+  margin: 0;
+  color: var(--forge-text);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: normal;
+}
+.lede {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+  line-height: normal;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.section + .section {
+  padding-top: 13px;
+  border-top: 1px solid var(--forge-border);
+}
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+}
+.list {
+  --cf-v2-list-item-min-height-comfortable: 53px;
+  --cf-v2-list-item-min-height-compact: 53px;
+  --cf-v2-list-item-padding-inline: 0px;
+  --cf-v2-list-item-padding-block: 0px;
+  --cf-v2-list-item-gap: 10px;
+  --cf-v2-list-item-radius: 0px;
+  --cf-v2-list-item-secondary-gap: 4px;
+  --cf-v2-list-item-title-font-size: 13px;
+  --cf-v2-list-item-secondary-font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list > li {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 53px;
+}
+.list > li [class*='title'] {
+  color: var(--forge-text);
+  line-height: normal;
+}
+.list > li [class*='secondary'] {
+  color: var(--forge-text-muted);
+  line-height: normal;
+}
+.list > li a[class*='main']::after,
+.list > li button[class*='main']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.chevron {
+  display: inline-flex;
+  color: var(--forge-text-muted);
+}
+.caption {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+  line-height: normal;
+}
+.mobileOnly {
+  display: none;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+.about {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+.about dt {
+  color: var(--forge-text-muted);
+}
+.about dd {
+  margin: 0;
+  color: var(--forge-text);
+}
+
+@media (max-width: 720px) {
+  .settings {
+    gap: 12px;
+  }
+  .title {
+    font-size: 28px;
+  }
+  .lede {
+    font-size: 12px;
+  }
+  .desktopOnly {
+    display: none;
+  }
+  .mobileOnly {
+    display: inline;
+  }
+  .caption {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 24,
+        "y": 79,
+        "h": 34
+      },
+      "observed": {
+        "x": 24,
+        "y": 79,
+        "w": 277.7,
+        "h": 34
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Stats",
+      "expected": {
+        "x": 24,
+        "w": 342
+      },
+      "observed": {
+        "x": 24,
+        "y": 194,
+        "w": 342,
+        "h": 82
+      },
+      "delta": {
+        "x": 0,
+        "w": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Completadas",
+      "expected": {
+        "x": 24,
+        "w": 166,
+        "h": 82
+      },
+      "observed": {
+        "x": 24,
+        "y": 194,
+        "w": 166,
+        "h": 82
+      },
+      "delta": {
+        "x": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

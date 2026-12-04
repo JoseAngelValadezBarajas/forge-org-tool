@@ -1,0 +1,190 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 24,
+        "y": 79,
+        "h": 34
+      },
+      "observed": {
+        "x": 24,
+        "y": 79,
+        "w": 148.6,
+        "h": 34
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Title",
+      "expected": {
+        "x": 24,
+        "y": 164,
+        "w": 342,
+        "h": 42
+      },
+      "observed": {
+        "x": 24,
+        "y": 164,
+        "w": 342,
+        "h": 42
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Notes (optional)",
+      "expected": {
+        "x": 24,
+        "y": 236,
+        "w": 342,
+        "h": 42
+      },
+      "observed": {
+        "x": 24,
+        "y": 236,
+        "w": 342,
+        "h": 42
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Project",
+      "expected": {
+        "x": 24,
+        "y": 308,
+        "w": 342,
+        "h": 40
+      },
+      "observed": {
+        "x": 24,
+        "y": 308,
+        "w": 342,
+        "h": 40
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Date",
+      "expected": {
+        "x": 24,
+        "y": 378,
+        "w": 342,
+        "h": 40
+      },
+      "observed": {
+        "x": 24,
+        "y": 377.9,
+        "w": 342,
+        "h": 40
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.1,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Capture task",
+      "expected": {
+        "x": 24,
+        "y": 458,
+        "w": 342,
+        "h": 36
+      },
+      "observed": {
+        "x": 24,
+        "y": 457.9,
+        "w": 342,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.1,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Title",
+      "expected": "Inter 11/500 ls normal",
+      "observed": "Inter 11px/500 lh 12.9998px ls normal",
+      "ok": true
+    },
+    {
+      "element": "Title value",
+      "expected": "Inter 13/400 ls normal",
+      "observed": "Inter 13px/400 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Notes (optional)",
+      "expected": "Inter 11/500 ls normal",
+      "observed": "Inter 11px/500 lh 12.9998px ls normal",
+      "ok": true
+    },
+    {
+      "element": "Notes (optional) value",
+      "expected": "Inter 13/400 ls normal",
+      "observed": "Inter 13px/400 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Project",
+      "expected": "Inter 11/500 ls normal",
+      "observed": "Inter 11px/500 lh 12.9998px ls normal",
+      "ok": true
+    },
+    {
+      "element": "Project value",
+      "expected": "Inter 13/400 ls normal",
+      "observed": "Inter 13px/400 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Date",
+      "expected": "Inter 11/500 ls normal",
+      "observed": "Inter 11px/500 lh 12.9998px ls normal",
+      "ok": true
+    },
+    {
+      "element": "Date value",
+      "expected": "Inter 13/400 ls normal",
+      "observed": "Inter 13px/400 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

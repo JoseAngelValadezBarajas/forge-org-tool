@@ -13,6 +13,8 @@ export const INBOX_NAME = 'Inbox';
 
 export type LoadedToday = {
   target: { workspaceId: string; project: Project };
+  /** Name of the active workspace, for pages that name the scope they describe. */
+  workspaceName: string;
   projectCount: number;
   /** Active projects of the workspace, to choose a destination when organizing. */
   projects: Project[];
@@ -57,8 +59,11 @@ export async function loadTodayData(
   }
   const workspaceId = workspace.id;
   if (options.bootstrap) {
-    localStorage.setItem(ACTIVE_WORKSPACE_KEY, workspaceId);
-    announce('forge:active-workspace-change', { workspaceId });
+    // Announce only a real change: listeners reload on it, so announcing every load would loop.
+    if (saved !== workspaceId) {
+      localStorage.setItem(ACTIVE_WORKSPACE_KEY, workspaceId);
+      announce('forge:active-workspace-change', { workspaceId, source: 'today-bootstrap' });
+    }
   }
 
   let projects = await organizationApi.listProjects(workspaceId);
@@ -100,6 +105,7 @@ export async function loadTodayData(
     : [];
   return {
     target: { workspaceId, project: inbox },
+    workspaceName: workspace.name,
     projectCount: projects.length,
     projects,
     epicsByProject,

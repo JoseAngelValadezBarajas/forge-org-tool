@@ -1,218 +1,120 @@
+/* Today, composed from Figma 390:23 (Windows) and 390:180 (Android): light rows on the page, no
+   cards. Sizes are the frame's; colours are Forge tokens. */
 .page {
-  display: grid;
-  gap: var(--forge-space-4, 16px);
-  width: min(860px, 100%);
-  min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.heading {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
 }
-
-.heading h1 {
+.status {
   margin: 0;
-  color: var(--forge-text-primary);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 38px;
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--forge-accent);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 18px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.summary {
-  margin: 0;
-  color: var(--forge-text-muted);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.capture {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--forge-space-3, 12px);
-}
-
-.preview {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: var(--forge-space-2, 8px);
   color: var(--forge-text-muted);
   font-size: 13px;
+}
+
+.viewsTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.viewsTrigger:hover,
+.viewsTrigger[aria-expanded='true'] {
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+.viewsTrigger:focus-visible,
+.fab:focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: 2px;
 }
 
 .notice {
   display: flex;
   align-items: center;
-  gap: var(--forge-space-2, 8px);
-  padding: var(--forge-space-2, 8px) var(--forge-space-3, 12px);
-  border: 1px solid var(--forge-border-subtle);
-  border-radius: var(--forge-radius-sm, 6px);
-  background: var(--forge-surface-raised);
-  color: var(--forge-text-primary);
-  font-size: 13px;
-}
-
-.notice span {
-  flex: 1;
-  min-width: 0;
-}
-
-.section {
-  display: grid;
-  gap: var(--forge-space-2, 8px);
-}
-
-.section h2 {
-  display: flex;
-  align-items: center;
-  gap: var(--forge-space-2, 8px);
-  margin: 0;
-  color: var(--forge-text-primary);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.section h2 button {
-  margin-left: auto;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.section h2[data-tone='overdue'] {
-  color: var(--forge-danger);
-}
-
-.count {
-  color: var(--forge-text-subtle);
-  font-weight: 500;
-}
-
-.list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--forge-border-subtle);
-  border-radius: var(--forge-radius-lg, 10px);
-  background: var(--forge-surface);
-  overflow: hidden;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--forge-space-3, 12px);
-  min-width: 0;
-  padding: var(--forge-space-2, 8px) var(--forge-space-3, 12px);
-}
-
-.row + .row {
-  border-top: 1px solid var(--forge-border-subtle);
-}
-
-.titleCell {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-}
-
-.note {
+  gap: 8px;
   color: var(--forge-text-muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 13px;
 }
 
-.views {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--forge-space-2, 8px);
+.headingAction {
+  order: 2;
+  padding: 0 6px;
+  min-height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
 }
-
-.viewCount {
-  margin-left: 6px;
-  color: var(--forge-text-subtle);
-  font-weight: 500;
-}
-
-.title {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--forge-text-primary);
-  font-size: 14px;
-  text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.title:hover {
+.headingAction:hover {
+  color: var(--forge-text);
   text-decoration: underline;
 }
-
-.due {
-  flex: none;
-  min-width: 88px;
+.progress {
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 22px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--forge-border);
   color: var(--forge-text-muted);
   font-size: 12px;
-  text-align: right;
+}
+.empty {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+  line-height: 20px;
 }
 
-.due[data-overdue='true'] {
-  color: var(--forge-danger);
-  font-weight: 600;
+.fab {
+  display: none;
 }
 
-.dateInput {
-  flex: none;
-  width: 150px;
-}
-
-.meta {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--forge-space-3, 12px);
-}
-
-@media (max-width: 640px) {
-  .capture {
-    grid-template-columns: minmax(0, 1fr);
+/* Android (Figma 390:180): 28 px title, 48 px capture, 62 px rows, floating capture action. */
+@media (max-width: 720px) {
+  .page {
+    gap: 16px;
   }
-
-  .row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: var(--forge-space-1, 4px) var(--forge-space-3, 12px);
+  .progress {
+    padding-top: 16px;
+    font-size: 11px;
+    min-height: 20px;
   }
-
-  .title {
-    white-space: normal;
+  .fab {
+    position: fixed;
+    inset-inline-end: 24px;
+    inset-block-end: calc(71px + 14px + env(safe-area-inset-bottom, 0px));
+    z-index: 4;
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--forge-accent);
+    color: var(--forge-bg);
+    cursor: pointer;
   }
-
-  .meta {
-    grid-column: 2;
-    flex-wrap: wrap;
-    gap: var(--forge-space-2, 8px);
-  }
-
-  .due {
-    min-width: 0;
-    text-align: left;
+  /* The on-screen keyboard is the capture action already; the bar hides with it. */
+  .page:has(input:focus) .fab {
+    display: none;
   }
 }

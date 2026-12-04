@@ -28,6 +28,36 @@ describe('CriterionItem', () => {
     fireEvent.click(checkbox);
     expect(change).toHaveBeenCalledWith(false);
   });
+  it('draws a circle when pending and a bare check when satisfied, keeping the checkbox semantics', () => {
+    const { container, rerender } = render(
+      <ul>
+        <CriterionItem criterion={{ ...criterion, satisfied: false }} compact />
+      </ul>,
+    );
+    expect(screen.getByRole('checkbox')).not.toBeChecked();
+    expect(container.querySelector('svg circle')).not.toBeNull();
+    expect(container.querySelector('svg path')).toBeNull();
+    rerender(
+      <ul>
+        <CriterionItem criterion={criterion} compact />
+      </ul>,
+    );
+    expect(screen.getByRole('checkbox')).toBeChecked();
+    expect(container.querySelector('svg path')).not.toBeNull();
+    expect(container.querySelector('svg circle')).toBeNull();
+  });
+  it('cannot be changed on an archived item', () => {
+    const change = vi.fn();
+    render(
+      <ul>
+        <CriterionItem criterion={criterion} compact archived onSatisfiedChange={change} />
+      </ul>,
+    );
+    const checkbox = screen.getByRole('checkbox', { name: 'Satisfy Keyboard accessible' });
+    expect(checkbox).toBeDisabled();
+    fireEvent.click(checkbox);
+    expect(change).not.toHaveBeenCalled();
+  });
   it('announces criterion satisfaction without implying verification', () => {
     render(
       <ul>

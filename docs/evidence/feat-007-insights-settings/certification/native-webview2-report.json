@@ -1,0 +1,97 @@
+{
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "checks": [
+    {
+      "name": "WebView2 on tauri.localhost",
+      "ok": true
+    },
+    {
+      "name": "Sidebar visible",
+      "ok": true
+    },
+    {
+      "name": "Sidebar is 224 CSS px",
+      "ok": true
+    },
+    {
+      "name": "Today active tint is copper",
+      "ok": true
+    },
+    {
+      "name": "Primary destinations visible",
+      "ok": true
+    },
+    {
+      "name": "Today is current",
+      "ok": true
+    },
+    {
+      "name": "Insights is a destination",
+      "ok": true
+    },
+    {
+      "name": "Local storage provider status bar",
+      "ok": true
+    },
+    {
+      "name": "No workspace chooser in sidebar",
+      "ok": true
+    },
+    {
+      "name": "Workspace context in header",
+      "ok": true
+    },
+    {
+      "name": "Appearance control absent from the header",
+      "ok": true
+    },
+    {
+      "name": "Today has real capture",
+      "ok": true
+    },
+    {
+      "name": "Upcoming navigation",
+      "ok": true
+    },
+    {
+      "name": "Ctrl+K opens search",
+      "ok": true
+    },
+    {
+      "name": "Sidebar collapses",
+      "ok": true
+    },
+    {
+      "name": "Collapsed Inbox has an accessible name",
+      "ok": true
+    },
+    {
+      "name": "Tab from Today focuses Inbox",
+      "ok": true
+    },
+    {
+      "name": "More deep link loads inside Tauri",
+      "ok": true
+    },
+    {
+      "name": "No horizontal document overflow",
+      "ok": true
+    },
+    {
+      "name": "New task via Inbox and notes captured through the native transport",
+      "ok": true
+    },
+    {
+      "name": "Organize from Inbox, then complete in Upcoming and reload",
+      "ok": true
+    },
+    {
+      "name": "Projects, Epic and Work Item persist through native transport",
+      "ok": true
+    },
+    {
+      "name": "Work Item, Review, Insights and Settings read the same native state",
+      "ok": true
+    }
+  ]
+}

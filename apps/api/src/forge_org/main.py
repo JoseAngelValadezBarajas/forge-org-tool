@@ -27,7 +27,7 @@ class HealthResponse(BaseModel):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title='FORGE Org Tool API', version='0.1.3')
+    app = FastAPI(title='FORGE Org Tool API', version='0.2.0')
 
     @app.get('/api/v1/health', response_model=HealthResponse, tags=['system'])
     def health() -> HealthResponse:

@@ -86,6 +86,7 @@ test('PA-TRN-003 contextual Epic, Work Item and Task transfer uses product UI de
   };
 
   await page.goto(`/projects/${workspaceData.id}/${projectData.id}`);
+  await page.getByLabel('Project actions').click();
   await page.getByRole('link', { name: 'Import Epic' }).click();
   await page.getByLabel('Choose a project transfer file').setInputFiles({
     name: 'epic.json',
@@ -118,9 +119,12 @@ test('PA-TRN-003 contextual Epic, Work Item and Task transfer uses product UI de
   expect(exportedEpic.features.map((item) => item.title)).toContain(`Imported Story ${suffix}`);
   await page.goto(epicPage);
   if (test.info().project.name === 'chromium-mobile') {
+    await page.getByRole('button', { name: 'Previous column' }).click();
     await page.getByRole('link', { name: `Imported Story ${suffix}` }).click();
+    await page.getByText(/^More details/).click();
     await page.getByRole('link', { name: /Export Work Items/ }).click();
   } else {
+    await page.getByText('Epic actions', { exact: true }).click();
     await page.getByRole('link', { name: 'Import / export Stories and Bugs' }).click();
   }
   const workItemsDocument = {
@@ -189,7 +193,8 @@ test('PA-TRN-003 contextual Epic, Work Item and Task transfer uses product UI de
     (item: { title: string }) => item.title === `Scoped Story ${suffix}`,
   );
   await page.goto(`/planning/${workspaceData.id}/${projectData.id}/features/${importedStory.id}`);
-  await expect(page.getByRole('heading', { name: 'Work item detail' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Work item', level: 1 })).toBeVisible();
+  await page.getByText(/^More details/).click();
   await page.getByRole('link', { name: 'Import / export Tasks' }).click();
   const taskDocument = {
     schema_version: 'forge-project-transfer-v2',

@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 24,
+        "y": 79,
+        "h": 34
+      },
+      "observed": {
+        "x": 24,
+        "y": 79,
+        "w": 269.2,
+        "h": 34
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Calendar",
+      "expected": {
+        "x": 24,
+        "y": 146,
+        "w": 342,
+        "h": 232
+      },
+      "observed": {
+        "x": 24,
+        "y": 146,
+        "w": 342,
+        "h": 232
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "First interactive day",
+      "expected": {
+        "x": 24,
+        "y": 206,
+        "w": 48,
+        "h": 32
+      },
+      "observed": {
+        "x": 24,
+        "y": 206,
+        "w": 48,
+        "h": 32
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Certificar release",
+      "expected": {
+        "x": 24,
+        "y": 427,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 427,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Revisar roadmap",
+      "expected": {
+        "x": 24,
+        "y": 501,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 501,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Evaluar resultados",
+      "expected": {
+        "x": 24,
+        "y": 575,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 575,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Certificar release",
+      "expected": "Inter 14/500 ls normal",
+      "observed": "Inter 14px/500 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Revisar roadmap",
+      "expected": "Inter 14/500 ls normal",
+      "observed": "Inter 14px/500 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Evaluar resultados",
+      "expected": "Inter 14/500 ls normal",
+      "observed": "Inter 14px/500 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Calendar month",
+      "expected": "Inter 16/600 ls normal",
+      "observed": "Inter 16px/600 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

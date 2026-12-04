@@ -24,13 +24,6 @@ export function BugReproduction({ feature }: { feature: Feature }) {
         ) : (
           <p>Not provided.</p>
         )}
-        {feature.description && <p>{feature.description}</p>}
-        {feature.goal && (
-          <section>
-            <h3>Goal</h3>
-            <p>{feature.goal}</p>
-          </section>
-        )}
       </CardV2>
       <div className={styles.resultGrid}>
         <CardV2

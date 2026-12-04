@@ -1,0 +1,116 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 24,
+        "y": 79,
+        "h": 34
+      },
+      "observed": {
+        "x": 24,
+        "y": 79,
+        "w": 302,
+        "h": 33.6
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": -0.4
+      },
+      "ok": true
+    },
+    {
+      "element": "Board",
+      "expected": {
+        "x": 24,
+        "y": 194,
+        "w": 342,
+        "h": 262
+      },
+      "observed": {
+        "x": 24,
+        "y": 193.6,
+        "w": 342,
+        "h": 262
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.4,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "First In Progress card",
+      "expected": {
+        "x": 24,
+        "y": 228,
+        "w": 342,
+        "h": 88
+      },
+      "observed": {
+        "x": 24,
+        "y": 227.6,
+        "w": 342,
+        "h": 88
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.4,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Work item action",
+      "expected": {
+        "y": 525,
+        "h": 36
+      },
+      "observed": {
+        "x": 24,
+        "y": 524.6,
+        "w": 342,
+        "h": 36
+      },
+      "delta": {
+        "y": -0.4,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Column selector",
+      "expected": {
+        "x": 24,
+        "y": 146,
+        "w": 342,
+        "h": 36
+      },
+      "observed": {
+        "x": 24,
+        "y": 145.6,
+        "w": 342,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.4,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh 33.6px ls normal",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 24,
+        "y": 79,
+        "h": 34
+      },
+      "observed": {
+        "x": 24,
+        "y": 79,
+        "w": 159.6,
+        "h": 34
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Quick capture",
+      "expected": {
+        "x": 24,
+        "y": 146,
+        "w": 342,
+        "h": 46
+      },
+      "observed": {
+        "x": 24,
+        "y": 146,
+        "w": 342,
+        "h": 46
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Evaluar nuevo componente",
+      "expected": {
+        "x": 24,
+        "y": 241,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 241,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Mejorar carga inicial",
+      "expected": {
+        "x": 24,
+        "y": 315,
+        "w": 342,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 315,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Organize button height",
+      "expected": {
+        "h": 36
+      },
+      "observed": {
+        "x": 24,
+        "y": 446,
+        "w": 342,
+        "h": 36
+      },
+      "delta": {
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Evaluar nuevo componente",
+      "expected": "Inter 14/500 ls normal",
+      "observed": "Inter 14px/500 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Mejorar carga inicial",
+      "expected": "Inter 14/500 ls normal",
+      "observed": "Inter 14px/500 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

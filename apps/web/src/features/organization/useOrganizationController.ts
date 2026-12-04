@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { organizationApi, type Project, type Workspace } from '@forge-org/api-client';
+import {
+  organizationApi,
+  type Epic,
+  type Feature,
+  type Project,
+  type Workspace,
+} from '@forge-org/api-client';
 
 const ACTIVE_WORKSPACE_KEY = 'forge-active-workspace';
 
@@ -10,6 +16,8 @@ type ProjectDashboardSummary = {
   completedFeatureCount: number;
   progress: number;
   unavailable: boolean;
+  recent: Array<Pick<Feature, 'id' | 'title' | 'updated_at' | 'status' | 'kind'>>;
+  epics: Pick<Epic, 'id' | 'title' | 'updated_at' | 'status' | 'feature_count'>[];
 };
 
 export function useOrganizationController() {
@@ -31,16 +39,21 @@ export function useOrganizationController() {
   const workspaceRevision = useRef(0);
 
   const selectedWorkspace = workspaces.find((item) => item.id === workspaceId);
-  const activeProjects = projects.filter((item) => item.status === 'active').length;
-  const archivedProjects = projects.filter((item) => item.status !== 'active').length;
-  const visibleProjects = projects.filter((project) => {
-    const query = search.trim().toLowerCase();
-    const matchesSearch = [project.name, project.description ?? ''].some((value) =>
-      value.toLowerCase().includes(query),
-    );
-    const matchesStatus = showArchived || project.status === 'active';
-    return matchesSearch && matchesStatus;
-  });
+  const professionalProjects = projects.filter(
+    (project) =>
+      project.workspace_id === workspaceId && project.name.trim().toLowerCase() !== 'inbox',
+  );
+  const activeProjects = professionalProjects.filter((item) => item.status === 'active').length;
+  const visibleProjects = professionalProjects
+    .filter((project) => {
+      const query = search.trim().toLowerCase();
+      const matchesSearch = [project.name, project.description ?? ''].some((value) =>
+        value.toLowerCase().includes(query),
+      );
+      const matchesStatus = project.status === (showArchived ? 'archived' : 'active');
+      return matchesSearch && matchesStatus;
+    })
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
 
   const loadWorkspaces = useCallback(async (isCurrent: () => boolean = () => true) => {
     const initialRevision = workspaceRevision.current;
@@ -154,20 +167,24 @@ export function useOrganizationController() {
 
   useEffect(() => {
     let current = true;
-    const activeProjects = projects.filter(
-      (project) => project.workspace_id === workspaceId && project.status === 'active',
+    const requestedProjects = projects.filter(
+      (project) =>
+        project.workspace_id === workspaceId &&
+        project.name.trim().toLowerCase() !== 'inbox' &&
+        project.status === (showArchived ? 'archived' : 'active'),
     );
     queueMicrotask(() => {
-      if (current) setDashboardLoading(activeProjects.length > 0);
-      if (activeProjects.length === 0) {
+      if (current) setDashboardLoading(requestedProjects.length > 0);
+      if (requestedProjects.length === 0) {
         if (current) setDashboardSummaries([]);
         return;
       }
       void Promise.all(
-        activeProjects.map(async (project): Promise<ProjectDashboardSummary> => {
+        requestedProjects.map(async (project): Promise<ProjectDashboardSummary> => {
           try {
             const overview = await organizationApi.planningOverview(workspaceId, project.id);
-            const features = overview.epics
+            const epics = overview.epics.filter((epic) => !epic.archived_at);
+            const features = epics
               .flatMap((epic) => epic.features)
               .concat(overview.unassigned_features);
             const completedFeatureCount = features.filter(
@@ -175,13 +192,18 @@ export function useOrganizationController() {
             ).length;
             return {
               project,
-              epicCount: overview.epics.length,
+              epicCount: epics.length,
               featureCount: features.length,
               completedFeatureCount,
               progress: features.length
                 ? Math.round((completedFeatureCount / features.length) * 100)
                 : 0,
               unavailable: false,
+              recent: features.filter((feature) => feature.updated_at),
+              epics: epics.map(({ features: items, ...epic }) => ({
+                ...epic,
+                feature_count: items.length,
+              })),
             };
           } catch {
             return {
@@ -191,6 +213,8 @@ export function useOrganizationController() {
               completedFeatureCount: 0,
               progress: 0,
               unavailable: true,
+              recent: [],
+              epics: [],
             };
           }
         }),
@@ -205,7 +229,7 @@ export function useOrganizationController() {
     return () => {
       current = false;
     };
-  }, [projects, workspaceId]);
+  }, [projects, showArchived, workspaceId]);
 
   async function createWorkspace(event: FormEvent) {
     event.preventDefault();
@@ -289,7 +313,6 @@ export function useOrganizationController() {
 
   return {
     activeProjects,
-    archivedProjects,
     createProject,
     createWorkspace,
     dashboardLoading,

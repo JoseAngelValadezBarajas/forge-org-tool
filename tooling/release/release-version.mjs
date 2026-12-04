@@ -67,15 +67,23 @@ export function readReleaseMetadata(rootDir) {
   };
 }
 
+export function releaseKind(tag) {
+  if (/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(tag)) return 'stable';
+  if (/^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[1-9][0-9]*$/.test(tag)) return 'preview';
+  return 'invalid';
+}
+
 export function assertReleaseMetadata(rootDir, { version, tag }) {
   const metadata = readReleaseMetadata(rootDir);
   const mismatches = Object.entries(metadata)
     .filter(([, actual]) => actual !== version)
     .map(([field, actual]) => `${field}=${actual ?? '<missing>'}, expected ${version}`);
   const escapedVersion = version.replaceAll('.', String.raw`\.`);
-  const tagPattern = new RegExp(String.raw`^v${escapedVersion}-preview\.[1-9][0-9]*$`);
+  // A stable tag is exactly v<version>; a preview tag is v<version>-preview.<n>. Nothing else
+  // (no suffixes, no leading zeros, no other version) can reach the signing jobs.
+  const tagPattern = new RegExp(String.raw`^v${escapedVersion}(-preview\.[1-9][0-9]*)?$`);
   if (!tagPattern.test(tag)) {
-    mismatches.push(`tag=${tag}, expected v${version}-preview.<n>`);
+    mismatches.push(`tag=${tag}, expected v${version} or v${version}-preview.<n>`);
   }
   if (mismatches.length > 0) {
     throw new Error(`Release metadata mismatch: ${mismatches.join('; ')}`);

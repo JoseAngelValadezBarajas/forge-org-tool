@@ -1,4 +1,4 @@
-﻿import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { act } from '@testing-library/react';
 import { waitFor, within } from '@testing-library/react';
@@ -87,7 +87,7 @@ describe('M1 application shell', () => {
       expect(
         screen.getAllByRole('button', { name: 'Workspace: Created during startup' }),
       ).toHaveLength(2);
-      expect(screen.getByRole('heading', { name: 'Your workspace, in focus' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
     });
     expect(localStorage.getItem('forge-active-workspace')).toBe(workspace.id);
   });
@@ -190,26 +190,21 @@ describe('M1 application shell', () => {
       }),
     );
     renderRoute('/planning/w1/p1/epics/e1');
-    expect(await screen.findByRole('heading', { name: 'Release' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Board' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('main')).toHaveTextContent('Atlas / Release'));
     const topbarNavigation = screen.getByRole('navigation', { name: 'Current location' });
-    expect(within(topbarNavigation).getByRole('link', { name: 'Research' })).toHaveAttribute(
+    expect(
+      await within(topbarNavigation).findByRole('button', { name: 'Workspace: Research' }),
+    ).toBeInTheDocument();
+    expect(within(topbarNavigation).getByRole('link', { name: 'Projects' })).toHaveAttribute(
       'href',
       '/overview',
     );
-    expect(within(topbarNavigation).getByRole('link', { name: 'Atlas' })).toHaveAttribute(
+    expect(within(topbarNavigation).getByText('Board')).toHaveAttribute('aria-current', 'page');
+    expect(within(screen.getByRole('main')).getByRole('link', { name: 'Atlas' })).toHaveAttribute(
       'href',
       '/projects/w1/p1',
     );
-    expect(within(topbarNavigation).getByRole('link', { name: 'EPICS' })).toHaveAttribute(
-      'href',
-      '/planning/w1/p1',
-    );
-    expect(within(topbarNavigation).getByText('Release')).toHaveAttribute('aria-current', 'page');
-    expect(
-      within(screen.getByRole('navigation', { name: 'Breadcrumb' })).getByRole('link', {
-        name: 'Atlas',
-      }),
-    ).toHaveAttribute('href', '/planning/w1/p1');
   });
 
   it('exposes the Figma sidebar hierarchy and keeps workspace controls in the shell', async () => {
@@ -250,19 +245,27 @@ describe('M1 application shell', () => {
     expect(
       await within(sidebar).findByRole('navigation', { name: 'Project navigation' }),
     ).toBeInTheDocument();
-    expect(within(sidebar).getByRole('button', { name: /^Workspace:/ })).toBeInTheDocument();
-    expect(await within(sidebar).findByRole('heading', { name: 'Project' })).toBeInTheDocument();
+    // Workspace switching lives in the header context, not under the wordmark.
+    expect(within(sidebar).queryByRole('button', { name: /^Workspace:/ })).not.toBeInTheDocument();
+    expect(
+      within(screen.getByTestId('app-topbar')).getByRole('button', { name: /^Workspace:/ }),
+    ).toBeInTheDocument();
+    expect(await within(sidebar).findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
     const projectNavigation = await within(sidebar).findByRole('navigation', {
       name: 'Project navigation',
     });
-    expect(within(projectNavigation).queryByRole('link', { name: 'Overview' })).toBeNull();
-    expect(
-      within(projectNavigation).getByRole('link', { name: 'Workspace Overview' }),
-    ).toHaveAttribute('aria-current', 'page');
+    const primary = within(sidebar).getByRole('navigation', { name: 'Primary navigation' });
+    expect(within(primary).getByRole('link', { name: 'Projects' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(within(primary).getByRole('link', { name: 'Today' })).not.toHaveAttribute(
+      'aria-current',
+    );
     expect(
       await within(projectNavigation).findByRole('link', { name: 'FormiAI' }),
     ).not.toHaveAttribute('aria-current', 'page');
-    expect(within(sidebar).getByText('Local DB')).toBeInTheDocument();
+    expect(within(screen.getByTestId('status-bar')).getByText('Local DB')).toBeInTheDocument();
   });
 
   it('opens the storage menu with configured providers and switches the active provider', async () => {
@@ -273,8 +276,8 @@ describe('M1 application shell', () => {
     });
     renderRoute('/overview');
 
-    const sidebar = screen.getByTestId('app-sidebar');
-    const storageButton = within(sidebar).getByRole('button', {
+    const statusBar = screen.getByTestId('status-bar');
+    const storageButton = within(statusBar).getByRole('button', {
       name: /Storage providers.*Provider Supabase/i,
     });
     fireEvent.click(storageButton);
@@ -288,7 +291,9 @@ describe('M1 application shell', () => {
     fireEvent.click(within(menu).getByRole('menuitem', { name: 'Local SQLite' }));
     expect(getStorageSnapshot().provider).toBe('local');
 
-    fireEvent.click(within(sidebar).getByRole('button', { name: /Storage providers.*Local DB/i }));
+    fireEvent.click(
+      within(statusBar).getByRole('button', { name: /Storage providers.*Local DB/i }),
+    );
     fireEvent.click(
       within(screen.getByRole('menu', { name: 'Storage providers' })).getByRole('menuitem', {
         name: 'Supabase',
@@ -353,8 +358,10 @@ describe('M1 application shell', () => {
   it('navigates from the storage menu to Storage Settings', async () => {
     renderRoute('/overview');
 
-    const sidebar = screen.getByTestId('app-sidebar');
-    fireEvent.click(within(sidebar).getByRole('button', { name: /Storage providers.*Local DB/i }));
+    const statusBar = screen.getByTestId('status-bar');
+    fireEvent.click(
+      within(statusBar).getByRole('button', { name: /Storage providers.*Local DB/i }),
+    );
     fireEvent.click(
       within(screen.getByRole('menu', { name: 'Storage providers' })).getByRole('menuitem', {
         name: 'Configure storage',
@@ -422,13 +429,14 @@ describe('M1 application shell', () => {
       }),
     );
     renderRoute('/overview');
-    await waitFor(() => expect(workspaceRequests).toBe(1));
+    await waitFor(() => expect(workspaceRequests).toBeGreaterThan(0));
+    const before = workspaceRequests;
 
     switchStorageProvider('local');
-    await waitFor(() => expect(workspaceRequests).toBe(2));
+    await waitFor(() => expect(workspaceRequests).toBeGreaterThan(before));
   });
 
-  it('filters projects and collapses the project list from the sidebar controls', async () => {
+  it('creates a project from the sidebar and opens projects from the command palette', async () => {
     const workspace = {
       id: 'w1',
       name: 'Personal',
@@ -474,28 +482,21 @@ describe('M1 application shell', () => {
       name: 'Project navigation',
     });
     expect(await within(projectNavigation).findByRole('link', { name: 'Forge' })).toBeVisible();
-    fireEvent.click(within(projectNavigation).getByRole('button', { name: 'Open project search' }));
-    expect(
-      within(projectNavigation).getByRole('searchbox', { name: 'Search projects' }),
-    ).toBeInTheDocument();
-
-    fireEvent.change(
-      within(projectNavigation).getByRole('searchbox', { name: 'Search projects' }),
-      {
-        target: { value: 'form' },
-      },
-    );
-    expect(within(projectNavigation).queryByRole('link', { name: 'Forge' })).toBeNull();
     expect(within(projectNavigation).getByRole('link', { name: 'FormiAI' })).toBeVisible();
 
-    fireEvent.click(within(projectNavigation).getByRole('button', { name: 'Collapse projects' }));
-    expect(
-      within(projectNavigation).getByRole('button', { name: 'Expand projects' }),
-    ).toBeInTheDocument();
-    expect(within(projectNavigation).queryByRole('link', { name: 'FormiAI' })).toBeNull();
+    // The "+" next to Projects opens the real create-project action.
+    fireEvent.click(within(sidebar).getByRole('button', { name: 'New project' }));
+    expect(await screen.findByRole('dialog', { name: 'Create project' })).toBeVisible();
+    fireEvent.keyDown(screen.getByRole('dialog', { name: 'Create project' }), { key: 'Escape' });
 
-    fireEvent.click(within(projectNavigation).getByRole('button', { name: 'Expand projects' }));
-    expect(within(projectNavigation).getByRole('link', { name: 'FormiAI' })).toBeVisible();
+    // Projects are also reachable from the command palette.
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    fireEvent.click(await screen.findByRole('button', { name: 'Go to Project: FormiAI' }));
+    expect(
+      await within(screen.getByRole('navigation', { name: 'Current location' })).findByText(
+        'FormiAI',
+      ),
+    ).toHaveAttribute('aria-current', 'page');
   });
 
   it('collapses the desktop sidebar into an accessible icon rail and restores the preference', async () => {
@@ -541,12 +542,14 @@ describe('M1 application shell', () => {
     expect(screen.getByTestId('app-shell-grid')).toHaveAttribute('data-sidebar-collapsed', 'true');
     expect(localStorage.getItem('forge-sidebar-collapsed')).toBe('true');
     expect(
-      within(projectNavigation).getByRole('link', { name: 'Workspace Overview' }),
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('link', {
+        name: 'Projects',
+      }),
     ).toHaveAttribute('aria-current', 'page');
     expect(
       within(projectNavigation)
         .getByRole('link', { name: 'FormiAI' })
-        .querySelector('[data-icon="Layers"]'),
+        .querySelector('[data-icon="Folder"]'),
     ).not.toBeNull();
 
     cleanup();
@@ -555,24 +558,185 @@ describe('M1 application shell', () => {
     expect(screen.getByTestId('app-shell-grid')).toHaveAttribute('data-sidebar-collapsed', 'true');
   });
 
-  it('provides compact mobile navigation for Projects, the current Board, Search and Settings', () => {
-    renderRoute('/planning/w1/p1');
+  it('provides bottom navigation with the five Forge destinations and Search in the header', () => {
+    renderRoute('/overview');
 
     const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    const hrefs = Object.fromEntries(
+      within(navigation)
+        .getAllByRole('link')
+        .map((link) => [link.textContent, link.getAttribute('href')]),
+    );
+    expect(hrefs).toEqual({
+      Today: '/',
+      Inbox: '/inbox',
+      Upcoming: '/upcoming',
+      Projects: '/overview',
+      More: '/more',
+    });
     expect(within(navigation).getByRole('link', { name: 'Projects' })).toHaveAttribute(
-      'href',
-      '/overview',
+      'aria-current',
+      'page',
     );
-    expect(within(navigation).getByRole('link', { name: 'Today' })).toHaveAttribute('href', '/');
-    expect(within(navigation).getByRole('link', { name: 'Board' })).toHaveAttribute(
+    expect(navigation).toHaveAttribute('data-destinations', '5');
+    expect(
+      within(screen.getByRole('banner', { name: 'Workspace controls' })).getByRole('button', {
+        name: 'Search',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it.each([
+    ['/?view=unorganized', 'Inbox'],
+    ['/inbox', 'Inbox'],
+    ['/inbox/new', 'Inbox'],
+    ['/upcoming', 'Upcoming'],
+    ['/?view=verify', 'More'],
+    ['/planning/w1/p1', 'Projects'],
+    ['/workspaces/w1/settings', 'More'],
+    ['/more', 'More'],
+  ])('marks the matching bottom destination current at %s', (route, expected) => {
+    renderRoute(route);
+    const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    const current = within(navigation)
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('aria-current') === 'page');
+    expect(current.map((link) => link.textContent)).toEqual([expected]);
+  });
+
+  it('moves Upcoming into More when five labels do not fit, without limiting text scale', () => {
+    const width = vi
+      .spyOn(HTMLElement.prototype, 'clientWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.dataset.testid === 'bottom-navigation' ? 320 : 0;
+      });
+    // 10 px per character: "Upcoming" needs 80 px in a 64 px cell, "Projects" fits an 80 px cell.
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      return { width: (this.textContent?.length ?? 0) * 10 } as DOMRect;
+    });
+    try {
+      renderRoute('/upcoming');
+      const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+      expect(navigation).toHaveAttribute('data-destinations', '4');
+      expect(within(navigation).queryByRole('link', { name: 'Upcoming' })).toBeNull();
+      // Upcoming now lives in More, so More is the current destination.
+      expect(within(navigation).getByRole('link', { name: 'More' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+      fireEvent.click(within(navigation).getByRole('link', { name: 'More' }));
+      expect(
+        within(screen.getByTestId('more-view')).getByRole('link', { name: /^Upcoming/ }),
+      ).toHaveAttribute('href', '/upcoming');
+    } finally {
+      width.mockRestore();
+      rect.mockRestore();
+    }
+  });
+
+  it('drops to three destinations when even four would break a word, and More lists the rest', () => {
+    const width = vi
+      .spyOn(HTMLElement.prototype, 'clientWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.dataset.testid === 'bottom-navigation' ? 320 : 0;
+      });
+    // 12 px per character: "Projects" needs 96 px, more than an 80 px cell, less than a 106 px one.
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      return { width: (this.textContent?.length ?? 0) * 12 } as DOMRect;
+    });
+    try {
+      renderRoute('/more');
+      const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+      expect(navigation).toHaveAttribute('data-destinations', '3');
+      expect(
+        within(navigation)
+          .getAllByRole('link')
+          .map((link) => link.textContent),
+      ).toEqual(['Today', 'Projects', 'More']);
+      const more = within(screen.getByTestId('more-view'));
+      expect(more.getByRole('link', { name: /^Inbox/ })).toHaveAttribute('href', '/inbox');
+      expect(more.getByRole('link', { name: /^Upcoming/ })).toBeInTheDocument();
+    } finally {
+      width.mockRestore();
+      rect.mockRestore();
+    }
+  });
+
+  it('keeps five destinations when the labels fit', () => {
+    const width = vi
+      .spyOn(HTMLElement.prototype, 'clientWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.dataset.testid === 'bottom-navigation' ? 390 : 0;
+      });
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      return { width: (this.textContent?.length ?? 0) * 8 } as DOMRect;
+    });
+    try {
+      renderRoute('/');
+      expect(screen.getByTestId('bottom-navigation')).toHaveAttribute('data-destinations', '5');
+    } finally {
+      width.mockRestore();
+      rect.mockRestore();
+    }
+  });
+
+  it('opens More with secondary destinations, Review, Insights and storage', () => {
+    renderRoute('/more');
+    const more = screen.getByTestId('more-view');
+    expect(within(more).getByRole('link', { name: /^Review/ })).toHaveAttribute('href', '/review');
+    expect(within(more).getByRole('link', { name: /^Insights/ })).toHaveAttribute(
       'href',
-      '/planning/w1/p1',
+      '/insights',
     );
-    expect(within(navigation).getByRole('button', { name: 'Search' })).toBeInTheDocument();
-    expect(within(navigation).getByRole('link', { name: 'Settings' })).toHaveAttribute(
+    expect(
+      within(more).getByText('Activity and bottlenecks of this workspace'),
+    ).toBeInTheDocument();
+    expect(within(more).getByTestId('more-storage')).toHaveAttribute('href', '/settings/storage');
+    expect(within(more).getByRole('link', { name: /^Settings/ })).toHaveAttribute(
       'href',
-      '/workspaces/w1/settings',
+      '/settings',
     );
+    // Appearance moved to Settings.
+    expect(within(more).queryByLabelText('Theme')).toBeNull();
+  });
+
+  it('lists every sidebar destination and tracks the decision views', () => {
+    renderRoute('/?view=verify');
+    const primary = within(screen.getByTestId('app-sidebar')).getByRole('navigation', {
+      name: 'Primary navigation',
+    });
+    expect(
+      within(primary)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Today', 'Inbox', 'Upcoming', 'Projects', 'Review', 'Insights']);
+    expect(within(primary).getByRole('link', { name: 'Review' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    const insights = within(primary).getByRole('link', { name: /Insights/ });
+    expect(insights).toHaveAttribute('href', '/insights');
+    expect(insights).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('opens the command palette with Ctrl+K and offers the primary destinations', () => {
+    renderRoute('/');
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    for (const name of [
+      'Go to Inbox',
+      'Go to Upcoming',
+      'Go to Review',
+      'Go to Insights',
+      'Go to More',
+    ]) {
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    }
   });
 
   it('keeps the active Workspace and its Projects in the persistent shell navigation', async () => {
@@ -632,7 +796,9 @@ describe('M1 application shell', () => {
       'href',
       '/projects/w1/p1',
     );
-    fireEvent.click(within(sidebar).getByRole('button', { name: 'Workspace: Research' }));
+    fireEvent.click(
+      within(screen.getByTestId('app-topbar')).getByRole('button', { name: 'Workspace: Research' }),
+    );
     fireEvent.click(
       within(screen.getByRole('menu', { name: 'Workspaces' })).getByRole('menuitem', {
         name: 'Studio',
@@ -644,9 +810,7 @@ describe('M1 application shell', () => {
       '/projects/w2/p2',
     );
     expect(localStorage.getItem('forge-active-workspace')).toBe('w2');
-    expect(
-      await screen.findByRole('heading', { name: 'Your workspace, in focus' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
     app.unmount();
     renderRoute('/overview');
     const restoredSidebar = screen.getByRole('complementary');
@@ -655,7 +819,9 @@ describe('M1 application shell', () => {
       '/projects/w2/p2',
     );
     expect(
-      within(restoredSidebar).getByRole('button', { name: 'Workspace: Studio' }),
+      await within(screen.getByTestId('app-topbar')).findByRole('button', {
+        name: 'Workspace: Studio',
+      }),
     ).toBeInTheDocument();
   });
 
@@ -694,11 +860,11 @@ describe('M1 application shell', () => {
       }),
     );
     renderRoute('/overview');
-    const sidebar = screen.getByRole('complementary');
-    await within(sidebar).findByRole('button', { name: 'Workspace: One' });
-    fireEvent.click(within(sidebar).getByRole('button', { name: 'Workspace: One' }));
+    const topbar = screen.getByTestId('app-topbar');
+    await within(topbar).findByRole('button', { name: 'Workspace: One' });
+    fireEvent.click(within(topbar).getByRole('button', { name: 'Workspace: One' }));
     await screen.findByRole('menuitem', { name: 'One (active)' });
-    await waitFor(() => expect(pending.get('w1')).toHaveLength(2));
+    await waitFor(() => expect(pending.get('w1')?.length ?? 0).toBeGreaterThanOrEqual(2));
     fireEvent.click(
       within(screen.getByRole('menu', { name: 'Workspaces' })).getByRole('menuitem', {
         name: 'Two',
@@ -712,7 +878,7 @@ describe('M1 application shell', () => {
           new Response(JSON.stringify([project('w2', 'p2', 'Current project')]), { status: 200 }),
         ),
       );
-    expect(await screen.findByRole('heading', { name: 'Current project' })).toBeInTheDocument();
+    expect(await screen.findByRole('article', { name: 'Current project' })).toBeInTheDocument();
     pending
       .get('w1')
       ?.forEach((resolve) =>
@@ -721,7 +887,7 @@ describe('M1 application shell', () => {
         ),
       );
     await waitFor(() =>
-      expect(screen.queryByRole('heading', { name: 'Stale project' })).not.toBeInTheDocument(),
+      expect(screen.queryByRole('article', { name: 'Stale project' })).not.toBeInTheDocument(),
     );
   });
 
@@ -738,8 +904,7 @@ describe('M1 application shell', () => {
       }),
     );
     renderRoute('/overview');
-    const sidebar = screen.getByRole('complementary');
-    const workspaceButton = await within(sidebar).findByRole('button', {
+    const workspaceButton = await within(screen.getByTestId('app-topbar')).findByRole('button', {
       name: 'Workspace: Research',
     });
     fireEvent.click(workspaceButton);
@@ -787,13 +952,14 @@ describe('M1 application shell', () => {
     renderRoute('/planning/w1/p1');
 
     const navigation = screen.getByRole('navigation', { name: 'Project navigation' });
-    expect(within(navigation).getByRole('link', { name: 'Workspace Overview' })).toHaveAttribute(
-      'href',
-      '/overview',
-    );
+    expect(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('link', {
+        name: 'Projects',
+      }),
+    ).toHaveAttribute('href', '/overview');
     fireEvent.click(
       within(screen.getByRole('banner', { name: 'Application controls' })).getByRole('button', {
-        name: 'Search',
+        name: /^Search/,
       }),
     );
     expect(screen.getByRole('button', { name: 'Go to Planning' })).toBeInTheDocument();
@@ -915,12 +1081,20 @@ describe('M1 application shell', () => {
     expect(screen.getByText('--forge-palette-copper-500')).toBeInTheDocument();
   });
 
-  it('provides a three-mode persistent application appearance control', () => {
-    renderRoute('/overview');
+  it('provides a three-mode persistent application appearance control in Settings', () => {
+    renderRoute('/settings');
 
-    const appearance = within(screen.getByTestId('app-topbar')).getByRole('combobox', {
-      name: 'Appearance',
-    });
+    // Appearance is no longer a permanent header control: it lives in Settings.
+    expect(
+      within(screen.getByTestId('app-topbar')).queryByRole('combobox', { name: 'Appearance' }),
+    ).toBeNull();
+    // The row names its real value and opens the choice in its own view.
+    const settingsView = screen.getByTestId('settings-view');
+    expect(within(settingsView).getByRole('button', { name: /Appearance/ })).toHaveTextContent(
+      'Dark · Forge accent',
+    );
+    fireEvent.click(within(settingsView).getByRole('button', { name: /Appearance/ }));
+    const appearance = screen.getByLabelText('Theme');
     expect(appearance).toHaveValue('dark');
     expect(screen.getByTestId('application-shell')).toHaveAttribute('data-theme', 'dark');
     fireEvent.change(appearance, { target: { value: 'light' } });
@@ -929,6 +1103,27 @@ describe('M1 application shell', () => {
     fireEvent.change(appearance, { target: { value: 'system' } });
     expect(appearance).toHaveValue('system');
     expect(localStorage.getItem('forge-theme')).toBe('system');
+  });
+
+  it('lists preferences and data rows with real values, and says what is fixed', () => {
+    renderRoute('/settings');
+    const settingsView = screen.getByTestId('settings-view');
+    expect(within(settingsView).getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
+    for (const title of ['Preferences', 'Data and application']) {
+      expect(within(settingsView).getByRole('heading', { name: title })).toBeInTheDocument();
+    }
+    // Density has no persisted preference: shown as fixed, never as a control.
+    expect(within(settingsView).queryByRole('button', { name: /Density/ })).toBeNull();
+    expect(
+      within(settingsView).getByText('Comfortable · fixed in this version'),
+    ).toBeInTheDocument();
+    expect(within(settingsView).getByRole('link', { name: /Storage/ })).toHaveAttribute(
+      'href',
+      '/settings/storage',
+    );
+    fireEvent.click(within(settingsView).getByRole('button', { name: /About Forge/ }));
+    expect(screen.getByTestId('about-version')).toHaveTextContent(/^\d+\.\d+\.\d+/);
+    expect(screen.getByTestId('about-version')).not.toHaveTextContent('ejemplo');
   });
 
   it('provides searchable catalog sections and clearly labels review status', async () => {

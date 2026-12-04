@@ -1,0 +1,114 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 24,
+        "y": 79,
+        "h": 34
+      },
+      "observed": {
+        "x": 24,
+        "y": 79,
+        "w": 342,
+        "h": 34
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Status select",
+      "expected": {
+        "x": 24,
+        "w": 166,
+        "h": 36
+      },
+      "observed": {
+        "x": 24,
+        "y": 282,
+        "w": 166,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Criterion label",
+      "expected": {
+        "x": 52,
+        "h": 16
+      },
+      "observed": {
+        "x": 52,
+        "y": 456,
+        "w": 268,
+        "h": 16
+      },
+      "delta": {
+        "x": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Criterion mark target",
+      "expected": {
+        "w": 44,
+        "h": 44
+      },
+      "observed": {
+        "x": 11,
+        "y": 442,
+        "w": 44,
+        "h": 44
+      },
+      "delta": {
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Primary action",
+      "expected": {
+        "x": 24,
+        "w": 342,
+        "h": 44
+      },
+      "observed": {
+        "x": 24,
+        "y": 651,
+        "w": 342,
+        "h": 44
+      },
+      "delta": {
+        "x": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Criterion label",
+      "expected": "Inter 13/400 ls normal",
+      "observed": "Inter 13px/400 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

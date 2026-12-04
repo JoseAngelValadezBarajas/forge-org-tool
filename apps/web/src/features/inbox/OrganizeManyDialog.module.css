@@ -1,0 +1,22 @@
+.form {
+  display: grid;
+  gap: var(--forge-space-3, 12px);
+  min-width: 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--forge-space-3, 12px);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--forge-space-2, 8px);
+}
+.problemsTitle {
+  margin: 0 0 4px;
+}
+.problems {
+  margin: 0;
+  padding-inline-start: 18px;
+}

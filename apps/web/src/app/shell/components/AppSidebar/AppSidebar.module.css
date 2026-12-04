@@ -1,0 +1,196 @@
+/* Sidebar of Figma 390:30: 224 px, padding 22/14/20, 7 px rhythm. */
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: calc(100vh - 31px);
+  padding: 22px 14px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--forge-surface-sidebar);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  flex: none;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--forge-text);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--forge-accent);
+  color: var(--forge-bg);
+  font-size: 18px;
+  font-weight: 700;
+}
+.rule {
+  flex: none;
+  height: 1px;
+  background: var(--forge-border);
+}
+.toggle,
+.sectionButton {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  cursor: pointer;
+}
+.toggle:hover,
+.sectionButton:hover {
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+.toggle:focus-visible,
+.sectionButton:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: 1px;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.sectionTitle {
+  margin: 0;
+  padding: 0;
+  color: var(--forge-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+}
+.sectionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 22px;
+}
+.sectionRow .sectionButton {
+  width: 22px;
+  height: 22px;
+  margin-inline-end: -4px;
+}
+.item {
+  min-width: 0;
+}
+/* Geometry of the frame over the NavigationItemV2 tokens (internal to CoreFoundry 1.3.0, set in
+   this one place and pinned by the fidelity geometry test). Selection colour comes from the scoped
+   navigation theme. */
+.sidebar .item {
+  --cf-v2-navigation-item-height-horizontal: 37px;
+  --cf-v2-navigation-item-radius: 6px;
+  --cf-v2-navigation-item-padding-inline: 10px;
+  --cf-v2-navigation-item-gap: 8px;
+  --cf-v2-navigation-item-icon-size: 16px;
+  --cf-v2-navigation-item-label-font-size: 13px;
+  --cf-v2-navigation-item-meta-font-size: 11px;
+  --cf-v2-navigation-item-font-weight: 500;
+}
+.sidebar .item:not([data-active]) {
+  color: var(--forge-text);
+}
+.sidebar .item:not([data-active]):hover {
+  background: var(--forge-surface-raised);
+}
+.sidebar .item[aria-disabled='true'] {
+  color: var(--forge-text-muted);
+}
+.sidebar .projectItem {
+  --cf-v2-navigation-item-height-horizontal: 32px;
+  --cf-v2-navigation-item-gap: 10px;
+  --cf-v2-navigation-item-icon-size: 14px;
+  --cf-v2-navigation-item-label-font-size: 12px;
+}
+.count {
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+:global([data-theme='light']) .sidebar .item[data-active] .count {
+  /* On the light selected tint the muted count is 3.9:1; it follows the item colour there. Dark keeps the frame's muted count. */
+  color: inherit;
+}
+.empty,
+.error {
+  margin: 0;
+  padding: 4px 10px;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+.error {
+  color: var(--forge-danger);
+  overflow-wrap: anywhere;
+}
+.footer {
+  margin-top: auto;
+}
+
+/* Collapsed: an icon rail. Labels stay in the DOM, visually hidden, so every control keeps its
+   accessible name. */
+.sidebar[data-collapsed='true'] {
+  align-items: center;
+  overflow: visible;
+  padding-inline: 8px;
+}
+.sidebar[data-collapsed='true'] .header {
+  flex-direction: column;
+  height: auto;
+}
+.sidebar[data-collapsed='true'] .brandName,
+.sidebar[data-collapsed='true'] .sectionTitle,
+.sidebar[data-collapsed='true'] .item > span:not(:first-child) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sidebar[data-collapsed='true'] .rule {
+  width: 40px;
+}
+.sidebar[data-collapsed='true'] .nav,
+.sidebar[data-collapsed='true'] .footer {
+  align-items: center;
+}
+.sidebar[data-collapsed='true'] .sectionRow {
+  justify-content: center;
+  height: auto;
+}
+.sidebar[data-collapsed='true'] .item {
+  justify-content: center;
+  width: 40px;
+  padding-inline: 0;
+}

@@ -1,0 +1,118 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 273,
+        "y": 68,
+        "h": 36
+      },
+      "observed": {
+        "x": 273,
+        "y": 68,
+        "w": 799,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Status select",
+      "expected": {
+        "x": 273,
+        "y": 275,
+        "w": 190,
+        "h": 36
+      },
+      "observed": {
+        "x": 273,
+        "y": 275,
+        "w": 190,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Criterion label",
+      "expected": {
+        "x": 301,
+        "h": 16
+      },
+      "observed": {
+        "x": 301,
+        "y": 388,
+        "w": 725,
+        "h": 16
+      },
+      "delta": {
+        "x": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Criterion mark target",
+      "expected": {
+        "w": 44,
+        "h": 44
+      },
+      "observed": {
+        "x": 260,
+        "y": 374,
+        "w": 44,
+        "h": 44
+      },
+      "delta": {
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Primary action",
+      "expected": {
+        "x": 273,
+        "y": 595,
+        "w": 799,
+        "h": 36
+      },
+      "observed": {
+        "x": 273,
+        "y": 595,
+        "w": 799,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 30/600 ls normal",
+      "observed": "Inter 30px/600 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Criterion label",
+      "expected": "Inter 13/400 ls normal",
+      "observed": "Inter 13px/400 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

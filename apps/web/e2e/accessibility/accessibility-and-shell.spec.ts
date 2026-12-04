@@ -12,15 +12,11 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
     project: `Accessible project ${suffix}`,
   });
 
-  await page.goto('/');
-  const appearance = mobile
-    ? page.getByRole('banner', { name: 'Workspace controls' }).getByRole('combobox', {
-        name: 'Appearance',
-      })
-    : page.getByRole('banner', { name: 'Application controls' }).getByRole('combobox', {
-        name: 'Appearance',
-      });
-  await expect(page.getByRole('combobox', { name: 'Appearance' })).toHaveCount(1);
+  // Appearance lives in Settings on every form factor (the header is context and search only).
+  await page.goto('/settings');
+  const appearance = page.getByRole('combobox', { name: 'Theme' });
+  await page.getByText('Appearance', { exact: true }).first().click();
+  await expect(appearance).toHaveCount(1);
   for (const theme of ['dark', 'light', 'system']) {
     await appearance.selectOption(theme);
     await expect(page.locator('[data-testid="application-shell"]')).toHaveAttribute(
@@ -30,6 +26,7 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
   }
   await appearance.selectOption('light');
   await page.reload();
+  await page.getByText('Appearance', { exact: true }).first().click();
   await expect(appearance).toHaveValue('light');
   await page.goto(`/planning/${workspace.id}/${project.id}`);
 
@@ -37,13 +34,14 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
     ? page.getByRole('banner', { name: 'Workspace controls' }).getByRole('button', {
         name: 'Search',
       })
-    : page.getByTestId('app-topbar').getByRole('button', { name: 'Search' });
+    : page.getByTestId('app-topbar').getByRole('button', { name: /^Search/ });
   if (mobile) {
     const workspaceBox = await page.getByRole('button', { name: /^Workspace:/ }).boundingBox();
     const paletteBox = await openPalette.boundingBox();
     expect(workspaceBox).not.toBeNull();
     expect(paletteBox).not.toBeNull();
-    expect(workspaceBox!.x + workspaceBox!.width).toBeLessThanOrEqual(paletteBox!.x);
+    // Figma 390:180: the brand, then Search, then the workspace circle at the trailing edge.
+    expect(paletteBox!.x + paletteBox!.width).toBeLessThanOrEqual(workspaceBox!.x);
   }
   await openPalette.focus();
   await page.keyboard.press('Enter');

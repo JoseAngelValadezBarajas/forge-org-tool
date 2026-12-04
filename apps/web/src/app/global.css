@@ -5,6 +5,8 @@
 }
 html {
   font-family: var(--forge-font-ui);
+  /* Keep an element scrolled into view clear of the fixed status bar and bottom navigation. */
+  scroll-padding-block-end: 96px;
 }
 body {
   margin: 0;
@@ -21,6 +23,36 @@ a {
 a:focus-visible {
   outline: 2px solid var(--forge-accent);
   outline-offset: 3px;
+}
+
+/* High contrast is a CoreFoundry V2 mode: only the V2 roles change. The compositions of the Forge 0.2.0
+   slice (marked data-hc-bridge) were drawn with V1 tokens, so in high contrast they read the V2 roles
+   instead of keeping the dark Forge surfaces. Other pages are untouched. */
+[data-cf-mode='high-contrast'] [data-hc-bridge] {
+  --forge-bg: var(--cf-v2-surface);
+  --forge-surface-sidebar: var(--cf-v2-surface);
+  --forge-surface-raised: var(--cf-v2-surface-container);
+  --forge-surface-hover: var(--cf-v2-surface-container);
+  --forge-text: var(--cf-v2-on-surface);
+  --forge-text-muted: var(--cf-v2-on-surface-variant);
+  --forge-text-subtle: var(--cf-v2-on-surface-variant);
+  --forge-border: var(--cf-v2-outline);
+  --forge-border-subtle: var(--cf-v2-outline);
+  --forge-accent: var(--cf-v2-action-primary);
+}
+
+/* Selected surface of the design (`forge/surface-selected`): the subtle copper tint behind the
+   active navigation item, a selected Inbox row and a day with tasks. Dark uses the frame's value
+   (the same one the navigation theme overrides); Light and High contrast use the engine's own
+   primary container, which is what NavigationItemV2 paints there. */
+[data-theme] {
+  --app-surface-selected: var(--cf-v2-primary-container);
+}
+[data-theme='dark'] {
+  --app-surface-selected: #30261e;
+}
+[data-cf-mode='high-contrast'] {
+  --app-surface-selected: var(--cf-v2-primary-container);
 }
 
 /* CardV2 wraps its children in a body element. Cards that act as flex/grid containers

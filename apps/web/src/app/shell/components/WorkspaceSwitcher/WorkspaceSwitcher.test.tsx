@@ -30,22 +30,3 @@ it('shows an accessible menu and reports a real selection change', () => {
   );
   expect(onManage).toHaveBeenCalledOnce();
 });
-
-it('keeps the compact workspace menu accessible', () => {
-  render(
-    <WorkspaceSwitcher
-      compact
-      value="w1"
-      workspaces={[{ id: 'w1', name: 'Local' }]}
-      onChange={vi.fn()}
-      onManage={vi.fn()}
-    />,
-  );
-
-  expect(screen.getByTestId('workspace-compact-control')).toBeInTheDocument();
-  expect(
-    within(screen.getByTestId('workspace-compact-control')).getByRole('button', {
-      name: 'Workspace: Local',
-    }),
-  ).toBeInTheDocument();
-});

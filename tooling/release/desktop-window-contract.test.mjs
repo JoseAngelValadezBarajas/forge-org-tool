@@ -230,7 +230,7 @@ test('installed WebView UI Automation supports stateful accessible buttons', asy
   assert.match(smoke, /Top-level windows:/);
 });
 
-test('installed acceptance opens Project Overview and follows its board link', async () => {
+test('installed acceptance creates a project and follows Project Overview to its Epic and Work Item', async () => {
   const smoke = await readFile('tooling/release/desktop-nsis-smoke.ps1', 'utf8');
 
   assert.match(smoke, /Edit\) 'Capture a task'/, 'the installed app lands on Today');
@@ -241,7 +241,8 @@ test('installed acceptance opens Project Overview and follows its board link', a
   );
   assert.match(
     smoke,
-    /Invoke-ForgeElement \$root \(\[System\.Windows\.Automation\.ControlType\]::Hyperlink\) \$projectName[\s\S]*?Wait-ForgeAutomationElement \$root \(\[System\.Windows\.Automation\.ControlType\]::Text\) 'Project Overview'[\s\S]*?Invoke-ForgeElement \$root \(\[System\.Windows\.Automation\.ControlType\]::Hyperlink\) 'Open planning board'[\s\S]*?Wait-ForgeAutomationElement \$root \(\[System\.Windows\.Automation\.ControlType\]::Text\) 'Project Board'/,
+    /Button\) 'New project'[\s\S]*?Edit\) 'Project name' \$createdProjectName[\s\S]*?Button\) 'Create project'[\s\S]*?Hyperlink\) \$createdProjectName[\s\S]*?Button\) 'New Epic'/,
+    'a uniquely named project is created from the sidebar and opened on its overview',
   );
   assert.match(
     smoke,
@@ -260,7 +261,7 @@ test('installed acceptance follows the Today landing state and verifies capture 
 
   assert.match(
     smoke,
-    /Set-ForgeElementValue \$root \(\[System\.Windows\.Automation\.ControlType\]::Edit\) 'Capture a task' "\$taskName tomorrow"[\s\S]*?ControlType\]::Button\) 'Add'[\s\S]*?ControlType\]::Hyperlink\) \$taskName[\s\S]*?Assert-ForgeSqliteRecord \$databasePath 'features' \$taskName/,
+    /Set-ForgeElementValue \$root \(\[System\.Windows\.Automation\.ControlType\]::Edit\) 'Capture a task' "\$taskName tomorrow"[\s\S]*?ControlType\]::Button\) 'Add task'[\s\S]*?ControlType\]::Hyperlink\) \$taskName[\s\S]*?Assert-ForgeSqliteRecord \$databasePath 'features' \$taskName/,
     'a task captured on Today is verified in SQLite',
   );
   assert.doesNotMatch(

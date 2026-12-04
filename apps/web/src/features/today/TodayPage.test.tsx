@@ -11,6 +11,7 @@ import {
   type Workspace,
 } from '@forge-org/api-client';
 import { TodayPage } from './TodayPage';
+import { TodayDataProvider } from './TodayDataProvider';
 import { formatLocalDate } from './quickCapture';
 
 const stamps = { created_at: '2026-11-01T00:00:00Z', updated_at: '2026-11-01T00:00:00Z' };
@@ -54,7 +55,9 @@ function overview(...features: Feature[]): PlanningOverview {
 function renderToday() {
   return render(
     <MemoryRouter>
-      <TodayPage />
+      <TodayDataProvider>
+        <TodayPage />
+      </TodayDataProvider>
     </MemoryRouter>,
   );
 }
@@ -93,7 +96,7 @@ describe('Today', () => {
     expect(createProject).toHaveBeenCalledWith('w1', 'Inbox');
     expect(events).toEqual(['forge:workspace-created', 'forge:projects-changed']);
     expect(localStorage.getItem('forge-active-workspace')).toBe('w1');
-    expect(screen.getByText('Nothing to do yet')).toBeInTheDocument();
+    expect(screen.getByText(/Nothing to do yet/)).toBeInTheDocument();
     window.removeEventListener('forge:workspace-created', listener);
     window.removeEventListener('forge:projects-changed', listener);
   });
@@ -122,9 +125,9 @@ describe('Today', () => {
 
     const overdue = await screen.findByRole('region', { name: /Overdue/ });
     expect(within(overdue).getByRole('link', { name: 'Late invoice' })).toBeInTheDocument();
-    expect(within(overdue).getByText('3 days overdue')).toBeInTheDocument();
+    expect(within(overdue).getByText(/3 days overdue/)).toBeInTheDocument();
     expect(
-      within(screen.getByRole('region', { name: /^Today/ })).getByRole('link', {
+      within(screen.getByRole('region', { name: /For today/ })).getByRole('link', {
         name: 'Ship build',
       }),
     ).toBeInTheDocument();
@@ -144,7 +147,7 @@ describe('Today', () => {
       }),
     ).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Already done' })).not.toBeInTheDocument();
-    expect(screen.getByText('2 need your attention')).toBeInTheDocument();
+    expect(screen.getByTestId('daily-progress')).toHaveTextContent('0 of 2 tasks completed');
     expect(screen.getByRole('link', { name: 'Ship build' })).toHaveAttribute(
       'href',
       '/planning/w1/p1/features/Ship build',
@@ -158,8 +161,8 @@ describe('Today', () => {
 
     const input = await screen.findByRole('textbox', { name: 'Capture a task' });
     fireEvent.change(input, { target: { value: 'Fix login tomorrow' } });
-    expect(screen.getByText('Due Tomorrow')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+    expect(screen.getByText(/Due Tomorrow/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add task' }));
 
     await waitFor(() =>
       expect(createFeature).toHaveBeenCalledWith('w1', 'p1', 'Fix login', undefined, {
@@ -194,7 +197,7 @@ describe('Today', () => {
     const createFeature = vi.spyOn(organizationApi, 'createFeature');
     renderToday();
     await screen.findByRole('textbox', { name: 'Capture a task' });
-    expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Add task' })).toBeDisabled();
     fireEvent.submit(screen.getByRole('form', { name: 'Quick capture' }));
     expect(createFeature).not.toHaveBeenCalled();
   });
@@ -226,7 +229,7 @@ describe('Today', () => {
     });
   });
 
-  it('changes and clears a due date from the row', async () => {
+  it('changes and clears a due date from the row menu', async () => {
     vi.mocked(organizationApi.planningOverview).mockResolvedValue(
       overview(feature('Plan sprint', { due_date: addDays(3) })),
     );
@@ -236,20 +239,21 @@ describe('Today', () => {
       .mockResolvedValueOnce(feature('Plan sprint', { due_date: null }));
     renderToday();
 
-    const date = await screen.findByLabelText('Due date for Plan sprint');
-    fireEvent.change(date, { target: { value: addDays(0) } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Actions for Plan sprint' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Due today' }));
     await waitFor(() =>
       expect(updateFeature).toHaveBeenCalledWith('w1', 'p1', 'Plan sprint', {
         due_date: addDays(0),
       }),
     );
     expect(
-      within(await screen.findByRole('region', { name: /^Today/ })).getByRole('link', {
+      within(await screen.findByRole('region', { name: /For today/ })).getByRole('link', {
         name: 'Plan sprint',
       }),
     ).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText('Due date for Plan sprint'), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Actions for Plan sprint' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Clear date' }));
     await waitFor(() =>
       expect(updateFeature).toHaveBeenLastCalledWith('w1', 'p1', 'Plan sprint', {
         due_date: null,
@@ -260,6 +264,25 @@ describe('Today', () => {
         name: 'Plan sprint',
       }),
     ).toBeInTheDocument();
+  });
+
+  it('sets a due date from the date dialog', async () => {
+    vi.mocked(organizationApi.planningOverview).mockResolvedValue(overview(feature('Plan sprint')));
+    const updateFeature = vi
+      .spyOn(organizationApi, 'updateFeature')
+      .mockResolvedValue(feature('Plan sprint', { due_date: addDays(2) }));
+    renderToday();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Actions for Plan sprint' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Choose a date…' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Due date' });
+    fireEvent.change(within(dialog).getByLabelText('Due date'), { target: { value: addDays(2) } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    await waitFor(() =>
+      expect(updateFeature).toHaveBeenCalledWith('w1', 'p1', 'Plan sprint', {
+        due_date: addDays(2),
+      }),
+    );
   });
 
   it('moves overdue work to today with one click, one task or all of it', async () => {
@@ -276,12 +299,13 @@ describe('Today', () => {
       );
     renderToday();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Move Late A to today' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Actions for Late A' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Due today' }));
     await waitFor(() =>
       expect(updateFeature).toHaveBeenCalledWith('w1', 'p1', 'Late A', { due_date: addDays(0) }),
     );
     expect(
-      within(await screen.findByRole('region', { name: /^Today/ })).getByRole('link', {
+      within(await screen.findByRole('region', { name: /For today/ })).getByRole('link', {
         name: 'Late A',
       }),
     ).toBeInTheDocument();
@@ -294,7 +318,7 @@ describe('Today', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Moved 1 overdue to today');
   });
 
-  it('shows the project name only when there is more than one project', async () => {
+  it('shows the project of each task as its secondary line', async () => {
     const side: Project = { ...inbox, id: 'p2', name: 'Side project' };
     vi.mocked(organizationApi.listProjects).mockResolvedValue([inbox, side]);
     vi.mocked(organizationApi.planningOverview).mockImplementation(async (_w, projectId) =>
@@ -358,7 +382,8 @@ describe('Organize', () => {
 
   async function openDialog() {
     renderToday();
-    fireEvent.click(await screen.findByRole('button', { name: 'Organize Fix login' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Actions for Fix login' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Organize…' }));
     return screen.findByRole('dialog', { name: /Organize task/ });
   }
 
@@ -403,7 +428,7 @@ describe('Organize', () => {
     );
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(screen.getByRole('status')).toHaveTextContent('Organized “Fix login”');
-    expect(screen.getByText('Bug')).toBeInTheDocument();
+    expect(screen.getByText(/^Bug · /)).toBeInTheDocument();
   });
 
   it('moves the task to another project and Epic and shows its new project', async () => {
@@ -468,7 +493,9 @@ describe('Decision views', () => {
   function renderAt(entry: string) {
     return render(
       <MemoryRouter initialEntries={[entry]}>
-        <TodayPage />
+        <TodayDataProvider>
+          <TodayPage />
+        </TodayDataProvider>
       </MemoryRouter>,
     );
   }
@@ -508,39 +535,44 @@ describe('Decision views', () => {
     vi.restoreAllMocks();
   });
 
+  async function openViews() {
+    fireEvent.click(await screen.findByRole('button', { name: 'Views' }));
+    return screen.findByRole('menu', { name: 'Views' });
+  }
+
   it('shows how many items each view has before it is opened', async () => {
     renderAt('/');
-    const views = await screen.findByRole('group', { name: 'Views' });
-    expect(within(views).getByRole('button', { name: /Blocked/ })).toHaveTextContent('1');
-    expect(within(views).getByRole('button', { name: /Verify/ })).toHaveTextContent('1');
-    expect(within(views).getByRole('button', { name: /Stalled/ })).toHaveTextContent('1');
-    expect(within(views).getByRole('button', { name: /Upcoming/ })).toHaveTextContent('1');
-    expect(within(views).getByRole('button', { name: /Unorganized/ })).toHaveTextContent('5');
-    expect(within(views).getByRole('button', { name: /^Due/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    const menu = await openViews();
+    expect(within(menu).getByRole('menuitem', { name: /^Blocked · 1/ })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: /^Review · 1/ })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: /^Stalled · 1/ })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: /^Upcoming · 1/ })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: /^Inbox · 5/ })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: /^Today.*\(current\)/ })).toBeInTheDocument();
   });
 
   it('opens Blocked and says what each item is waiting on', async () => {
     renderAt('/');
-    fireEvent.click(await screen.findByRole('button', { name: /Blocked/ }));
+    fireEvent.click(within(await openViews()).getByRole('menuitem', { name: /^Blocked/ }));
     const region = await screen.findByRole('region', { name: /Blocked/ });
     expect(within(region).getByRole('link', { name: 'ui' })).toBeInTheDocument();
-    expect(within(region).getByText('Blocked by api')).toBeInTheDocument();
+    expect(within(region).getByText(/Blocked by api/)).toBeInTheDocument();
     expect(within(region).queryByRole('link', { name: 'api' })).not.toBeInTheDocument();
   });
 
   it('opens a view straight from its URL, so it can be linked', async () => {
     renderAt('/?view=verify');
-    const region = await screen.findByRole('region', { name: /Verify/ });
+    const region = await screen.findByRole('region', { name: /Review/ });
     expect(within(region).getByRole('link', { name: 'Review copy' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Verify/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('heading', { name: 'Review' })).toBeInTheDocument();
+    expect(
+      within(await openViews()).getByRole('menuitem', { name: /^Review.*\(current\)/ }),
+    ).toBeInTheDocument();
   });
 
   it('explains how stale an item is', async () => {
     renderAt('/?view=stalled');
-    expect(await screen.findByText('No activity for 30 days')).toBeInTheDocument();
+    expect(await screen.findByText(/No activity for 30 days/)).toBeInTheDocument();
   });
 
   it('shows an empty message when a view has nothing, and falls back from an unknown view', async () => {
@@ -550,10 +582,7 @@ describe('Decision views', () => {
     cleanup();
 
     renderAt('/?view=everything');
-    expect(await screen.findByRole('button', { name: /^Due/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(await screen.findByRole('heading', { name: 'Today' })).toBeInTheDocument();
   });
 
   it('acts on an item inside a view like anywhere else', async () => {

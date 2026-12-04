@@ -1,0 +1,108 @@
+{
+  "startedAt": "2026-12-04T05:15:38.245Z",
+  "checks": [
+    {
+      "name": "host is WebView2 (Edg UA, tauri origin)",
+      "ok": true,
+      "detail": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+    },
+    {
+      "name": "sidebar visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar is 224 px wide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "active item is the subtle copper tint",
+      "ok": true,
+      "detail": "rgb(48, 38, 30)"
+    },
+    {
+      "name": "primary destinations",
+      "ok": true,
+      "detail": "Today,Inbox,Upcoming,Projects,Review,Insights"
+    },
+    {
+      "name": "Today is current",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Insights disabled and not a link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "storage provider shown in the status bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no workspace dropdown under the wordmark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "workspace context in the header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no Appearance select in the header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Today shows real capture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Upcoming navigates",
+      "ok": true,
+      "detail": "http://tauri.localhost/?view=upcoming"
+    },
+    {
+      "name": "Ctrl+K opens the palette",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar collapses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "collapsed destination keeps its name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab moves to Inbox",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "More route renders in the host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "url": "about:blank",
+  "viewport": {
+    "w": 1200,
+    "h": 800,
+    "dpr": 1
+  },
+  "finishedAt": "2026-12-04T05:15:42.319Z"
+}

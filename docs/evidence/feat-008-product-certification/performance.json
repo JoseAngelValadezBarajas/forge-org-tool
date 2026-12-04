@@ -1,0 +1,21 @@
+{
+  "method": "Playwright, headless Chromium, 1120x760, local web server + SQLite API, wall clock from goto to the first expected element; one run each",
+  "data": {
+    "projects": 5,
+    "workItems": 200
+  },
+  "pageLoadMs": {
+    "Today": 748,
+    "Projects": 346,
+    "Board": 351,
+    "Review": 550,
+    "Insights": 537,
+    "Settings": 302
+  },
+  "navigationClickMs": {
+    "Review": 168,
+    "Insights": 190,
+    "Today": 163
+  },
+  "usedJsHeapMb": 65
+}

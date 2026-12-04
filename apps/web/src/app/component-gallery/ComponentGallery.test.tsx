@@ -65,4 +65,21 @@ describe('Component Host', () => {
     expect(within(headerPreview as HTMLElement).getByText('12')).toBeInTheDocument();
     expect(screen.getByText(/exact page-20 empty-state master unconfirmed/i)).toBeInTheDocument();
   });
+
+  it('previews the CoreFoundry 1.3 adaptive components from the published package', () => {
+    renderHost();
+
+    const section = screen.getByTestId('corefoundry-1-3');
+    for (const id of [
+      'navigation-item-v2',
+      'list-item-v2',
+      'checkbox-v2-circle',
+      'form-field-v2',
+    ]) {
+      expect(section.querySelector(`[data-component-id="${id}"]`)).toBeInTheDocument();
+    }
+    expect(within(section).getByRole('navigation', { name: 'Bottom bar example' })).toBeVisible();
+    expect(section.querySelector('[data-shape="circle"] input[type="checkbox"]')).not.toBeNull();
+    expect(within(section).getByText('Add a description.')).toBeInTheDocument();
+  });
 });

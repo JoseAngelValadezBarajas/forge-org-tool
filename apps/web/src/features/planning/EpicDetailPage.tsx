@@ -1,118 +1,184 @@
-import { Link } from 'react-router-dom';
-import { type Feature } from '@forge-org/api-client';
+import { FigmaIcon } from '../../design/figmaIcons';
 import {
   AlertV2,
-  BadgeV2,
   ButtonV2,
   CardV2,
+  DropdownMenuV2,
   FeedbackStateV2,
-  TabsV2,
+  SelectV2,
+  TextInputV2,
 } from '@corefoundry-labs/forge-ui';
-import { KanbanColumn, PLANNING_COLUMN_STATUSES } from './components/KanbanColumn/KanbanColumn';
-import styles from './EpicDetailPage.module.css';
+import type { Feature } from '@forge-org/api-client';
+import { Link, useParams } from 'react-router-dom';
+import { PLANNING_COLUMN_STATUSES, PriorityOptions } from './components';
+import type { PlanningColumnStatus } from './components/KanbanColumn/KanbanColumn';
 import { useEpicDetailController } from './useEpicDetailController';
 import { EpicEditDialog } from './epic-detail/EpicEditDialog';
-import { EpicItemCard } from './epic-detail/EpicItemCard';
-import { FeatureFilters } from './epic-detail/FeatureFilters';
 import { WorkItemCreateDialog } from './epic-detail/WorkItemCreateDialog';
+import styles from './EpicDetailPage.module.css';
 
 export function EpicDetailPage() {
+  const { workspaceId, projectId, epicId } = useParams();
+  return <WorkBoard key={`${workspaceId}/${projectId}/${epicId ?? ''}`} />;
+}
+
+function WorkBoard() {
   const model = useEpicDetailController();
   const {
-    workspaceId,
-    projectId,
-    epicId,
     project,
     epic,
-    features,
-    error,
-    saved,
-    loading,
-    setEditing,
-    setCreateItemOpen,
-    mobileStatus,
-    setMobileStatus,
+    epicId,
+    projectId,
+    workspaceId,
     isMobile,
-    load,
-    moveFeature,
-    filteredFeatures,
+    mobileStatus,
     readOnly,
-    completedCount,
+    filteredFeatures,
     legacyFeatures,
+    loading,
+    error,
+    openCreate,
+    changeColumn,
+    moveFeature,
+    featurePointerDrag,
   } = model;
-
-  const itemCard = (feature: Feature) => (
-    <EpicItemCard {...model} key={feature.id} feature={feature} />
+  const projectPath = `/planning/${workspaceId}/${projectId}`;
+  const position = PLANNING_COLUMN_STATUSES.findIndex(({ value }) => value === mobileStatus);
+  const columns = isMobile
+    ? PLANNING_COLUMN_STATUSES.slice(position, position + 1)
+    : PLANNING_COLUMN_STATUSES;
+  const extraFilters = (
+    <>
+      <TextInputV2
+        size="sm"
+        aria-label="Find Work Items"
+        placeholder="Search"
+        value={model.featureSearch}
+        onChange={(event) => model.setFeatureSearch(event.target.value)}
+      />
+      <TextInputV2
+        size="sm"
+        aria-label="Filter Work Items by tag"
+        placeholder="Tag"
+        value={model.featureTag}
+        onChange={(event) => model.setFeatureTag(event.target.value)}
+      />
+    </>
   );
-  const featureFilters = <FeatureFilters {...model} />;
-  return (
-    <div className={styles.stack}>
-      <header className={styles.heading}>
-        <div className={styles.titleGroup}>
-          {!isMobile && <p className={styles.eyebrow}>Epic Board</p>}
-          <h1>{epic?.title ?? 'Epic Board'}</h1>
-          {isMobile ? (
-            <p className={styles.mobileProgress}>
-              {features.length} work items · {completedCount} completed
-            </p>
-          ) : (
-            <p className={styles.epicDescription}>{epic?.description || 'No description yet.'}</p>
-          )}
-        </div>
-        {epic && !readOnly && !isMobile && (
-          <ButtonV2
-            className={styles.primaryAction}
-            aria-label="New Work Item"
-            onClick={() => setCreateItemOpen(true)}
-          >
-            + New Item
-          </ButtonV2>
+  const filters = (
+    <>
+      <SelectV2
+        className={styles.filter}
+        size="sm"
+        aria-label="Work Item type"
+        value={model.featureKind}
+        onChange={(event) => model.setFeatureKind(event.target.value)}
+      >
+        <option value="all">All types</option>
+        <option value="story">Story</option>
+        <option value="bug">Bug</option>
+      </SelectV2>
+      <SelectV2
+        className={styles.filter}
+        size="sm"
+        aria-label="Work Item priority"
+        value={model.featurePriority}
+        onChange={(event) => model.setFeaturePriority(event.target.value)}
+      >
+        <option value="all">Priority</option>
+        <PriorityOptions />
+      </SelectV2>
+    </>
+  );
+
+  function renderItem(item: Feature) {
+    const kind = item.kind === 'bug' ? 'Bug' : 'Story';
+    return (
+      <CardV2
+        data-layout="flow"
+        key={item.id}
+        as="article"
+        variant="outlined"
+        className={styles.item}
+        aria-label={item.title}
+        data-testid="board-work-item"
+        data-dragging={featurePointerDrag.draggingId === item.id}
+        onPointerDown={
+          readOnly || isMobile ? undefined : (event) => featurePointerDrag.start(item.id, event)
+        }
+        draggable={!readOnly && !isMobile}
+        onDragStart={(event) => {
+          event.dataTransfer.setData('text/forge-feature-id', item.id);
+          event.dataTransfer.effectAllowed = 'move';
+        }}
+      >
+        <span className={styles.identifier} title={item.id}>
+          {item.kind === 'bug' ? 'BUG' : 'US'}-{item.id.slice(0, 8).toUpperCase()}
+        </span>
+        <Link className={styles.itemLink} to={`${projectPath}/features/${item.id}`}>
+          {item.title}
+        </Link>
+        <span className={styles.meta}>
+          {kind} · <span>{item.priority}</span>
+        </span>
+        {!readOnly && (
+          <DropdownMenuV2
+            aria-label={`Move ${item.title} to status`}
+            align="end"
+            items={[
+              ...PLANNING_COLUMN_STATUSES.map(({ label, value }) => ({
+                label,
+                id: value,
+                disabled: value === item.status,
+                onSelect: () => {
+                  void moveFeature(item, { status: value });
+                },
+              })),
+              { type: 'separator', id: 'priority-separator' },
+              ...(['low', 'medium', 'high', 'critical'] as const).map((priority) => ({
+                id: priority,
+                label: `Priority · ${priority}`,
+                disabled: priority === item.priority,
+                onSelect: () => {
+                  void moveFeature(item, { priority });
+                },
+              })),
+            ]}
+            trigger={
+              <ButtonV2 variant="ghost" className={styles.move} aria-label={`Move ${item.title}`}>
+                ⋯
+              </ButtonV2>
+            }
+          />
         )}
-        {epic && !readOnly && isMobile && (
-          <ButtonV2
-            variant="secondary"
-            className={styles.mobileEditAction}
-            aria-label="Edit Epic"
-            onClick={() => setEditing(true)}
-          >
-            ✎
-          </ButtonV2>
+      </CardV2>
+    );
+  }
+
+  return (
+    <div className={styles.stack} data-hc-bridge="">
+      <header className={styles.heading}>
+        <h1>Board</h1>
+        <p>
+          {project && <Link to={`/projects/${workspaceId}/${projectId}`}>{project.name}</Link>}
+          {epic && <> / {epic.title}</>}
+        </p>
+        {project && (
+          <details className={styles.mobileFilters}>
+            <summary aria-label="Board filters">⋯</summary>
+            <div>
+              {isMobile && filters}
+              {extraFilters}
+            </div>
+          </details>
         )}
       </header>
-      {!isMobile && (
-        <details className={styles.epicActions}>
-          <summary>Epic actions</summary>
-          <nav aria-label="Epic actions" className={styles.pageLinks}>
-            <Link to={`/planning/${workspaceId}/${projectId}`}>Back to Project Board</Link>
-            {isMobile ? (
-              <details className={styles.mobileEpicActions}>
-                <summary>More Epic actions</summary>
-                <Link to={`/transfer/${workspaceId}/${projectId}/epics/${epicId}`}>
-                  Import / export Epic
-                </Link>
-                <Link to={`/transfer/${workspaceId}/${projectId}/work-items/${epicId}`}>
-                  Import / export Stories and Bugs
-                </Link>
-              </details>
-            ) : (
-              <>
-                <Link to={`/transfer/${workspaceId}/${projectId}/epics/${epicId}`}>
-                  Import / export Epic
-                </Link>
-                <Link to={`/transfer/${workspaceId}/${projectId}/work-items/${epicId}`}>
-                  Import / export Stories and Bugs
-                </Link>
-              </>
-            )}
-          </nav>
-        </details>
-      )}
-      {loading && <FeedbackStateV2 state="loading" title="Loading Epic…" />}
+      {loading && <FeedbackStateV2 state="loading" title="Loading Board…" />}
       {error && (
         <AlertV2
           tone="error"
           actions={
-            <ButtonV2 type="button" variant="secondary" onClick={() => void load()}>
+            <ButtonV2 variant="secondary" onClick={() => void model.load()}>
               Retry
             </ButtonV2>
           }
@@ -120,168 +186,152 @@ export function EpicDetailPage() {
           {error}
         </AlertV2>
       )}
-      {epic?.id === epicId && !loading && (
+      {project && (!epicId || epic?.id === epicId) && !loading && (
         <>
+          {model.saved && <AlertV2 tone="success">Epic saved.</AlertV2>}
           {readOnly && (
             <AlertV2 tone="info">
-              {project?.status !== 'active'
-                ? 'This is an archived project. Epic details are read-only.'
-                : 'This Epic is archived. Epic details are read-only.'}
+              {epic?.archived_at ? 'This Epic is archived.' : 'This is an archived project.'} Board
+              is read-only.
             </AlertV2>
           )}
-          {saved && <AlertV2 tone="success">Epic saved.</AlertV2>}
-          <CardV2
-            data-layout="flow"
-            variant="outlined"
-            as="section"
-            aria-label="Epic context"
-            className={styles.epicSummary}
-          >
-            <p className={styles.progress}>
-              {features.length} work items <span>•</span> {completedCount} completed <span>•</span>{' '}
-              {features.length ? Math.round((completedCount / features.length) * 100) : 0}% progress
-            </p>
-            <BadgeV2 className={styles.priority}>{epic.priority} priority</BadgeV2>
-            <div className={styles.epicTags}>
-              {epic.tags?.map((tag: string) => (
-                <BadgeV2 key={tag}>{tag}</BadgeV2>
-              ))}
+          {!isMobile && (
+            <div className={styles.toolbar}>
+              {filters}
+              {!readOnly && (
+                <ButtonV2
+                  className={styles.primary}
+                  aria-label="New Work Item"
+                  onClick={() => openCreate()}
+                >
+                  + Work item
+                </ButtonV2>
+              )}
             </div>
-            <Link
-              className={styles.export}
-              to={`/transfer/${workspaceId}/${projectId}/work-items/${epicId}`}
-              aria-label="Import / export Stories and Bugs"
-            >
-              Export ↗
-            </Link>
-            {!readOnly && (
+          )}
+          {isMobile && (
+            <div className={styles.selector} role="group" aria-label="Board columns">
               <ButtonV2
                 variant="ghost"
-                className={styles.editEpicAction}
-                aria-label="Edit Epic"
-                onClick={() => setEditing(true)}
+                aria-label="Previous column"
+                aria-disabled={position === 0}
+                onClick={() => changeColumn(-1)}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    changeColumn(event.key === 'ArrowLeft' ? -1 : 1);
+                  }
+                }}
               >
-                ⋯
+                <FigmaIcon name="ArrowLeft" size={18} />
               </ButtonV2>
-            )}
-          </CardV2>
-          <EpicEditDialog {...model} />
-          <section aria-label="Epic Board" className={styles.boardSection}>
-            {!isMobile && featureFilters}
-            {features.length === 0 && <p>No Work Items linked to this Epic yet.</p>}
-            {
-              <>
-                {isMobile ? (
-                  <div className={styles.mobileBoard}>
-                    <TabsV2
-                      aria-label="Epic Work Item status"
-                      defaultValue={mobileStatus}
-                      onValueChange={setMobileStatus}
-                      items={PLANNING_COLUMN_STATUSES.filter(({ value }) =>
-                        ['ready', 'in_progress', 'verify'].includes(value),
-                      ).map(({ value, label }) => {
-                        const mobileLabel = value === 'in_progress' ? 'In Progress' : label;
-                        return {
-                          id: value,
-                          label: `${mobileLabel} ${features.filter((feature) => feature.status === value).length}`,
-                          content: (
-                            <>
-                              <h2 className={styles.mobileStatusHeading}>{mobileLabel}</h2>
-                              <div className={styles.mobileItems}>
-                                {filteredFeatures.filter((feature) => feature.status === value)
-                                  .length === 0 ? (
-                                  <p>No Work Items in {mobileLabel}.</p>
-                                ) : (
-                                  filteredFeatures
-                                    .filter((feature) => feature.status === value)
-                                    .map(itemCard)
-                                )}
-                              </div>
-                            </>
-                          ),
-                        };
-                      })}
-                    />
-                  </div>
-                ) : (
-                  <div
-                    className={styles.board}
-                    data-testid="epic-work-item-board"
-                    data-scroll-axis="both"
-                    role="region"
-                    tabIndex={0}
-                  >
-                    {PLANNING_COLUMN_STATUSES.map(({ value: boardStatus }) => (
-                      <KanbanColumn
-                        key={boardStatus}
-                        status={boardStatus}
-                        emptyMessage="No Work Items in this status."
-                        compact
-                        headerCount={
-                          filteredFeatures.filter((feature) => feature.status === boardStatus)
-                            .length
-                        }
-                        onDrop={(event, destination) => {
-                          event.preventDefault();
-                          if (readOnly) return;
-                          const id =
-                            event.dataTransfer.getData('text/forge-feature-id') ||
-                            event.dataTransfer.getData('text/plain');
-                          const item = features.find((feature) => feature.id === id);
-                          if (item && item.status !== destination)
-                            void moveFeature(item, { status: destination });
-                        }}
-                      >
-                        {filteredFeatures
-                          .filter((feature) => feature.status === boardStatus)
-                          .map(itemCard)}
-                        {!readOnly && (
-                          <ButtonV2
-                            variant="ghost"
-                            className={styles.addItem}
-                            onClick={() => setCreateItemOpen(true)}
-                          >
-                            + Add item
-                          </ButtonV2>
-                        )}
-                      </KanbanColumn>
-                    ))}
-                  </div>
-                )}
-                {isMobile && !readOnly && (
-                  <ButtonV2
-                    className={styles.mobileNewItem}
-                    onClick={() => setCreateItemOpen(true)}
-                  >
-                    New Work Item
+              <span aria-live="polite">
+                {columns[0]?.label} · {position + 1}/5
+              </span>
+              <ButtonV2
+                variant="ghost"
+                aria-label="Next column"
+                aria-disabled={position === 4}
+                onClick={() => changeColumn(1)}
+              >
+                <FigmaIcon name="ArrowRight" size={18} />
+              </ButtonV2>
+            </div>
+          )}
+          <div
+            className={styles.board}
+            aria-label={epic ? 'Epic Board' : 'Project Board'}
+            data-testid="epic-work-item-board"
+            role="region"
+            tabIndex={0}
+            onTouchStart={isMobile ? model.startSwipe : undefined}
+            onTouchEnd={isMobile ? model.finishSwipe : undefined}
+          >
+            {columns.map(({ value, label }) => {
+              const items = filteredFeatures.filter(({ status }) => status === value);
+              return (
+                <section
+                  key={value}
+                  data-kanban-status={value}
+                  aria-label={label}
+                  className={styles.column}
+                  data-testid={`kanban-column-${value}`}
+                  onDragOver={(event) => {
+                    if (!readOnly) event.preventDefault();
+                  }}
+                  onDrop={(event) => {
+                    event.preventDefault();
+                    const id = event.dataTransfer.getData('text/forge-feature-id');
+                    const item = filteredFeatures.find((feature) => feature.id === id);
+                    if (item && item.status !== value) void moveFeature(item, { status: value });
+                  }}
+                >
+                  <h2>
+                    {label}
+                    <span>{items.length}</span>
+                  </h2>
+                  {items.map(renderItem)}
+                  {!readOnly && (
+                    <ButtonV2
+                      variant="ghost"
+                      className={styles.add}
+                      aria-label={`Add work item to ${label}`}
+                      onClick={() => openCreate(value as PlanningColumnStatus)}
+                    >
+                      + Add
+                    </ButtonV2>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+          <p className={styles.help}>
+            {isMobile
+              ? 'Swipe or change column to see Backlog, Ready, Verify and Done.'
+              : 'Five shared states. Open any item to see its criteria and evidence.'}
+          </p>
+          {model.features.length === 0 && (
+            <p>
+              {epic
+                ? 'No work items linked to this Epic yet.'
+                : 'No work items in this project yet.'}
+            </p>
+          )}
+          {isMobile && !readOnly && (
+            <ButtonV2
+              className={styles.primary}
+              aria-label="New Work Item"
+              onClick={() => openCreate()}
+            >
+              + Work item
+            </ButtonV2>
+          )}
+          {legacyFeatures.length > 0 && (
+            <details>
+              <summary>Legacy Work Items</summary>
+              {legacyFeatures.map(renderItem)}
+            </details>
+          )}
+          {epic && (
+            <details className={styles.epicActions}>
+              <summary>Epic actions</summary>
+              <div>
+                {epic.description && <p>{epic.description}</p>}
+                {!readOnly && (
+                  <ButtonV2 variant="ghost" onClick={() => model.setEditing(true)}>
+                    Edit Epic
                   </ButtonV2>
                 )}
-                {isMobile &&
-                  filteredFeatures.some(
-                    (feature) => feature.status === 'backlog' || feature.status === 'done',
-                  ) && (
-                    <details className={styles.otherStatuses}>
-                      <summary>Other workflow statuses</summary>
-                      {filteredFeatures
-                        .filter(
-                          (feature) => feature.status === 'backlog' || feature.status === 'done',
-                        )
-                        .map(itemCard)}
-                    </details>
-                  )}
-                {legacyFeatures.length > 0 && (
-                  <section aria-label="Legacy Work Items" className={styles.legacyItems}>
-                    <h3>Legacy Work Items requiring review</h3>
-                    <p>
-                      These stored statuses are outside the five-column workflow; move each item to
-                      a supported status to return it to the Board.
-                    </p>
-                    {legacyFeatures.map(itemCard)}
-                  </section>
-                )}
-              </>
-            }
-          </section>
+                <Link to={`/transfer/${workspaceId}/${projectId}/epics/${epicId}`}>
+                  Import / export Epic
+                </Link>
+                <Link to={`/transfer/${workspaceId}/${projectId}/work-items/${epicId}`}>
+                  Import / export Stories and Bugs
+                </Link>
+              </div>
+            </details>
+          )}
+          <EpicEditDialog {...model} />
           <WorkItemCreateDialog {...model} />
         </>
       )}

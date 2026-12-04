@@ -1,55 +1,202 @@
 .stack {
   display: grid;
-  gap: var(--forge-space-4);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
   min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
 }
-.actions {
+.stack > :not(.toolbar, .primary) {
+  grid-column: 1 / -1;
+}
+.heading {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding-inline-end: 32px;
+}
+.heading h1,
+.heading p,
+.stack h2,
+.stack p {
+  margin: 0;
+}
+.heading h1 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.heading p {
+  color: var(--forge-text-muted);
+  font-size: 0.8125rem;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+.sections {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px;
+}
+.sections a {
+  display: inline-flex;
   align-items: center;
-  gap: var(--forge-space-3);
-}
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: var(--forge-space-3);
-}
-.metadata {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: var(--forge-space-3);
-}
-.metadata dt,
-.pending span {
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--forge-surface-raised);
   color: var(--forge-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-decoration: none;
 }
-.metadata dd {
-  margin: var(--forge-space-1) 0 0;
-  overflow-wrap: anywhere;
+.sections a[aria-current='page'] {
+  color: var(--forge-accent);
 }
-.description {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.stack > .primary {
+  grid-row: 2;
+  grid-column: 2;
+  align-self: center;
+  min-height: 36px;
+  height: auto;
+  padding-inline: 12px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 500;
 }
+.epics,
+.milestone,
 .form {
   display: grid;
-  gap: var(--forge-space-3);
-  max-width: 640px;
-  margin-top: var(--forge-space-4);
+  gap: 16px;
 }
-.pending {
-  display: grid;
-  gap: var(--forge-space-3);
-  padding: 0;
-  list-style: none;
-}
-.pending li {
+.epics h2,
+.milestone h2 {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--forge-space-2);
+  align-items: center;
+  min-height: 25px;
+  color: var(--forge-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.epics h2 span {
+  font-weight: 400;
+}
+.epics .epic {
+  --cf-v2-list-item-padding-inline: 0px;
+  --cf-v2-list-item-padding-block: 0px;
+  --cf-v2-list-item-title-font-size: 0.8125rem;
+  --cf-v2-list-item-title-font-weight: 500;
+  --cf-v2-list-item-secondary-font-size: 0.6875rem;
+  min-height: 60px;
+}
+.epicMeta {
+  color: var(--forge-text-muted);
+  font-weight: 400;
+}
+.epicTitle {
+  font-weight: 500;
+}
+.chevron {
+  display: block;
+  color: var(--forge-text-muted);
+}
+.milestone {
+  padding-top: 16px;
   border-top: 1px solid var(--forge-border);
-  padding-top: var(--forge-space-3);
-  overflow-wrap: anywhere;
+}
+.milestone p {
+  font-size: 0.8125rem;
+}
+.actions {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 1;
+}
+.actions summary {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 36px;
+  border-radius: 5px;
+  color: var(--forge-text-muted);
+  cursor: pointer;
+}
+.actions summary:hover {
+  background: var(--forge-surface-raised);
+}
+.actionPanel {
+  position: absolute;
+  inset-inline-end: 0;
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  max-width: min(22rem, 80vw);
+  padding: 12px;
+  border: 1px solid var(--forge-border);
+  border-radius: 8px;
+  background: var(--forge-surface);
+}
+@media (max-width: 720px) {
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stack,
+  .epics,
+  .milestone {
+    gap: 12px;
+  }
+  .heading h1 {
+    font-size: 1.75rem;
+  }
+  .heading p {
+    font-size: 0.75rem;
+  }
+  .toolbar {
+    min-height: 34px;
+  }
+  .sections a {
+    position: relative;
+  }
+  .sections a::after {
+    position: absolute;
+    inset: -10px 0;
+    content: '';
+  }
+  .epics .epic {
+    min-height: 62px;
+  }
+  .milestone {
+    padding-top: 12px;
+  }
+  .stack > .primary {
+    grid-row: auto;
+    grid-column: 1;
+    width: 100%;
+  }
+}
+@media (min-width: 721px) {
+  .heading:has(h1) .actions:not([open]):not(:focus-within) {
+    opacity: 0;
+  }
+  .heading:hover .actions {
+    opacity: 1;
+  }
+}
+
+/* The approved Forge action palette applies to these compositions. */
+.stack .primary[class]:not(:disabled) {
+  background: var(--forge-accent);
+  color: var(--forge-accent-contrast);
+}
+
+.stack .primary[class]:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+:global([data-cf-mode='high-contrast']) .stack .primary[class]:not(:disabled) {
+  color: var(--cf-v2-on-action-primary);
 }

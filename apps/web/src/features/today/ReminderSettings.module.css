@@ -15,3 +15,18 @@
   color: var(--forge-text-muted);
   font-size: 12px;
 }
+
+.section {
+  display: grid;
+  gap: 0;
+}
+.heading {
+  margin: 0;
+  min-height: 24px;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 24px;
+  text-transform: uppercase;
+}

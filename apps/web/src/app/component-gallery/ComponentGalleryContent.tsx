@@ -16,6 +16,7 @@ import { renderNavigationPreview } from './previews/navigation';
 import { renderSurfaceDataPreview } from './previews/surfaces-data';
 import { renderFeedbackPreview } from './previews/feedback-overlays';
 import { renderProductPatternPreview } from './previews/product-patterns';
+import { CoreFoundry13Preview } from './previews/coreFoundry13';
 import { ComponentGalleryLayout } from './shell/ComponentGalleryLayout';
 
 const catalog: CatalogItem[] = [
@@ -550,6 +551,7 @@ export function ComponentGalleryContent() {
             </section>
           );
         })}
+        {!query.trim() && <CoreFoundry13Preview />}
         {!visible.length && (
           <Card>
             <p>No components match “{query}”.</p>

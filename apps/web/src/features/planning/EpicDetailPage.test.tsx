@@ -120,7 +120,8 @@ describe('EpicDetailPage', () => {
 
   it('renders matching Epic metadata and links its Features', async () => {
     renderPage();
-    expect(await screen.findByRole('heading', { name: 'Release' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Board' })).toBeInTheDocument();
+    fireEvent.click(await screen.findByText('Epic actions', { exact: true }));
     fireEvent.click(screen.getByRole('button', { name: 'Edit Epic' }));
     expect(await screen.findByLabelText('Epic title')).toHaveValue('Release');
     expect(screen.getByRole('link', { name: 'Board' })).toHaveAttribute(
@@ -134,6 +135,7 @@ describe('EpicDetailPage', () => {
     vi.mocked(organizationApi.createFeature).mockResolvedValue({
       ...feature,
       id: 'f-new',
+      status: 'done',
       title: 'New story',
       tags: ['Accessibility'],
     });
@@ -151,17 +153,18 @@ describe('EpicDetailPage', () => {
     });
     renderPage();
 
-    expect(await screen.findByRole('heading', { name: 'Release' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Board' })).toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: 'Epic title' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'New Work Item' })).toBeInTheDocument();
-    const tabs = screen.getByRole('tablist', { name: 'Epic Work Item status' });
-    expect(tabs).toBeInTheDocument();
-    expect(within(tabs).getAllByRole('tab')).toHaveLength(3);
-    expect(screen.getByRole('tab', { name: /ready/i })).toHaveAttribute('aria-selected', 'true');
+    const selector = screen.getByRole('group', { name: 'Board columns' });
+    expect(selector).toHaveTextContent('In progress · 3/5');
+    fireEvent.click(within(selector).getByRole('button', { name: 'Previous column' }));
     expect(screen.getByRole('link', { name: 'Board' })).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Other workflow statuses', { exact: true }));
+    fireEvent.click(within(selector).getByRole('button', { name: 'Next column' }));
+    fireEvent.click(within(selector).getByRole('button', { name: 'Next column' }));
+    fireEvent.click(within(selector).getByRole('button', { name: 'Next column' }));
     expect(screen.getByRole('link', { name: 'Shipped story' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'New Work Item' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add work item to Done' }));
     expect(await screen.findByRole('dialog', { name: 'Create Work Item' })).toBeInTheDocument();
     fireEvent.change(screen.getByRole('textbox', { name: 'Work Item title' }), {
       target: { value: 'New story' },
@@ -171,10 +174,40 @@ describe('EpicDetailPage', () => {
     await waitFor(() =>
       expect(organizationApi.createFeature).toHaveBeenCalledWith('w1', 'p1', 'New story', 'e1', {
         kind: 'story',
+        status: 'done',
         tags: ['Accessibility'],
       }),
     );
     expect(await screen.findByRole('link', { name: 'New story' })).toBeInTheDocument();
+  });
+
+  it('creates a Bug with its reproduction through the Work Item dialog', async () => {
+    vi.mocked(organizationApi.createFeature).mockResolvedValue({
+      ...feature,
+      id: 'bug-new',
+      kind: 'bug',
+      title: 'Regression bug',
+    });
+    renderPage();
+    fireEvent.click(await screen.findByRole('button', { name: 'New Work Item' }));
+    expect(await screen.findByRole('dialog', { name: 'Create Work Item' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Bug' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Work Item title' }), {
+      target: { value: 'Regression bug' },
+    });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Steps to reproduce' }), {
+      target: { value: 'Open the page.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Create Work Item' }));
+    await waitFor(() =>
+      expect(organizationApi.createFeature).toHaveBeenCalledWith(
+        'w1',
+        'p1',
+        'Regression bug',
+        'e1',
+        expect.objectContaining({ kind: 'bug', steps_to_reproduce: 'Open the page.' }),
+      ),
+    );
   });
 
   it('shows an unsupported Epic state and preserves it when editing other fields', async () => {
@@ -188,7 +221,8 @@ describe('EpicDetailPage', () => {
       title: 'Legacy updated',
     });
     renderPage();
-    fireEvent.click(await screen.findByRole('button', { name: 'Edit Epic' }));
+    fireEvent.click(await screen.findByText('Epic actions', { exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Epic' }));
     expect(await screen.findByLabelText('Epic status')).toHaveValue('custom_legacy');
     expect(screen.getByRole('option', { name: 'Unsupported: custom_legacy' })).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Epic title'), {
@@ -205,7 +239,8 @@ describe('EpicDetailPage', () => {
 
   it('saves edited fields and retains submitted values from the response', async () => {
     renderPage();
-    fireEvent.click(await screen.findByRole('button', { name: 'Edit Epic' }));
+    fireEvent.click(await screen.findByText('Epic actions', { exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Epic' }));
     fireEvent.change(await screen.findByLabelText('Epic title'), {
       target: { value: 'Release 2' },
     });
@@ -231,7 +266,8 @@ describe('EpicDetailPage', () => {
   it('preserves an edited draft when the server rejects the save', async () => {
     vi.mocked(organizationApi.updateEpic).mockRejectedValue(new Error('Conflict'));
     renderPage();
-    fireEvent.click(await screen.findByRole('button', { name: 'Edit Epic' }));
+    fireEvent.click(await screen.findByText('Epic actions', { exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Epic' }));
     const input = await screen.findByLabelText('Epic title');
     fireEvent.change(input, { target: { value: 'Draft title' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save Epic' }));
@@ -270,11 +306,11 @@ describe('EpicDetailPage', () => {
   it('renders the five-column Epic Board and persists keyboard status changes', async () => {
     renderPage();
     expect(await screen.findByRole('region', { name: 'Epic Board' })).toBeInTheDocument();
-    expect(screen.getByTestId('epic-work-item-board')).toHaveAttribute('data-scroll-axis', 'both');
     for (const name of ['Backlog', 'Ready', 'In progress', 'Verify', 'Done']) {
-      expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+      expect(screen.getByRole('region', { name })).toBeInTheDocument();
     }
-    fireEvent.change(screen.getByLabelText('Status for Board'), { target: { value: 'done' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Move Board' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Done' }));
     await waitFor(() =>
       expect(organizationApi.updateFeature).toHaveBeenCalledWith('w1', 'p1', 'f1', {
         status: 'done',
@@ -296,15 +332,17 @@ describe('EpicDetailPage', () => {
       unassigned_features: [],
     });
     renderPage();
-    expect(await screen.findByRole('region', { name: 'Epic context' })).toHaveTextContent(
-      '2 work items',
-    );
-    fireEvent.change(screen.getByRole('combobox', { name: 'Filter Work Items by type' }), {
+    const board = await screen.findByRole('region', { name: 'Epic Board' });
+    expect(within(board).getByRole('link', { name: 'Board' })).toBeVisible();
+    fireEvent.change(screen.getByRole('combobox', { name: 'Work Item type' }), {
       target: { value: 'bug' },
     });
     expect(screen.getByRole('link', { name: 'Playback drift' })).toBeVisible();
     expect(screen.queryByRole('link', { name: 'Board' })).not.toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Epic context' })).toHaveTextContent('1 completed');
-    expect(screen.getByRole('region', { name: 'Epic context' })).toHaveTextContent('50% progress');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Work Item type' }), {
+      target: { value: 'all' },
+    });
+    expect(within(board).getByRole('link', { name: 'Board' })).toBeVisible();
+    expect(organizationApi.updateFeature).not.toHaveBeenCalled();
   });
 });

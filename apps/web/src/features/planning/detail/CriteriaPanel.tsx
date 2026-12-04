@@ -1,6 +1,6 @@
-import { ButtonV2, CardV2, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { ButtonV2, TextInputV2 } from '@corefoundry-labs/forge-ui';
 import { CriterionItem } from '../components';
-import styles from '../FeatureDetailPage.module.css';
+import styles from '../WorkItem.module.css';
 import type { FeatureDetailModel } from './model';
 
 type Props = Pick<
@@ -34,21 +34,12 @@ export function CriteriaPanel({
   setCriterion,
 }: Props) {
   return (
-    <CardV2
-      variant="outlined"
-      as="section"
-      aria-label="Acceptance criteria"
-      className={styles.criteriaCard}
-    >
-      <div className={styles.sectionHeading}>
-        <div>
-          <h2>
-            Acceptance criteria{' '}
-            <span className={styles.count}>
-              {criteria.filter((item) => item.satisfied).length} / {criteria.length}
-            </span>
-          </h2>
-        </div>
+    <section aria-label="Acceptance criteria" className={styles.criteria}>
+      <div className={styles.sectionRow}>
+        <h2>Acceptance criteria</h2>
+        <span className={styles.count} data-testid="criteria-count">
+          {criteria.filter((item) => item.satisfied).length}/{criteria.length}
+        </span>
       </div>
       {criteria.length === 0 ? (
         <p className={styles.muted}>No acceptance criteria yet.</p>
@@ -136,7 +127,7 @@ export function CriteriaPanel({
       )}
       {!archived && (
         <details className={styles.addDetails}>
-          <summary>Add acceptance criterion</summary>
+          <summary>+ Add criterion</summary>
           <form onSubmit={addCriterion}>
             <label htmlFor="criterion-title">Acceptance criterion</label>
             <TextInputV2
@@ -150,6 +141,6 @@ export function CriteriaPanel({
           </form>
         </details>
       )}
-    </CardV2>
+    </section>
   );
 }

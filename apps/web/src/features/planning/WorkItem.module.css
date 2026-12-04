@@ -1,0 +1,430 @@
+/* Work item, from Figma 395:916 (Windows) and 395:1096 (Android). Sizes are the frame's; colours
+   are Forge tokens. Rows are 15 px apart on Windows and 12 px on a phone. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  min-width: 0;
+}
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.heading h1 {
+  margin: 0;
+  color: var(--forge-text);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: normal;
+}
+.heading p {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+  line-height: normal;
+}
+.heading a {
+  color: inherit;
+  text-decoration: none;
+}
+.heading a:hover {
+  text-decoration: underline;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 28px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--forge-surface-raised);
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.tag[data-accent='true'] {
+  color: var(--forge-accent);
+  text-transform: none;
+}
+.spacer {
+  flex: 1 1 auto;
+}
+.edit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--forge-text-muted);
+  cursor: pointer;
+}
+/* The icon keeps the frame's 16 px; its touch target is 44 px. */
+.edit::after {
+  position: absolute;
+  inset: -14px;
+  content: '';
+}
+.edit:focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: 4px;
+}
+.edit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.title {
+  margin: 0;
+  color: var(--forge-text);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+.description {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+.properties {
+  display: grid;
+  grid-template-columns: 190fr 190fr 190fr 199fr;
+  gap: 10px;
+  margin: -1px 0 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+}
+.field > dt,
+.field > label {
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: normal;
+}
+.field > dd {
+  margin: 0;
+}
+.value {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--forge-border);
+  border-radius: 7px;
+  color: var(--forge-text);
+  font-size: 13px;
+  line-height: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select[class] {
+  --cf-v2-field-padding: 10px;
+  width: 100%;
+}
+.select select {
+  height: 36px;
+  min-height: 36px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--forge-text);
+  font-size: 13px;
+}
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--forge-border);
+}
+.criteria {
+  display: flex;
+  flex-direction: column;
+}
+.sectionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+}
+.sectionRow h2 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+}
+.count {
+  color: var(--forge-text-muted);
+  font-size: 11px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Figma 395:913: 36 px rows, the mark 20 px, the text 13 px. */
+.list > li {
+  min-height: 36px;
+  font-size: 13px;
+  color: var(--forge-text);
+}
+.list > li[data-state='Satisfied'] > span:not([class*='check']) {
+  color: var(--forge-text);
+}
+.muted {
+  margin: 8px 0 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+}
+.inlineActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.criterionMoreActions {
+  position: relative;
+}
+.criterionMoreActions > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  color: var(--forge-text-muted);
+  cursor: pointer;
+  font-size: 0; /* the words stay for assistive technology; the dots are drawn below */
+  list-style: none;
+}
+.criterionMoreActions > summary::before {
+  content: '⋯';
+  font-size: 18px;
+  line-height: 1;
+}
+.criterionMoreActions > summary:focus-visible {
+  outline: 2px solid var(--forge-accent);
+}
+.criterionMoreActions > summary::-webkit-details-marker {
+  display: none;
+}
+.criterionMoreActionsMenu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-top: 4px;
+}
+.inlineEditor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+.criteria {
+  position: relative;
+}
+/* "+ Añadir criterio" sits in the section row, beside the count, so the list keeps the frame's
+   spacing; its form opens below the list. */
+.addDetails {
+  color: var(--forge-accent);
+  font-size: 11px;
+}
+.addDetails > summary {
+  position: absolute;
+  top: 0;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.addDetails > summary::-webkit-details-marker {
+  display: none;
+}
+.addDetails[open] {
+  margin-top: 8px;
+}
+.addDetails form {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--forge-text-muted);
+}
+.attachments {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  color: var(--forge-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+.attachments svg {
+  flex: none;
+  color: var(--forge-text-muted);
+}
+.attachments .note {
+  margin-inline-start: auto;
+  color: var(--forge-text-muted);
+  font-weight: 400;
+  text-align: end;
+}
+.attachments .add {
+  position: relative;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--forge-accent);
+  font: inherit;
+  font-weight: 400;
+  cursor: pointer;
+}
+.attachments .add::after {
+  position: absolute;
+  inset: -12px -8px;
+  content: '';
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 3px;
+}
+.action[class] {
+  --cf-v2-button-height-md: 36px;
+  --cf-v2-button-padding-md: 12px;
+  --cf-v2-button-font-size-md: 12px;
+  --cf-v2-button-font-weight: 500;
+  --cf-v2-button-radius: 7px;
+  width: 100%;
+  border-color: var(--forge-border);
+  background: transparent;
+  color: var(--forge-text);
+}
+.page .action[data-primary='true'][class]:not(:disabled) {
+  border-color: transparent;
+  background: var(--forge-accent);
+  color: var(--forge-accent-contrast);
+}
+:global([data-cf-mode='high-contrast']) .page .action[data-primary='true'][class]:not(:disabled) {
+  color: var(--cf-v2-on-action-primary);
+}
+.state {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+.more {
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+.more > summary {
+  cursor: pointer;
+}
+.moreBody {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.moreBody nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.moreBody a {
+  color: var(--forge-accent);
+  text-decoration: none;
+}
+.notes h3 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.notes p {
+  margin: 0;
+  color: var(--forge-text);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.reproduction {
+  display: grid;
+  gap: 12px;
+}
+.reproduction h3 {
+  margin: 0 0 4px;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.reproduction p {
+  margin: 0;
+  color: var(--forge-text);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.disclaimer {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    gap: 12px;
+  }
+  .heading h1 {
+    font-size: 28px;
+  }
+  .heading p {
+    font-size: 12px;
+  }
+  .title {
+    font-size: 19px;
+  }
+  .actions {
+    margin-top: 0;
+  }
+  /* The frame's attachment row has the title and "+ Añadir" only. */
+  .attachments .note {
+    display: none;
+  }
+  .properties {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+  .action[class] {
+    --cf-v2-button-height-md: 44px;
+  }
+}

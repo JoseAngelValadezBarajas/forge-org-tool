@@ -1,0 +1,264 @@
+{
+  "rows": [
+    {
+      "element": "title",
+      "expected": {
+        "x": 24,
+        "y": 79
+      },
+      "observed": {
+        "x": 24,
+        "y": 79,
+        "w": 342,
+        "h": 34
+      },
+      "delta": {
+        "x": 0,
+        "y": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "WORKSPACE label",
+      "expected": {
+        "x": 24,
+        "y": 146,
+        "w": 342,
+        "h": 24
+      },
+      "observed": {
+        "x": 24,
+        "y": 146,
+        "w": 342,
+        "h": 24
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 1",
+      "expected": {
+        "x": 24,
+        "y": 182,
+        "w": 342,
+        "h": 53
+      },
+      "observed": {
+        "x": 24,
+        "y": 182,
+        "w": 342,
+        "h": 53
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 2",
+      "expected": {
+        "x": 24,
+        "y": 247,
+        "w": 342,
+        "h": 53
+      },
+      "observed": {
+        "x": 24,
+        "y": 247,
+        "w": 342,
+        "h": 53
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 3",
+      "expected": {
+        "x": 24,
+        "y": 312,
+        "w": 342,
+        "h": 53
+      },
+      "observed": {
+        "x": 24,
+        "y": 312,
+        "w": 342,
+        "h": 53
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 1 chevron",
+      "expected": {
+        "x": 350,
+        "y": 200.5,
+        "w": 16,
+        "h": 16
+      },
+      "observed": {
+        "x": 350,
+        "y": 200.5,
+        "w": 16,
+        "h": 16
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "row 3 chevron",
+      "expected": {
+        "x": 350,
+        "y": 330.5,
+        "w": 16,
+        "h": 16
+      },
+      "observed": {
+        "x": 350,
+        "y": 330.5,
+        "w": 16,
+        "h": 16
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "STORAGE label",
+      "expected": {
+        "x": 24,
+        "y": 390,
+        "w": 342,
+        "h": 24
+      },
+      "observed": {
+        "x": 24,
+        "y": 391,
+        "w": 342,
+        "h": 24
+      },
+      "delta": {
+        "x": 0,
+        "y": 1,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "provider row",
+      "expected": {
+        "x": 24,
+        "y": 426,
+        "w": 342,
+        "h": 40
+      },
+      "observed": {
+        "x": 24,
+        "y": 427,
+        "w": 342,
+        "h": 40
+      },
+      "delta": {
+        "x": 0,
+        "y": 1,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "provider icon",
+      "expected": {
+        "x": 24,
+        "y": 437,
+        "w": 18,
+        "h": 18
+      },
+      "observed": {
+        "x": 24,
+        "y": 438,
+        "w": 18,
+        "h": 18
+      },
+      "delta": {
+        "x": 0,
+        "y": 1,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "tag",
+      "expected": {
+        "y": 434,
+        "h": 24
+      },
+      "observed": {
+        "x": 321.7,
+        "y": 435,
+        "w": 44.3,
+        "h": 24
+      },
+      "delta": {
+        "y": 1,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "title",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "row title",
+      "expected": "Inter 13/500 ls normal",
+      "observed": "Inter 13px/500 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "row detail",
+      "expected": "Inter 11/400 ls normal",
+      "observed": "Inter 11px/400 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "provider",
+      "expected": "Inter 13/500 ls normal",
+      "observed": "Inter 13px/500 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

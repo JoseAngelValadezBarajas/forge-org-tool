@@ -1,7 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { MemoryRouter, useLocation } from 'react-router-dom';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
+
+afterEach(cleanup);
 import { NavigationItem } from './NavigationItem';
 it('uses route-aware current-page semantics', () => {
   render(
@@ -48,4 +50,21 @@ it('renders disabled navigation as an inaccessible-to-activation item', () => {
   fireEvent.keyDown(item, { key: 'Enter' });
 
   expect(screen.getByRole('status')).toHaveTextContent('/');
+});
+
+it('lets a query-string destination decide being current, and renders the vertical layout', () => {
+  render(
+    <MemoryRouter initialEntries={['/']}>
+      <NavigationItem to="/?view=verify" label="Review" orientation="vertical" active={false} />
+      <NavigationItem to="/?view=upcoming" label="Upcoming" orientation="vertical" active />
+    </MemoryRouter>,
+  );
+
+  expect(screen.getByRole('link', { name: 'Review' })).not.toHaveAttribute('aria-current');
+  expect(screen.getByRole('link', { name: 'Review' })).toHaveAttribute(
+    'data-orientation',
+    'vertical',
+  );
+  expect(screen.getByRole('link', { name: 'Upcoming' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: 'Upcoming' })).toHaveAttribute('href', '/?view=upcoming');
 });

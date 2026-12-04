@@ -14,7 +14,13 @@ import {
 } from '@forge-org/api-client';
 import { useDueReminders } from '../../features/today';
 import { useTheme } from '../theme';
-import { getProjectContext } from './navigationContext';
+import {
+  BOTTOM_DESTINATIONS,
+  DESTINATIONS,
+  activeDestination,
+  type DestinationId,
+} from './destinations';
+import { getProjectContext, storageProviderLabel } from './navigationContext';
 
 const SIDEBAR_COLLAPSED_KEY = 'forge-sidebar-collapsed';
 
@@ -43,9 +49,6 @@ export function useApplicationShell() {
   const activeWorkspace = workspaces.find((workspace) => workspace.id === navigationWorkspaceId);
   const [projectWorkspaceId, setProjectWorkspaceId] = useState('');
   const [projectRefresh, setProjectRefresh] = useState(0);
-  const [projectsExpanded, setProjectsExpanded] = useState(true);
-  const [projectSearchOpen, setProjectSearchOpen] = useState(false);
-  const [projectQuery, setProjectQuery] = useState('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === 'true',
   );
@@ -59,6 +62,8 @@ export function useApplicationShell() {
   const storageProviderRef = useRef(storageSnapshot.provider);
   const storageDataRevision = useRef(0);
   const [contextOverview, setContextOverview] = useState<PlanningOverview | null>(null);
+  // The bottom bar reports which destinations it shows; More lists the ones it leaves out.
+  const [barDestinations, setBarDestinations] = useState<DestinationId[]>(BOTTOM_DESTINATIONS);
   const workspaceFallbackName = navigationError
     ? 'Workspace unavailable'
     : storageSnapshot.provider === 'supabase'
@@ -275,6 +280,11 @@ export function useApplicationShell() {
   const isMobileEpicBoard = /^\/planning\/[^/]+\/[^/]+\/epics\/[^/]+(?:\/|$)/.test(
     location.pathname,
   );
+  const isBoard =
+    isMobileEpicBoard || /^\/planning\/[^/]+\/[^/]+\/board\/?$/.test(location.pathname);
+  const isProjectOverview = Boolean(context) && location.pathname.startsWith('/projects/');
+  const isWorkItemPage = /^\/planning\/[^/]+\/[^/]+\/features\/[^/]+\/?$/.test(location.pathname);
+  const projectsHeader = isProjectOverview || isBoard || isWorkItemPage;
   const activeProject = context
     ? projects.find((project) => project.id === context.projectId)
     : null;
@@ -296,19 +306,28 @@ export function useApplicationShell() {
       : isPlanningContext
         ? 'EPICS'
         : 'OVERVIEW';
-  const orderedProjects = [...projects].sort(
-    (left, right) =>
-      Number(right.id === context?.projectId) - Number(left.id === context?.projectId),
-  );
-  const filteredProjects = orderedProjects.filter((project) =>
-    project.name.toLocaleLowerCase().includes(projectQuery.trim().toLocaleLowerCase()),
-  );
   const mobileWorkspaceId = navigationWorkspaceId || activeWorkspaceId;
   const mobileBoardPath = context
     ? `/planning/${context.workspaceId}/${context.projectId}`
     : projectWorkspaceId === mobileWorkspaceId && projects[0]
       ? `/planning/${mobileWorkspaceId}/${projects[0].id}`
       : undefined;
+  const activeDest = activeDestination(location.pathname, location.search);
+  const pageLabel =
+    location.pathname === '/workspaces/manage'
+      ? 'Workspaces'
+      : location.pathname === '/settings/storage'
+        ? 'Storage'
+        : DESTINATIONS[activeDestination(location.pathname, location.search)].label;
+  const isNewTask = location.pathname === '/inbox/new';
+  const isSettingsPage =
+    location.pathname === '/settings' || location.pathname === '/settings/storage';
+  const settingsPath = '/settings';
+  const storageDetail =
+    storageSnapshot.provider === 'local'
+      ? 'Local SQLite on this device'
+      : 'Supabase (your own project)';
+  const storageLabel = storageProviderLabel(storageSnapshot);
   const productDestinations = [
     {
       id: 'overview',
@@ -334,12 +353,6 @@ export function useApplicationShell() {
     projects,
     navigationError,
     projectWorkspaceId,
-    projectsExpanded,
-    setProjectsExpanded,
-    projectSearchOpen,
-    setProjectSearchOpen,
-    projectQuery,
-    setProjectQuery,
     sidebarCollapsed,
     setSidebarCollapsed,
     storageSnapshot,
@@ -351,16 +364,28 @@ export function useApplicationShell() {
     activeWorkspace,
     workspaceFallbackName,
     isMobileEpicBoard,
+    isBoard,
+    isWorkItemPage,
+    isProjectOverview,
+    projectsHeader,
     activeProject,
     activeEpic,
     isPlanningContext,
     isFeatureContext,
     isEpicContext,
     currentContextLabel,
-    filteredProjects,
+    isNewTask,
+    isSettingsPage,
     mobileWorkspaceId,
     mobileBoardPath,
     productDestinations,
+    activeDest,
+    barDestinations,
+    setBarDestinations,
+    settingsPath,
+    pageLabel,
+    storageDetail,
+    storageLabel,
     theme,
     resolvedTheme,
     forgeTheme,
@@ -370,3 +395,5 @@ export function useApplicationShell() {
     selectWorkspace,
   };
 }
+
+export type ApplicationShell = ReturnType<typeof useApplicationShell>;

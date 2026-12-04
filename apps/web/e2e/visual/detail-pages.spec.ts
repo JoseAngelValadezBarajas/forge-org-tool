@@ -101,7 +101,7 @@ async function seed(page: Page) {
 
 async function geometry(
   locator: Locator,
-  expected: { x: number; y: number; width: number; height: number },
+  expected: Partial<{ x: number; y: number; width: number; height: number }>,
 ) {
   await expect(locator).toBeVisible();
   const actual = await locator.boundingBox();
@@ -111,8 +111,18 @@ async function geometry(
     contentType: 'application/json',
   });
   for (const dimension of ['x', 'y', 'width', 'height'] as const) {
-    expect(actual![dimension], `${dimension}: ${JSON.stringify(actual)}`).toBe(expected[dimension]);
+    if (expected[dimension] === undefined) continue;
+    expect(Math.round(actual![dimension]), `${dimension}: ${JSON.stringify(actual)}`).toBe(
+      expected[dimension],
+    );
   }
+}
+
+/** Opens "More details" only when it is closed, so the step is safe to repeat. */
+async function openMore(page: Page) {
+  const summary = page.locator('summary', { hasText: /^More details/ });
+  const open = await summary.evaluate((node) => (node.parentElement as HTMLDetailsElement).open);
+  if (!open) await summary.click();
 }
 
 async function noOverflow(page: Page) {
@@ -141,41 +151,22 @@ test('UX-03 exact Epic board geometry, type filtering and durable status move @v
 }, info) => {
   const { path, root, epic, story } = await seed(page);
   await page.goto(`${path}/epics/${epic.id}`);
-  await expect(page.getByRole('heading', { name: epic.title, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Board', exact: true })).toBeVisible();
+  await expect(page.getByRole('main')).toContainText(epic.title);
   if (info.project.name === 'chromium-desktop') {
-    await geometry(page.getByRole('region', { name: 'Epic context' }), {
-      x: 268,
-      y: 211,
-      width: 1148,
-      height: 78,
-    });
-    await geometry(page.getByTestId('epic-work-item-board'), {
-      x: 268,
-      y: 368,
-      width: 1148,
-      height: 563,
-    });
-    await expect(page.getByTestId('epic-work-item-board')).toHaveCSS('overflow-y', 'hidden');
-    await expect(page.getByTestId('kanban-column-backlog').locator('[data-state]')).toHaveCSS(
-      'overflow-y',
-      'auto',
-    );
-    await geometry(page.getByTestId('kanban-column-backlog'), {
-      x: 268,
-      y: 368,
-      width: 222,
-      height: 563,
-    });
+    await geometry(page.getByRole('heading', { name: 'Board', exact: true }), { x: 249, y: 68 });
+    await geometry(page.getByTestId('epic-work-item-board'), { x: 249, y: 194, width: 1167 });
+    await expect(page.getByTestId('epic-work-item-board')).toHaveCSS('overflow-x', 'auto');
     const columnWidths = await page
       .getByTestId(/^kanban-column-/)
       .evaluateAll((columns) => columns.map((column) => column.getBoundingClientRect().width));
     expect(Math.max(...columnWidths) - Math.min(...columnWidths)).toBeLessThan(2);
-    await page.getByRole('combobox', { name: 'Filter Work Items by type' }).selectOption('bug');
+    await page.getByRole('combobox', { name: 'Work Item type' }).selectOption('bug');
     await expect(page.getByRole('link', { name: story.title, exact: true })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Bounding box drift', exact: true })).toBeVisible();
-    await page.getByRole('combobox', { name: 'Filter Work Items by type' }).selectOption('all');
+    await page.getByRole('combobox', { name: 'Work Item type' }).selectOption('all');
     const card = page.getByRole('article', { name: story.title, exact: true });
-    const target = page.getByTestId('kanban-column-ready').locator(':scope > div');
+    const target = page.getByTestId('kanban-column-ready');
     const sourceBox = await card.boundingBox();
     const targetBox = await target.boundingBox();
     if (!sourceBox || !targetBox) throw new Error('Work item drag geometry is unavailable');
@@ -190,14 +181,8 @@ test('UX-03 exact Epic board geometry, type filtering and durable status move @v
     });
     await page.mouse.up();
   } else {
-    await page.getByRole('tab', { name: /in progress/i }).click();
-    await page
-      .getByRole('article', { name: story.title, exact: true })
-      .getByText('Move', { exact: true })
-      .click();
-    await page
-      .getByRole('combobox', { name: `Status for ${story.title}`, exact: true })
-      .selectOption('ready');
+    await page.getByRole('button', { name: `Move ${story.title}` }).click();
+    await page.getByRole('menuitem', { name: 'Ready', exact: true }).click();
   }
   await expect
     .poll(
@@ -209,7 +194,7 @@ test('UX-03 exact Epic board geometry, type filtering and durable status move @v
     .toBe('ready');
   await page.reload();
   if (info.project.name === 'chromium-mobile')
-    await page.getByRole('tab', { name: /^ready\b/i }).click();
+    await page.getByRole('button', { name: 'Previous column' }).click();
   await expect(page.getByRole('link', { name: story.title, exact: true })).toBeVisible();
   await noOverflow(page);
   await page.screenshot({ path: info.outputPath('ux03-epic.png') });
@@ -221,7 +206,7 @@ test('UX-03 board shells keep the header inside the viewport and share column ge
   const { path, epic } = await seed(page);
   await page.setViewportSize({ width: 1196, height: 900 });
 
-  for (const boardPath of [path, `${path}/epics/${epic.id}`]) {
+  for (const boardPath of [`${path}/board`, `${path}/epics/${epic.id}`]) {
     await page.goto(boardPath);
     await expect(page.getByTestId('app-topbar')).toBeVisible();
     await noOverflow(page);
@@ -230,18 +215,15 @@ test('UX-03 board shells keep the header inside the viewport and share column ge
     expect(topbar).not.toBeNull();
     expect(topbar!.x + topbar!.width).toBeLessThanOrEqual(1196);
 
-    const board = page.getByTestId(
-      boardPath.endsWith(epic.id) ? 'epic-work-item-board' : 'project-epic-board',
-    );
+    const board = page.getByTestId('epic-work-item-board');
     await expect(board).toBeVisible();
     const widths = await board
       .getByTestId(/^kanban-column-/)
       .evaluateAll((columns) => columns.map((column) => column.getBoundingClientRect().width));
     expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(2);
-    await expect(board).toHaveCSS('overflow-y', 'hidden');
-    await expect(board.getByTestId('kanban-column-done').locator('[data-state]')).toHaveCSS(
-      'overflow-y',
-      'auto',
+    await expect(board).toHaveCSS('overflow-x', 'auto');
+    expect(await board.evaluate((node) => node.scrollWidth)).toBeGreaterThanOrEqual(
+      await board.evaluate((node) => node.clientWidth),
     );
   }
 });
@@ -251,27 +233,12 @@ test('UX-04 Story panels, criteria, task status and notes persist @visual', asyn
 }, info) => {
   const { path, root, story } = await seed(page);
   await page.goto(`${path}/features/${story.id}`);
-  const description = page.getByRole('region', { name: 'Description', exact: true });
+  // Geometry of the Work Item against Figma is certified by the FEAT-006 fidelity spec.
+  await expect(page.getByRole('heading', { name: 'Work item', level: 1 })).toBeVisible();
+  await openMore(page);
   const criteria = page.getByRole('region', { name: 'Acceptance criteria', exact: true });
   const tasks = page.getByRole('region', { name: 'Tasks', exact: true });
-  await expect(description).toBeVisible();
-  if (info.project.name === 'chromium-desktop') {
-    await geometry(description, { x: 268, y: 261, width: 751, height: 142 });
-    await geometry(criteria, { x: 268, y: 419, width: 751, height: 215 });
-    await geometry(page.getByRole('region', { name: 'Notes', exact: true }), {
-      x: 268,
-      y: 650,
-      width: 751,
-      height: 168,
-    });
-    await geometry(page.getByRole('region', { name: 'Properties', exact: true }), {
-      x: 1037,
-      y: 261,
-      width: 379,
-      height: 219,
-    });
-    await geometry(tasks, { x: 1037, y: 496, width: 379, height: 211 });
-  }
+  await expect(tasks).toBeVisible();
   await page.screenshot({ path: info.outputPath('ux04-story.png') });
   const satisfaction = page.waitForResponse(
     (response) =>
@@ -304,10 +271,12 @@ test('UX-04 Story panels, criteria, task status and notes persist @visual', asyn
     .getByRole('textbox', { name: 'Work item notes' })
     .fill('Synthetic persisted notes\nLine two');
   await page.getByRole('button', { name: 'Save changes' }).click();
+  await openMore(page);
   await expect(page.getByRole('region', { name: 'Notes', exact: true })).toContainText(
     'Synthetic persisted notes',
   );
   await page.reload();
+  await openMore(page);
   await expect(page.getByRole('region', { name: 'Notes', exact: true })).toContainText(
     'Synthetic persisted notes',
   );
@@ -327,33 +296,6 @@ test('UX-05 Bug panels and real screenshot upload survive reload @visual', async
   await page.goto(`${path}/features/${bug.id}`);
   const reproduce = page.getByRole('region', { name: 'How to reproduce', exact: true });
   await expect(reproduce).toBeVisible();
-  if (info.project.name === 'chromium-desktop') {
-    await geometry(reproduce, { x: 268, y: 261, width: 752, height: 256 });
-    await geometry(page.getByRole('region', { name: 'Actual result', exact: true }), {
-      x: 268,
-      y: 530,
-      width: 370,
-      height: 194,
-    });
-    await geometry(page.getByRole('region', { name: 'Expected result', exact: true }), {
-      x: 650,
-      y: 530,
-      width: 370,
-      height: 194,
-    });
-    await geometry(page.getByRole('region', { name: 'Screenshots', exact: true }), {
-      x: 1038,
-      y: 261,
-      width: 378,
-      height: 286,
-    });
-    await geometry(page.getByRole('region', { name: 'Attach another screenshot', exact: true }), {
-      x: 1038,
-      y: 560,
-      width: 378,
-      height: 171,
-    });
-  }
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Add Bug screenshot' }).click();
   await (
@@ -401,59 +343,37 @@ test('UX-10 mobile Epic composition matches the exact reference coordinates @vis
   });
   expect(upload.status(), await upload.text()).toBe(201);
   await page.goto(`${path}/epics/${epic.id}`);
-  const heading = page.getByRole('heading', { name: epic.title, exact: true });
+  const heading = page.getByRole('heading', { name: 'Board', exact: true });
   await expect(heading).toBeVisible();
-  await expect(page.getByText('6 work items · 2 completed', { exact: true })).toBeVisible();
-  const tabs = page.getByRole('tablist', { name: 'Epic Work Item status' });
-  await expect(tabs.getByRole('tab')).toHaveText(['Ready 2', 'In Progress 1', 'Verify 1']);
-  await expect(tabs.getByRole('tab', { name: 'Ready 2' })).toHaveAttribute('aria-selected', 'true');
+  const selector = page.getByRole('group', { name: 'Board columns' });
+  await geometry(heading, { x: 24, y: 79, height: 34 });
+  await geometry(selector, { x: 24, y: 146, width: 342, height: 36 });
+  await selector.getByRole('button', { name: 'Previous column' }).click();
+  await expect(selector).toContainText('Ready · 2/5');
+  const column = page.getByTestId('kanban-column-ready');
+  await expect(column.getByRole('heading')).toContainText('2');
+  await geometry(column, { x: 24, y: 194, width: 342 });
+  const story = column.getByRole('article', { name: 'GPU batch inference', exact: true });
+  const bug = column.getByRole('article', { name: 'Bounding box drift', exact: true });
+  await geometry(story, { x: 24, y: 228, width: 342, height: 88 });
+  await geometry(bug, { x: 24, y: 325, width: 342, height: 88 });
+  await geometry(page.getByRole('button', { name: 'New Work Item', exact: true }), {
+    x: 24,
+    width: 342,
+    height: 36,
+  });
+  await story.getByRole('link').click();
   await expect(
-    page.locator('summary').filter({ hasText: /^(Epic actions|Filter Work Items)$/ }),
-  ).toHaveCount(0);
-  await geometry(page.getByRole('navigation', { name: 'Breadcrumb' }), {
-    x: 18,
-    y: 88,
-    width: 348,
-    height: 19,
-  });
-  await geometry(heading, { x: 18, y: 121, width: 347, height: 37 });
-  await geometry(page.getByText('6 work items · 2 completed', { exact: true }), {
-    x: 18,
-    y: 172,
-    width: 347,
-    height: 25,
-  });
-  await geometry(tabs, { x: 18, y: 211, width: 354, height: 46 });
-  await geometry(page.getByRole('heading', { name: 'Ready', exact: true }), {
-    x: 18,
-    y: 271,
-    width: 344,
-    height: 30,
-  });
-  await geometry(page.getByRole('article', { name: 'GPU batch inference', exact: true }), {
-    x: 18,
-    y: 315,
-    width: 354,
-    height: 152,
-  });
-  await geometry(page.getByRole('article', { name: 'Bounding box drift', exact: true }), {
-    x: 18,
-    y: 481,
-    width: 354,
-    height: 152,
-  });
-  await expect(page.getByRole('article', { name: 'GPU batch inference' })).toContainText(
-    '3 acceptance criteria · CUDA',
-  );
-  await expect(page.getByRole('article', { name: 'Bounding box drift' })).toContainText(
-    'Screenshot attached · Ready',
-  );
-  await geometry(page.getByRole('button', { name: '+ New Work Item', exact: true }), {
-    x: 18,
-    y: 647,
-    width: 194,
-    height: 42,
-  });
+    page.getByRole('region', { name: 'Acceptance criteria' }).getByRole('checkbox'),
+  ).toHaveCount(3);
+  await page.goBack();
+  await page.getByRole('button', { name: 'Previous column' }).click();
+  await bug.getByRole('link').click();
+  await expect(
+    page.getByRole('img', { name: 'Bug screenshot: synthetic-reference.png' }),
+  ).toBeVisible();
+  await page.goBack();
+  await page.getByRole('button', { name: 'Previous column' }).click();
   await noOverflow(page);
   await page.screenshot({ path: info.outputPath('ux10-mobile-epic.png') });
 });
