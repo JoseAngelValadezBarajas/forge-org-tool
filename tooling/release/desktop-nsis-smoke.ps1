@@ -636,11 +636,12 @@ try {
   # One-line capture through the installed React UI, the authenticated sidecar and SQLite.
   $taskName = "Installed task smoke $([guid]::NewGuid().ToString('N').Substring(0, 10))"
   Set-ForgeElementValue $root ([System.Windows.Automation.ControlType]::Edit) 'Capture a task' "$taskName tomorrow"
-  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Button) 'Add'
-  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $taskName
+  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Button) 'Add task'
+  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Text) $taskName
   Assert-ForgeSqliteRecord $databasePath 'features' $taskName
 
   # Exercise a real Bug attachment through the installed React UI and local sidecar.
+  $createdProjectName = "Installed Project smoke $([guid]::NewGuid().ToString('N').Substring(0, 10))"
   $epicName = "Installed Epic smoke $([guid]::NewGuid().ToString('N').Substring(0, 10))"
   $workItemName = "Installed Bug smoke $([guid]::NewGuid().ToString('N').Substring(0, 10))"
   $bugAttachmentName = 'forge-desktop-bug.png'
@@ -648,10 +649,14 @@ try {
   $pngBytes = [Convert]::FromBase64String('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC')
   [System.IO.File]::WriteAllBytes($bugAttachmentPath, $pngBytes)
 
-  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $projectName
-  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Text) 'Project Overview'
-  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) 'Open planning board'
-  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Text) 'Project Board'
+  # Projects: create a uniquely named project from the sidebar (the Inbox name is also a primary
+  # destination, so it cannot identify a project link), then open its overview.
+  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Button) 'New project'
+  Set-ForgeElementValue $root ([System.Windows.Automation.ControlType]::Edit) 'Project name' $createdProjectName
+  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Button) 'Create project'
+  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $createdProjectName
+  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Button) 'New Epic'
+  Assert-ForgeSqliteRecord $databasePath 'projects' $createdProjectName
   Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Button) 'New Epic'
   Set-ForgeElementValue $root ([System.Windows.Automation.ControlType]::Edit) 'Epic title' $epicName
   Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Button) 'Create Epic'
@@ -705,14 +710,13 @@ try {
   Assert-ForgeSqliteRecord $databasePath 'workspaces' $workspaceName
   Assert-ForgeSqliteRecord $databasePath 'projects' $projectName
   Assert-ForgeSqliteRecord $databasePath 'features' $taskName
-  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $projectName
-  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Text) 'Project Overview'
-  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) 'Open planning board'
-  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Text) 'Project Board'
+  Assert-ForgeSqliteRecord $databasePath 'projects' $createdProjectName
+  Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $createdProjectName
+  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Button) 'New Epic'
   Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $epicName
   Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $workItemName
   $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Image) "Bug screenshot: $bugAttachmentName"
-  Write-Output "PASS installed UI -> authenticated API -> SQLite -> restart; workspace='$workspaceName' project='$projectName' task='$taskName' epic='$epicName' bug='$workItemName' attachment='$bugAttachmentName' window='$($window.Title)' $($window.Width)x$($window.Height) database='$databasePath' screenshot='$screenshotPath'"
+  Write-Output "PASS installed UI -> authenticated API -> SQLite -> restart; workspace='$workspaceName' project='$projectName' task='$taskName' project='$createdProjectName' epic='$epicName' bug='$workItemName' attachment='$bugAttachmentName' window='$($window.Title)' $($window.Width)x$($window.Height) database='$databasePath' screenshot='$screenshotPath'"
 }
 catch {
   $sidecarLog = Join-Path $isolatedLocalAppData 'ForgeOrgTool/logs/sidecar.log'
