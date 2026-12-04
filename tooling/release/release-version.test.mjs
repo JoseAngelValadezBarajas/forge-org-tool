@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { assertReleaseMetadata, readReleaseMetadata } from './release-version.mjs';
+import { assertReleaseMetadata, readReleaseMetadata, releaseKind } from './release-version.mjs';
 
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 
@@ -24,6 +24,36 @@ test('reads the Forge 0.2.0 candidate version contract from all manifests', () =
   assert.doesNotThrow(() =>
     assertReleaseMetadata(repoRoot, { version: '0.2.0', tag: 'v0.2.0-preview.1' }),
   );
+});
+
+test('admits the stable tag and the preview tag of the manifest version, nothing else', () => {
+  for (const tag of ['v0.2.0', 'v0.2.0-preview.1', 'v0.2.0-preview.12']) {
+    assert.doesNotThrow(() => assertReleaseMetadata(repoRoot, { version: '0.2.0', tag }), tag);
+  }
+  for (const tag of [
+    '',
+    '0.2.0',
+    'v0.2.1',
+    'v0.2',
+    'v0.2.0-preview.0',
+    'v0.2.0-preview.01',
+    'v0.2.0-rc.1',
+    'v0.2.0-preview',
+    'v0.2.0.1',
+    'v0.2.0-preview.1-x',
+    ' v0.2.0',
+    'refs/tags/v0.2.0',
+  ]) {
+    assert.throws(() => assertReleaseMetadata(repoRoot, { version: '0.2.0', tag }), /tag=/, tag);
+  }
+});
+
+test('classifies tags as stable, preview or invalid', () => {
+  assert.equal(releaseKind('v0.2.0'), 'stable');
+  assert.equal(releaseKind('v0.2.0-preview.1'), 'preview');
+  assert.equal(releaseKind('v0.2.0-preview.0'), 'invalid');
+  assert.equal(releaseKind('v0.2.0-rc.1'), 'invalid');
+  assert.equal(releaseKind(''), 'invalid');
 });
 
 test('rejects a mismatched version or release tag', () => {

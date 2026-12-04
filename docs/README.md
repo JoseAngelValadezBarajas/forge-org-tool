@@ -23,4 +23,5 @@ Start with the product contract, then the architecture. Everything else is eithe
 - Retired product areas: [ORG-003](specs/ORG-003-readiness), [ORG-004](specs/ORG-004-repositories), [ORG-005](specs/ORG-005-runs), [ORG-006](specs/ORG-006-delivery)
 - Foundation milestones: [M0 preservation](specs/M0-preservation), [M1 foundation](specs/M1-foundation), [RFC-001](architecture/RFC-001.md)
 - Earlier BYOC iterations: [byoc-0.1](architecture/byoc-0.1.md)
-- [Release notes](releases/v0.1.3-preview.1.md)
+- [Release notes 0.2.0 Preview 1](releases/v0.2.0-preview.1.md)
+- [Release notes 0.1.3 Preview 1](releases/v0.1.3-preview.1.md)

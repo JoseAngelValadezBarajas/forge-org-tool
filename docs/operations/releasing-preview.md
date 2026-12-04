@@ -1,6 +1,6 @@
 # Releasing Forge Preview builds
 
-This document describes the owner-controlled release procedure for `v0.1.3-preview.1`. The workflow builds artifacts but does not create or publish a GitHub Release. Keep the `release` GitHub Environment protected with required human reviewers.
+This document describes the owner-controlled release procedure for Forge previews (`vX.Y.Z-preview.N`) and stable releases (`vX.Y.Z`); the examples use `v0.2.0-preview.1`. A stable tag is only for a version whose certification gates are all satisfied (see the release notes and `docs/evidence/`); otherwise publish a preview. The workflow builds artifacts but does not create or publish a GitHub Release. Keep the `release` GitHub Environment protected with required human reviewers.
 
 ## 1. Android keystore
 
@@ -65,11 +65,11 @@ After the PR has received human review and has been merged to `main`, run the wo
 git fetch origin main
 git checkout main
 git pull --ff-only origin main
-git tag -a v0.1.3-preview.1 -m "FORGE Org Tool 0.1.3 Preview 1"
-git push origin v0.1.3-preview.1
+git tag -a v0.2.0-preview.1 -m "FORGE Org Tool 0.2.0 Preview 1"
+git push origin v0.2.0-preview.1
 ```
 
-The distribution workflow is intentionally not triggered by pull requests. It runs on the exact Preview tag or through `workflow_dispatch` from `main` with `release_tag=v0.1.3-preview.1`, and it uses the protected `release` Environment before accessing signing secrets.
+The distribution workflow is intentionally not triggered by pull requests. It runs on the exact release tag (`vX.Y.Z` or `vX.Y.Z-preview.N`; both must match the manifests, be reachable from `main` and have a passing Quality run) or through `workflow_dispatch` from `main` with `release_tag=v0.2.0-preview.1`, and it uses the protected `release` Environment before accessing signing secrets.
 
 The workflow produces:
 
@@ -83,10 +83,10 @@ Verify each checksum before attaching an artifact to a release. On Windows, also
 Only after a human has reviewed the workflow run, artifacts, checksums, signatures and known limitations:
 
 1. Open GitHub Releases for `JoseAngelValadezBarajas/forge-org-tool`.
-2. Choose `Draft a new release` and select `v0.1.3-preview.1`.
-3. Paste [`docs/releases/v0.1.3-preview.1.md`](../releases/v0.1.3-preview.1.md) as the notes.
+2. Choose `Draft a new release` and select `v0.2.0-preview.1`.
+3. Paste [`docs/releases/v0.2.0-preview.1.md`](../releases/v0.2.0-preview.1.md) as the notes.
 4. Attach the verified Windows and Android artifacts plus their checksum/status files.
-5. Mark the release as **Pre-release**.
+5. Mark the release as **Pre-release** for a preview tag; a stable `vX.Y.Z` is the latest release.
 6. Publish only after the owner confirms the signing states and artifact hashes.
 
 The release workflow does not perform these steps automatically and has no `contents: write` permission.

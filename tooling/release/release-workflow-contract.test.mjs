@@ -13,6 +13,11 @@ test('defines a human-gated Windows and Android Preview distribution workflow', 
   const workflow = fs.readFileSync(workflowPath, 'utf8');
 
   assert.match(workflow, /push:\s*\n\s*tags:\s*\n\s*- ['"]v\*-preview\.\*['"]/);
+  assert.ok(workflow.includes("- 'v[0-9]+.[0-9]+.[0-9]+'"), 'the stable tag trigger');
+  assert.ok(
+    workflow.includes(String.raw`^v[0-9]+\.[0-9]+\.[0-9]+(-preview\.[1-9][0-9]*)?$`),
+    'the verified tag is a stable or a preview tag, nothing else',
+  );
   assert.match(workflow, /workflow_dispatch:/);
   assert.doesNotMatch(workflow, /pull_request:/);
   assert.match(
