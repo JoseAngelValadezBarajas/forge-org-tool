@@ -67,17 +67,24 @@ describe('FeatureDetailPage', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByRole('heading', { name: 'Readable story', level: 1 })).toBeVisible();
-    expect(screen.queryByRole('heading', { name: 'Work item detail' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Description', level: 2 })).toBeVisible();
+    // One flat page: "Work item" heads it, the item's own title follows, and nothing is a card.
+    expect(await screen.findByRole('heading', { name: 'Work item', level: 1 })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Readable story', level: 2 })).toBeVisible();
     expect(screen.getByText('A clear summary for the team.')).toBeVisible();
-    expect(screen.getByText('Make the detail easy to scan.')).toBeVisible();
-    const properties = screen.getByRole('region', { name: /^Properties$/ });
-    expect(within(properties).getByText('Design')).toBeVisible();
-    expect(screen.getByRole('region', { name: /^Tasks$/ })).toBeVisible();
-    expect(screen.getByRole('region', { name: /^Acceptance criteria$/ })).toBeVisible();
+    expect(screen.getByText(/^US-STORY-1$/)).toBeVisible();
+    const properties = screen.getByLabelText('Work item properties');
+    expect(within(properties).getByText('Tipo').closest('div')).toHaveTextContent('User Story');
     expect(screen.getByRole('combobox', { name: /^Work item status$/ })).toHaveValue('ready');
-    expect(screen.getByText('Keep the existing notes.')).toBeVisible();
+    expect(screen.getByRole('combobox', { name: /^Work item priority$/ })).toHaveValue('high');
+    expect(screen.getByRole('region', { name: /^Acceptance criteria$/ })).toBeVisible();
+    // Secondary content waits in "Más detalles".
+    expect(screen.getByRole('region', { name: /^Tasks$/ })).toBeInTheDocument();
+    expect(screen.getByText('Make the detail easy to scan.')).toBeInTheDocument();
+    expect(screen.getByText('Keep the existing notes.')).toBeInTheDocument();
+    expect(screen.getByText('Design')).toBeInTheDocument();
+    // A Story takes no attachments: the row says so instead of offering an action.
+    expect(screen.getByText('Las capturas se adjuntan a los Bugs.')).toBeVisible();
+    expect(screen.queryByRole('button', { name: '+ Añadir' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Edit feature title')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Edit details' }));
     expect(await screen.findByLabelText('Edit feature title')).toHaveValue('Readable story');
@@ -254,7 +261,7 @@ describe('FeatureDetailPage', () => {
     );
 
     await screen.findByText('First');
-    fireEvent.click(screen.getByText('Add acceptance criterion'));
+    fireEvent.click(screen.getByText('+ Añadir criterio'));
     fireEvent.change(screen.getByLabelText('Acceptance criterion'), {
       target: { value: 'Concurrent criterion' },
     });
@@ -514,8 +521,9 @@ describe('FeatureDetailPage', () => {
 
     expect(await screen.findByText('Panel opens')).toBeVisible();
     expect(screen.getByText('Application crashes')).toBeVisible();
-    expect(screen.getByText('high')).toBeVisible();
-    expect(screen.getByText('backlog')).toBeVisible();
+    expect(screen.getByText('high severity')).toBeVisible();
+    expect(screen.getByRole('combobox', { name: /^Work item priority$/ })).toHaveValue('medium');
+    expect(screen.getByRole('combobox', { name: /^Work item status$/ })).toHaveValue('backlog');
     fireEvent.click(await screen.findByRole('button', { name: 'Edit details' }));
     fireEvent.change(await screen.findByLabelText('Edit feature title'), {
       target: { value: 'Workspace home' },
@@ -558,7 +566,7 @@ describe('FeatureDetailPage', () => {
         }),
       ),
     );
-    expect(await screen.findByRole('heading', { name: 'Workspace home', level: 1 })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: 'Workspace home', level: 2 })).toBeVisible();
     expect(screen.getByText('Summarize actual records')).toBeVisible();
     expect(screen.getByText('Show projects and their current planning state')).toBeVisible();
   });

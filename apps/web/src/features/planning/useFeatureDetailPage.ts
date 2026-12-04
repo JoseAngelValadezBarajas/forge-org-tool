@@ -91,17 +91,40 @@ export function useFeatureDetailPage() {
     };
   }, [workspaceId, projectId, parentId]);
   const epicName = parentEpic?.id === parentId ? parentEpic?.title : 'Epic board';
+  const [project, setProject] = useState<{ id: string; name: string } | null>(null);
+  useEffect(() => {
+    let current = true;
+    void organizationApi
+      .getProject(workspaceId, projectId)
+      .then((loaded) => {
+        if (current) setProject({ id: projectId, name: loaded.name });
+      })
+      .catch(() => {
+        /* The page reads without the project name when it cannot load. */
+      });
+    return () => {
+      current = false;
+    };
+  }, [workspaceId, projectId]);
+  const projectName = project?.id === projectId ? project.name : '';
   async function moveStatus(status: Feature['status']) {
-    if (!feature || archived || moving || editing || status === feature.status) return;
+    await updateField({ status }, status === feature?.status);
+  }
+  async function changePriority(priority: Feature['priority']) {
+    await updateField({ priority }, priority === feature?.priority);
+  }
+  /** One persisted change of a work item field; the page then reads the stored state again. */
+  async function updateField(values: Partial<Pick<Feature, 'status' | 'priority'>>, same: boolean) {
+    if (!feature || archived || moving || editing || same) return;
     const id = feature.id;
     setMoving(true);
     setMoveError('');
     try {
-      await organizationApi.updateFeature(workspaceId, projectId, id, { status });
+      await organizationApi.updateFeature(workspaceId, projectId, id, values);
       if (activeFeature.current === id) await reload();
     } catch (cause) {
       if (activeFeature.current === id)
-        setMoveError(cause instanceof Error ? cause.message : 'Unable to move work item.');
+        setMoveError(cause instanceof Error ? cause.message : 'Unable to update work item.');
     } finally {
       if (activeFeature.current === id) setMoving(false);
     }
@@ -129,6 +152,8 @@ export function useFeatureDetailPage() {
     moving,
     moveError,
     epicName,
+    projectName,
     moveStatus,
+    changePriority,
   };
 }

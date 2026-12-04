@@ -13,6 +13,8 @@ export const INBOX_NAME = 'Inbox';
 
 export type LoadedToday = {
   target: { workspaceId: string; project: Project };
+  /** Name of the active workspace, for pages that name the scope they describe. */
+  workspaceName: string;
   projectCount: number;
   /** Active projects of the workspace, to choose a destination when organizing. */
   projects: Project[];
@@ -103,6 +105,7 @@ export async function loadTodayData(
     : [];
   return {
     target: { workspaceId, project: inbox },
+    workspaceName: workspace.name,
     projectCount: projects.length,
     projects,
     epicsByProject,

@@ -5,6 +5,8 @@
 }
 html {
   font-family: var(--forge-font-ui);
+  /* Keep an element scrolled into view clear of the fixed status bar and bottom navigation. */
+  scroll-padding-block-end: 96px;
 }
 body {
   margin: 0;

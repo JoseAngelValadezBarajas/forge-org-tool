@@ -7,10 +7,17 @@ export {
   type TodayCounts,
 } from './TodayDataProvider';
 export { ReminderSettings } from './ReminderSettings';
+export { useFreshToday } from './useFreshToday';
+export {
+  loadReminderPreferences,
+  REMINDERS_CHANGED_EVENT,
+  type ReminderPreferences,
+} from './reminderPreferences';
 
 // Task layer shared with Inbox, New task and Upcoming: one capture path, one set of actions, one
 // row. Other features use these instead of their own copies.
 export { CaptureField } from './CaptureField';
+export { ChipToggleGroup } from './ChipToggleGroup';
 export { DueDateDialog } from './DueDateDialog';
 export { OrganizeDialog } from './OrganizeDialog';
 export { PageHeading } from './PageHeading';

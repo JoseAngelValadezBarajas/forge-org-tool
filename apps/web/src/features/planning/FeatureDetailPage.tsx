@@ -1,18 +1,23 @@
 import { Link } from 'react-router-dom';
-import { AlertV2, BadgeV2, ButtonV2, CardV2, SelectV2 } from '@corefoundry-labs/forge-ui';
-import { type Feature } from '@forge-org/api-client';
+import { AlertV2, ButtonV2, CardV2, SelectV2 } from '@corefoundry-labs/forge-ui';
+import { FigmaIcon } from '../../design/figmaIcons';
 import { PLANNING_COLUMN_STATUSES } from './components/KanbanColumn/KanbanColumn';
-import styles from './FeatureDetailPage.module.css';
-import { StatusOptions } from './components';
+import { PriorityOptions, StatusOptions } from './components';
 import { BugEvidence } from './detail/BugEvidence';
 import { BugReproduction } from './detail/BugReproduction';
 import { CriteriaPanel } from './detail/CriteriaPanel';
 import { FeatureEditDialog } from './detail/FeatureEditDialog';
-import { titleCase } from './detail/model';
-import { StoryProperties, StoryQuickActions } from './detail/StoryProperties';
+import { titleCase, workItemActions, workItemIdentifier } from './detail/model';
 import { TasksPanel } from './detail/TasksPanel';
+import styles from './WorkItem.module.css';
 import { useFeatureDetailPage } from './useFeatureDetailPage';
 
+/**
+ * Work item (Figma 395:916 Windows, 395:1096 Android): one flat page for a User Story or a Bug.
+ * The persisted entities are the same; this is only their presentation. Capabilities that the
+ * frame does not show (tasks, dependencies, notes, navigation, screenshots of a Bug) live in the
+ * "Más detalles" section. A view only; the state and the API calls are in `useFeatureDetailPage`.
+ */
 export function FeatureDetailPage() {
   const model = useFeatureDetailPage();
   const {
@@ -29,166 +34,201 @@ export function FeatureDetailPage() {
     moving,
     moveError,
     epicName,
+    projectName,
     moveStatus,
+    changePriority,
     featureName,
+    chooseBugScreenshot,
   } = model;
 
-  const criteriaPanel = <CriteriaPanel {...model} />;
-  const tasksPanel = <TasksPanel {...model} />;
+  const actions = feature && !archived ? workItemActions(feature.status) : [];
+  const knownStatus = PLANNING_COLUMN_STATUSES.some((item) => item.value === feature?.status);
+  const busy = archived || moving || editing;
   return (
     <section
-      className={[styles.page, isBug && styles.bugPage].filter(Boolean).join(' ')}
+      className={styles.page}
       aria-label={isBug ? 'Bug detail' : 'Story detail'}
+      data-testid="work-item-page"
+      data-hc-bridge=""
     >
-      <header className={styles.detailHeader}>
-        <div className={styles.titleGroup}>
-          <p className={styles.eyebrow}>{isBug ? 'Bug report' : 'User story'}</p>
-          <h1>{feature?.title ?? 'Work item detail'}</h1>
-          <p className={styles.subtitle}>
-            {feature?.epic_id ? (
-              <Link to={`/planning/${workspaceId}/${projectId}/epics/${feature.epic_id}`}>
-                {epicName}
-              </Link>
-            ) : (
-              'Unassigned work'
-            )}
-            {feature && <> · {titleCase(feature.status)}</>}
-          </p>
-        </div>
-        {feature && !archived && (
-          <ButtonV2
-            className={styles.editAction}
-            aria-label="Edit details"
-            disabled={moving}
-            onClick={() => setEditing(true)}
-          >
-            {isBug ? 'Edit Bug' : 'Edit Story'}
-          </ButtonV2>
-        )}
-      </header>
-      {feature && (
-        <div className={styles.metadata} aria-label="Work item metadata">
-          <SelectV2
-            size="sm"
-            aria-label="Work item status"
-            value={feature.status ?? 'backlog'}
-            disabled={archived || moving || editing}
-            onChange={(event) => void moveStatus(event.target.value as Feature['status'])}
-          >
-            {!PLANNING_COLUMN_STATUSES.some((item) => item.value === feature.status) && (
-              <option value={feature.status}>{titleCase(feature.status)}</option>
-            )}
-            <StatusOptions />
-          </SelectV2>
-          {isBug && (
-            <BadgeV2 className={styles.pill}>
-              {titleCase(feature.bug_severity ?? 'medium')} severity
-            </BadgeV2>
+      <header className={styles.heading}>
+        <h1>Work item</h1>
+        <p>
+          {projectName && <>{projectName} / </>}
+          {feature?.epic_id ? (
+            <Link to={`/planning/${workspaceId}/${projectId}/epics/${feature.epic_id}`}>
+              {epicName}
+            </Link>
+          ) : (
+            'Sin epic'
           )}
-          <BadgeV2 className={styles.pill}>{titleCase(feature.priority)} priority</BadgeV2>
-          {selectedTags.map((tag) => (
-            <BadgeV2 className={styles.pill} key={tag}>
-              {tag}
-            </BadgeV2>
-          ))}
-          <details className={styles.moreActions}>
-            <summary>⋯ More</summary>
-            <nav aria-label="Work item navigation">
-              <Link to={`/planning/${workspaceId}/${projectId}`}>Project board</Link>
-              {feature.epic_id && (
-                <Link to={`/planning/${workspaceId}/${projectId}/epics/${feature.epic_id}`}>
-                  Epic board
-                </Link>
-              )}
-              <Link to={`/transfer/${workspaceId}/${projectId}/tasks/${feature.id}`}>
-                Import / export Tasks
-              </Link>
-            </nav>
-          </details>
-        </div>
-      )}
-      {(error || moveError) && (
-        <AlertV2 tone="error" className={styles.error}>
-          {error || moveError}
-        </AlertV2>
-      )}
-      {archived && (
-        <AlertV2 tone="info" className={styles.archived}>
-          Archived work item · read-only
-        </AlertV2>
-      )}
+        </p>
+      </header>
+
+      {(error || moveError) && <AlertV2 tone="error">{error || moveError}</AlertV2>}
+      {archived && <AlertV2 tone="info">Archived work item · read-only</AlertV2>}
+
       {feature && (
         <>
-          {editing && <FeatureEditDialog {...model} feature={feature} />}
-          <div className={styles.layout}>
-            <div className={styles.content}>
-              {isBug ? (
-                <>
-                  <BugReproduction feature={feature} />
-                </>
-              ) : (
-                <>
-                  <CardV2
-                    variant="outlined"
-                    as="section"
-                    aria-label="Description"
-                    className={styles.descriptionCard}
-                  >
-                    <h2>Description</h2>
-                    <p>{feature.description || 'No description yet.'}</p>
-                    {feature.goal && (
-                      <section>
-                        <h3>Goal</h3>
-                        <p>{feature.goal}</p>
-                      </section>
-                    )}
-                  </CardV2>
-                  {criteriaPanel}
-                </>
-              )}
-              <CardV2
-                variant="outlined"
-                as="section"
-                aria-label="Notes"
-                className={styles.notesCard}
+          <div className={styles.identity}>
+            <span className={styles.tag} data-accent="true" title={feature.id}>
+              {workItemIdentifier(feature)}
+            </span>
+            <span className={styles.tag}>{titleCase(feature.status)}</span>
+            {isBug && (
+              <span className={styles.tag}>
+                {titleCase(feature.bug_severity ?? 'medium')} severity
+              </span>
+            )}
+            <span className={styles.spacer} />
+            {!archived && (
+              <button
+                type="button"
+                className={styles.edit}
+                aria-label="Edit details"
+                disabled={moving}
+                onClick={() => setEditing(true)}
               >
-                <h2>Notes</h2>
-                <p>{feature.notes || 'No notes yet.'}</p>
-              </CardV2>
-              {isBug && (
-                <details className={styles.extraDetails}>
-                  <summary>Acceptance criteria</summary>
-                  {criteriaPanel}
-                </details>
-              )}
+                <FigmaIcon name="Edit" size={16} />
+              </button>
+            )}
+          </div>
+          <h2 className={styles.title}>{feature.title}</h2>
+          <p className={styles.description}>{feature.description || 'Sin descripción.'}</p>
+
+          {editing && <FeatureEditDialog {...model} feature={feature} />}
+
+          <dl className={styles.properties} aria-label="Work item properties">
+            <div className={styles.field}>
+              <dt>
+                <label htmlFor="work-item-status">Estado</label>
+              </dt>
+              <dd>
+                <SelectV2
+                  id="work-item-status"
+                  size="sm"
+                  className={styles.select}
+                  aria-label="Work item status"
+                  value={feature.status ?? 'backlog'}
+                  disabled={busy}
+                  onChange={(event) => void moveStatus(event.target.value as typeof feature.status)}
+                >
+                  {!knownStatus && (
+                    <option value={feature.status}>{titleCase(feature.status)}</option>
+                  )}
+                  <StatusOptions />
+                </SelectV2>
+              </dd>
             </div>
-            <aside
-              className={styles.sidebar}
-              aria-label={isBug ? 'Bug evidence' : 'Work item properties'}
-            >
-              {isBug ? (
-                <>
-                  <BugEvidence {...model} feature={feature} />
-                  <details className={styles.extraDetails}>
-                    <summary>Tasks</summary>
-                    {tasksPanel}
-                  </details>
-                </>
-              ) : (
-                <>
-                  <StoryProperties {...model} feature={feature} />
-                  {tasksPanel}
-                  <StoryQuickActions {...model} feature={feature} />
-                </>
+            <div className={styles.field}>
+              <dt>
+                <label htmlFor="work-item-priority">Prioridad</label>
+              </dt>
+              <dd>
+                <SelectV2
+                  id="work-item-priority"
+                  size="sm"
+                  className={styles.select}
+                  aria-label="Work item priority"
+                  value={feature.priority}
+                  disabled={busy}
+                  onChange={(event) =>
+                    void changePriority(event.target.value as typeof feature.priority)
+                  }
+                >
+                  <PriorityOptions capitalize />
+                </SelectV2>
+              </dd>
+            </div>
+            <div className={styles.field}>
+              <dt>Proyecto</dt>
+              <dd className={styles.value}>{projectName || '—'}</dd>
+            </div>
+            <div className={styles.field}>
+              <dt>Tipo</dt>
+              <dd className={styles.value}>{isBug ? 'Bug' : 'User Story'}</dd>
+            </div>
+          </dl>
+
+          <hr className={styles.divider} />
+          <CriteriaPanel {...model} />
+          <hr className={styles.divider} />
+
+          <div className={styles.attachments}>
+            <FigmaIcon name="Link" size={16} />
+            <span>Evidencia y adjuntos</span>
+            {isBug ? (
+              !archived && (
+                <button
+                  type="button"
+                  className={styles.add}
+                  onClick={() => void chooseBugScreenshot()}
+                >
+                  + Añadir
+                </button>
+              )
+            ) : (
+              <span className={styles.note}>Las capturas se adjuntan a los Bugs.</span>
+            )}
+          </div>
+
+          {actions.length > 0 && (
+            <div className={styles.actions}>
+              {actions.map((action) => (
+                <ButtonV2
+                  key={action.status}
+                  className={styles.action}
+                  data-primary={action.primary}
+                  disabled={busy}
+                  onClick={() => void moveStatus(action.status)}
+                >
+                  {action.label}
+                </ButtonV2>
+              ))}
+            </div>
+          )}
+          {feature.status === 'done' && !archived && (
+            <p className={styles.state}>Completado. Puedes devolverlo desde Estado.</p>
+          )}
+
+          <details className={styles.more} open={isBug}>
+            <summary>
+              Más detalles · {model.tasks.length} subtareas · {dependencies.length} dependencias
+            </summary>
+            <div className={styles.moreBody}>
+              {isBug && <BugReproduction feature={feature} />}
+              {isBug && <BugEvidence {...model} feature={feature} />}
+              {(feature.goal || feature.notes || selectedTags.length > 0) && (
+                <section className={styles.notes} aria-label="Notes">
+                  {feature.goal && (
+                    <>
+                      <h3>Objetivo</h3>
+                      <p>{feature.goal}</p>
+                    </>
+                  )}
+                  {feature.notes && (
+                    <>
+                      <h3>Notas</h3>
+                      <p>{feature.notes}</p>
+                    </>
+                  )}
+                  {selectedTags.length > 0 && (
+                    <>
+                      <h3>Etiquetas</h3>
+                      <p>{selectedTags.join(', ')}</p>
+                    </>
+                  )}
+                </section>
               )}
+              <TasksPanel {...model} />
               {dependencies.length > 0 && (
                 <CardV2
                   variant="outlined"
                   as="section"
                   aria-label="Dependencies"
-                  className={styles.dependencies}
+                  className={styles.notes}
                 >
-                  <h2>Dependencies</h2>
+                  <h3>Dependencias</h3>
                   <ul>
                     {dependencies.map((item) => (
                       <li key={item.id}>
@@ -199,8 +239,24 @@ export function FeatureDetailPage() {
                   </ul>
                 </CardV2>
               )}
-            </aside>
-          </div>
+              <nav aria-label="Work item navigation">
+                <Link to={`/planning/${workspaceId}/${projectId}/board`}>Project board</Link>
+                {feature.epic_id && (
+                  <Link to={`/planning/${workspaceId}/${projectId}/epics/${feature.epic_id}`}>
+                    Epic board
+                  </Link>
+                )}
+                {feature.epic_id && (
+                  <Link to={`/transfer/${workspaceId}/${projectId}/work-items/${feature.epic_id}`}>
+                    Export Work Items
+                  </Link>
+                )}
+                <Link to={`/transfer/${workspaceId}/${projectId}/tasks/${feature.id}`}>
+                  Import / export Tasks
+                </Link>
+              </nav>
+            </div>
+          </details>
         </>
       )}
       <p className={styles.disclaimer}>

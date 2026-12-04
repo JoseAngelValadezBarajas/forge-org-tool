@@ -2,7 +2,7 @@ import type { SVGProps } from 'react';
 
 /**
  * The icon geometry drawn in Figma `r10szKLgiIPVi2NBmbjTpm` (Icon / Clock, Folder, History, Layers,
- * CheckCircle, Info, Settings, Search, Menu, ChevronRight, ChevronDown, ArrowLeft, ArrowRight, Plus). The paths are the unmodified SVGs
+ * CheckCircle, Info, Settings, Search, Menu, ChevronRight, ChevronDown, ArrowLeft, ArrowRight, Plus, Edit, Link). The paths are the unmodified SVGs
  * exported from the frames: a 24 unit grid, 1.75 unit round strokes (2 for Search), scaled to the
  * frame size (14, 16, 17, 18, 20 or 22 px).
  *
@@ -24,6 +24,8 @@ export type FigmaIconName =
   | 'ChevronDown'
   | 'ArrowLeft'
   | 'ArrowRight'
+  | 'Edit'
+  | 'Link'
   | 'Plus';
 
 const PATHS: Record<Exclude<FigmaIconName, 'Plus'>, string[]> = {
@@ -58,6 +60,10 @@ const PATHS: Record<Exclude<FigmaIconName, 'Plus'>, string[]> = {
   ChevronDown: ['M5 9L12 16L19 9'],
   ArrowLeft: ['M20 12H4M11 19L4 12L11 5'],
   ArrowRight: ['M4 12H20M13 19L20 12L13 5'],
+  Edit: ['M16 4L20 8L9 19L4 20L5 15L16 4Z', 'M14 6L18 10'],
+  Link: [
+    'M10 13C10.9346 13.9161 12.1912 14.4293 13.5 14.4293C14.8088 14.4293 16.0654 13.9161 17 13L20 10C20.7221 9.03714 21.0727 7.8461 20.9874 6.64556C20.9021 5.44501 20.3866 4.31552 19.5355 3.46447C18.6845 2.61341 17.555 2.0979 16.3544 2.01258C15.1539 1.92726 13.9629 2.27785 13 3L11 5M14 11C13.0654 10.0839 11.8088 9.57071 10.5 9.57071C9.19124 9.57071 7.93464 10.0839 7 11L4 14C3.27785 14.9629 2.92726 16.1539 3.01258 17.3544C3.0979 18.555 3.61341 19.6845 4.46447 20.5355C5.31552 21.3866 6.44501 21.9021 7.64556 21.9874C8.8461 22.0727 10.0371 21.7221 11 21L13 19',
+  ],
 };
 
 export interface FigmaIconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
