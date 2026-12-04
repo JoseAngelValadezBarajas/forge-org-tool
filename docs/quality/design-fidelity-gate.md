@@ -43,12 +43,14 @@ the author of the change.
 
 ## Frames
 
-| Screen                 | Node       | Viewport                                             | Implementation evidence                                               |
-| ---------------------- | ---------- | ---------------------------------------------------- | --------------------------------------------------------------------- |
-| Windows Today          | `390:23`   | 1120x715 (760 less 44 px window bar and its divider) | `docs/evidence/design-driven-002/windows-today*`, `native-webview2-*` |
-| Android Today          | `390:180`  | 390x844                                              | `chromium-android-today-390x844*`                                     |
-| Android More           | `395:2048` | 390x844                                              | `chromium-android-more-390x844*`                                      |
-| Product Evolution page | `389:107`  | reference                                            | overview of the three frames above, read for intent                   |
+| Screen                              | Node                                 | Viewport                                             | Implementation evidence                                                                        |
+| ----------------------------------- | ------------------------------------ | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Windows Today                       | `390:23`                             | 1120x715 (760 less 44 px window bar and its divider) | `docs/evidence/design-driven-002/windows-today*`, `native-webview2-*`                          |
+| Android Today                       | `390:180`                            | 390x844                                              | `chromium-android-today-390x844*`                                                              |
+| Android More                        | `395:2048`                           | 390x844                                              | `chromium-android-more-390x844*`                                                               |
+| Product Evolution page              | `389:107`                            | reference                                            | overview of the three frames above, read for intent                                            |
+| Windows Projects / Overview / Board | `394:1083` / `394:1459` / `394:1711` | 1120 × 715                                           | [FEAT-005 original renders and measurements](../evidence/feat-005-projects-planning/README.md) |
+| Android Projects / Overview / Board | `394:1335` / `394:1608` / `394:1892` | 390 × 788 after cropping OS chrome                   | [FEAT-005 original renders and measurements](../evidence/feat-005-projects-planning/README.md) |
 
 ## How to run
 

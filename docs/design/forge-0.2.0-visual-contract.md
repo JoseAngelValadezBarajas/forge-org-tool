@@ -105,6 +105,9 @@ frames have none.
 
 ## FEAT-003B / FEAT-004 screens
 
+The Product Owner approved Inbox, New task and Upcoming from the certification through
+`b9158f8`, along with the App Shell, Today and More. The approval applies to FEAT-003B and FEAT-004.
+
 Figma nodes: Inbox `394:121` (Windows) / `394:262` (Android); New task `394:349` / `394:494`;
 Upcoming `394:586` / `394:848`. Routes: `/inbox`, `/inbox/new`, `/upcoming`; `/?view=unorganized` and
 `/?view=upcoming` redirect (replace) to them.
@@ -133,3 +136,10 @@ header search icon, the approved header is kept; calendar cells show the task ti
 shows short event names). "Today" is marked by `aria-current`. At 390 px, Android reference layouts
 keep the 48 × 32 px days. Month arrows have separate 44 × 44 px mobile targets around the original
 24 px icons. New task composes the 13 px Figma chevron with `SelectV2` through its public `className`.
+
+## FEAT-005 Projects and Planning
+
+Windows Projects and Project Overview use horizontal insets of 48 px. Board uses 24 px.
+Android uses 24 px for all three screens. The Windows target has a 225 px sidebar.
+The six original exports and node properties are in the
+[FEAT-005 evidence directory](../evidence/feat-005-projects-planning/README.md).

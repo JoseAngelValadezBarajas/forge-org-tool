@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 24,
+        "y": 79,
+        "h": 34
+      },
+      "observed": {
+        "x": 24,
+        "y": 79,
+        "w": 310,
+        "h": 33.6
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": -0.4
+      },
+      "ok": true
+    },
+    {
+      "element": "Active Epic list heading",
+      "expected": {
+        "x": 24,
+        "y": 192,
+        "h": 25
+      },
+      "observed": {
+        "x": 24,
+        "y": 191.6,
+        "w": 342,
+        "h": 25
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.4,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "First Epic row",
+      "expected": {
+        "x": 24,
+        "y": 229,
+        "h": 62
+      },
+      "observed": {
+        "x": 24,
+        "y": 228.6,
+        "w": 342,
+        "h": 62
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.4,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Milestone heading",
+      "expected": {
+        "x": 24,
+        "y": 464,
+        "h": 25
+      },
+      "observed": {
+        "x": 24,
+        "y": 463.6,
+        "w": 342,
+        "h": 25
+      },
+      "delta": {
+        "x": 0,
+        "y": -0.4,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 28/600 ls normal",
+      "observed": "Inter 28px/600 lh 33.6px ls normal",
+      "ok": true
+    }
+  ]
+}

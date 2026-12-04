@@ -1,0 +1,118 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 273,
+        "y": 68,
+        "h": 36
+      },
+      "observed": {
+        "x": 273,
+        "y": 68,
+        "w": 799,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Project controls",
+      "expected": {
+        "x": 273,
+        "y": 142,
+        "w": 799,
+        "h": 38
+      },
+      "observed": {
+        "x": 273,
+        "y": 142,
+        "w": 799,
+        "h": 38
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Projects lead card",
+      "expected": {
+        "x": 273,
+        "y": 196,
+        "w": 392,
+        "h": 100
+      },
+      "observed": {
+        "x": 273,
+        "y": 196,
+        "w": 392.5,
+        "h": 100
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "w": 0.5,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Project progress track",
+      "expected": {
+        "x": 286,
+        "y": 272.5,
+        "w": 320,
+        "h": 5
+      },
+      "observed": {
+        "x": 285,
+        "y": 271.5,
+        "w": 320.5,
+        "h": 5
+      },
+      "delta": {
+        "x": -1,
+        "y": -1,
+        "w": 0.5,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Recent heading",
+      "expected": {
+        "x": 273,
+        "y": 445,
+        "h": 25
+      },
+      "observed": {
+        "x": 273,
+        "y": 445,
+        "w": 799,
+        "h": 25
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 30/600 ls normal",
+      "observed": "Inter 30px/600 lh 36px ls normal",
+      "ok": true
+    }
+  ]
+}
