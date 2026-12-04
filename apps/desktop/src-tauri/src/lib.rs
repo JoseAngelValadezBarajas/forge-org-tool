@@ -32,18 +32,26 @@ mod desktop_host {
         let Some(requested) = std::env::var_os(ISOLATION_ENV) else {
             return Ok(None);
         };
-        let local_app_data = std::env::var_os("LOCALAPPDATA")
-            .map(PathBuf::from)
-            .ok_or_else(|| {
-                "Windows LocalAppData is unavailable, cannot verify isolation".to_string()
-            })?;
-        let real_roots = [
-            local_app_data.join("ForgeOrgTool"),
-            local_app_data.join(base_identifier),
-        ];
+        // The real per-user folder is derived from the user profile as well, not only from
+        // LOCALAPPDATA: a test harness may override that variable, while Windows (WebView2)
+        // resolves its profile from the user's known folders regardless of it.
+        let mut local_app_data_dirs: Vec<PathBuf> = Vec::new();
+        if let Some(value) = std::env::var_os("LOCALAPPDATA") {
+            local_app_data_dirs.push(PathBuf::from(value));
+        }
+        if let Some(value) = std::env::var_os("USERPROFILE") {
+            local_app_data_dirs.push(PathBuf::from(value).join("AppData").join("Local"));
+        }
+        if local_app_data_dirs.is_empty() {
+            return Err("cannot locate the user's data folders to verify isolation".to_string());
+        }
+        let real_roots: Vec<PathBuf> = local_app_data_dirs
+            .iter()
+            .flat_map(|dir| [dir.join("ForgeOrgTool"), dir.join(base_identifier)])
+            .collect();
         let profile = isolation::plan(
             Path::new(&requested),
-            &local_app_data,
+            &local_app_data_dirs,
             &real_roots,
             base_identifier,
         )

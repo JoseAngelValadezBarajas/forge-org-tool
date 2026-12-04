@@ -31,6 +31,10 @@ opening anything, when the path is relative, contains `..`, equals or contains `
 lies inside `%LOCALAPPDATA%\ForgeOrgTool` or the real identifier folder, or is an existing non-empty directory that
 a previous isolated run did not mark. There is no fallback to the real profile.
 
+The real per-user folder is derived from both `LOCALAPPDATA` and `USERPROFILE\AppData\Local`. The first CI run of this
+mechanism showed why: the smoke overrides `LOCALAPPDATA`, so a check based on that variable alone treated the real
+profile as an ordinary path and did not refuse it. A regression test now covers the overridden case.
+
 Production mode (variable unset) is unchanged: same database path, same WebView2 profile, same preferences.
 
 ## Smoke preflight

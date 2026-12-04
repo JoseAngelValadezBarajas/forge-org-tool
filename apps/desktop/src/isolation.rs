@@ -86,7 +86,7 @@ fn short_hash(text: &str) -> String {
 /// (a sibling such as `%LOCALAPPDATA%\Temp\...` is fine).
 pub fn plan(
     requested: &Path,
-    local_app_data: &Path,
+    local_app_data_dirs: &[PathBuf],
     real_roots: &[PathBuf],
     base_identifier: &str,
 ) -> Result<Profile, IsolationError> {
@@ -95,8 +95,10 @@ pub fn plan(
     }
     let root_parts = normalized(requested)?;
     // The local app data folder itself, or an ancestor of it, would contain the real profile.
-    if is_prefix(&root_parts, &normalized(local_app_data)?) {
-        return Err(IsolationError::OverlapsRealProfile);
+    for local_app_data in local_app_data_dirs {
+        if is_prefix(&root_parts, &normalized(local_app_data)?) {
+            return Err(IsolationError::OverlapsRealProfile);
+        }
     }
     for real in real_roots {
         let real = normalized(real)?;
@@ -191,7 +193,7 @@ mod tests {
     fn plan_for(path: &str) -> Result<Profile, IsolationError> {
         plan(
             Path::new(path),
-            Path::new(LAD),
+            &[PathBuf::from(LAD)],
             &real(),
             "com.forge.orgtool",
         )
@@ -235,6 +237,28 @@ mod tests {
                 "{path}"
             );
         }
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn the_real_profile_is_refused_even_when_local_app_data_was_overridden() {
+        // A test harness may point LOCALAPPDATA at a scratch folder. The real per-user folder,
+        // derived from the user profile, must still be protected.
+        let dirs = [
+            PathBuf::from(r"C:\Temp\scratch-local-app-data"),
+            PathBuf::from(LAD),
+        ];
+        let mut roots = real();
+        roots.push(PathBuf::from(
+            r"C:\Temp\scratch-local-app-data\ForgeOrgTool",
+        ));
+        let refused = plan(
+            Path::new(r"C:\Users\test\AppData\Local\ForgeOrgTool"),
+            &dirs,
+            &roots,
+            "com.forge.orgtool",
+        );
+        assert_eq!(refused, Err(IsolationError::OverlapsRealProfile));
     }
 
     #[cfg(windows)]
