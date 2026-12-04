@@ -21,7 +21,8 @@ test('PA-TODAY-003 Organize moves a captured task to another project and Epic, d
 
   await page.goto('/?view=unorganized');
   await expect(page.getByRole('link', { name: `Fix login ${suffix}` })).toBeVisible();
-  await page.getByRole('button', { name: `Organize Fix login ${suffix}` }).click();
+  await page.getByRole('button', { name: `Actions for Fix login ${suffix}` }).click();
+  await page.getByRole('menuitem', { name: 'Organize…' }).click();
   const dialog = page.getByRole('dialog', { name: /Organize task/ });
   await dialog.getByLabel('Project').selectOption(atlas.id);
   await dialog.getByLabel('Epic').selectOption(epic.id);
@@ -78,9 +79,10 @@ test('PA-TODAY-004 the Blocked and Verify views show what waits and why', async 
   );
 
   await page.goto('/');
-  const views = page.getByRole('group', { name: 'Views' });
-  await expect(views.getByRole('button', { name: /Blocked/ })).toContainText('1');
-  await views.getByRole('button', { name: /Blocked/ }).click();
+  const views = page.getByRole('button', { name: 'Views', exact: true });
+  await views.click();
+  await expect(page.getByRole('menuitem', { name: /^Blocked/ })).toBeVisible();
+  await page.getByRole('menuitem', { name: /Blocked/ }).click();
   const blocked = page.getByRole('region', { name: /Blocked/ });
   await expect(blocked.getByRole('link', { name: `UI ${suffix}` })).toBeVisible();
   await expect(blocked.getByText(`Blocked by API ${suffix}`)).toBeVisible();
@@ -89,12 +91,10 @@ test('PA-TODAY-004 the Blocked and Verify views show what waits and why', async 
   await page.goto('/?view=verify');
   await expect(
     page
-      .getByRole('region', { name: /Verify/ })
+      .getByRole('region', { name: /Review/ })
       .getByRole('link', { name: `Copy review ${suffix}` }),
   ).toBeVisible();
   await page.reload();
-  await expect(views.getByRole('button', { name: /Verify/ })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await views.click();
+  await expect(page.getByRole('menuitem', { name: /Review.*\(current\)/ })).toBeVisible();
 });

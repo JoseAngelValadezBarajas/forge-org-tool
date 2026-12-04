@@ -1,0 +1,50 @@
+.settings {
+  display: grid;
+  gap: 18px;
+  max-width: 640px;
+}
+.title {
+  margin: 0;
+  color: var(--forge-text);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.lede {
+  margin: 6px 0 0;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+.section {
+  display: grid;
+  gap: 0;
+}
+.sectionTitle {
+  margin: 0;
+  min-height: 24px;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 53px;
+  font-size: 13px;
+}
+.list {
+  --cf-v2-list-item-min-height-comfortable: 53px;
+  --cf-v2-list-item-min-height-compact: 53px;
+  --cf-v2-list-item-padding-inline: 0px;
+  --cf-v2-list-item-title-font-size: 13px;
+  --cf-v2-list-item-secondary-font-size: 11px;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

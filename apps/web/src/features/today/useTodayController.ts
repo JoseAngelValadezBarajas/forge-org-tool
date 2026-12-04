@@ -1,15 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import {
-  organizationApi,
-  type Dependency,
-  type Epic,
-  type Feature,
-  type Project,
-} from '@forge-org/api-client';
+import { organizationApi, type Feature, type Project } from '@forge-org/api-client';
 import { formatLocalDate, parseQuickCapture } from './quickCapture';
 import { planOrganize, tagsProblem, type OrganizeValues } from './organize';
-import { INBOX_NAME, loadTodayData } from './todayData';
+import { INBOX_NAME } from './todayData';
+import { useTodayData } from './TodayDataProvider';
 import {
   entriesForView,
   isViewId,
@@ -17,7 +12,14 @@ import {
   type TodayView,
   type ViewContext,
 } from './viewsModel';
-import { attentionCount, dueLabel, groupTodayItems, type TodayItem } from './todayModel';
+import {
+  attentionCount,
+  dailyProgress,
+  dueLabel,
+  focusSections,
+  groupTodayItems,
+  type TodayItem,
+} from './todayModel';
 
 type Notice = { message: string; undo?: { item: TodayItem } };
 
@@ -27,28 +29,33 @@ type Notice = { message: string; undo?: { item: TodayItem } };
  * has to set up structure before writing the first task.
  */
 export function useTodayController() {
-  const [items, setItems] = useState<TodayItem[]>([]);
-  const [target, setTarget] = useState<{ workspaceId: string; project: Project } | null>(null);
-  const [projectCount, setProjectCount] = useState(0);
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [dependencies, setDependencies] = useState<Dependency[]>([]);
+  const today = useTodayData();
+  const { items, setItems, requestBootstrap } = today;
+  const target = today.data?.target ?? null;
+  const projectCount = today.data?.projectCount ?? 0;
+  const projects = useMemo(() => today.data?.projects ?? [], [today.data]);
+  const dependencies = useMemo(() => today.data?.dependencies ?? [], [today.data]);
+  const epicsByProject = useMemo(() => today.data?.epicsByProject ?? {}, [today.data]);
   const [searchParams, setSearchParams] = useSearchParams();
-  const [epicsByProject, setEpicsByProject] = useState<Record<string, Epic[]>>({});
   const [organizing, setOrganizing] = useState<TodayItem | null>(null);
   const [organizeError, setOrganizeError] = useState('');
   const [organizeSaving, setOrganizeSaving] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [dateTarget, setDateTarget] = useState<TodayItem | null>(null);
+  const [actionError, setError] = useState('');
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [reloadToken, setReloadToken] = useState(0);
   const captureRef = useRef<HTMLInputElement>(null);
 
   const now = new Date();
   const todayIso = formatLocalDate(now);
   const preview = useMemo(() => parseQuickCapture(text, new Date()), [text]);
   const groups = useMemo(() => groupTodayItems(items, todayIso), [items, todayIso]);
+  const sections = useMemo(() => focusSections(items, todayIso), [items, todayIso]);
+  const progress = useMemo(
+    () => dailyProgress(items, sections, todayIso),
+    [items, sections, todayIso],
+  );
   const requestedView = searchParams.get('view');
   const view: TodayView = isViewId(requestedView) ? requestedView : 'due';
   const viewContext: ViewContext = useMemo(
@@ -64,28 +71,12 @@ export function useTodayController() {
     [items, viewContext, groups],
   );
 
+  // Today is where the first workspace and Inbox are created, on first use.
   useEffect(() => {
-    let current = true;
-    void loadTodayData({ bootstrap: true, dependencies: true })
-      .then((loaded) => {
-        if (!current) return;
-        setTarget(loaded.target);
-        setProjectCount(loaded.projectCount);
-        setProjects(loaded.projects);
-        setDependencies(loaded.dependencies);
-        setEpicsByProject(loaded.epicsByProject);
-        setItems(loaded.items);
-        setLoading(false);
-      })
-      .catch((cause: unknown) => {
-        if (!current) return;
-        setError(cause instanceof Error ? cause.message : 'Unable to load Today.');
-        setLoading(false);
-      });
-    return () => {
-      current = false;
-    };
-  }, [reloadToken]);
+    requestBootstrap();
+  }, [requestBootstrap]);
+  const loading = today.status === 'loading' || (today.status === 'ready' && !today.data);
+  const error = actionError || (today.status === 'error' ? today.error : '');
 
   // "n" jumps to the capture field from anywhere on the page, as in most task apps.
   useEffect(() => {
@@ -101,25 +92,31 @@ export function useTodayController() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const replaceFeature = useCallback((item: TodayItem, feature: Feature) => {
-    setItems((existing) =>
-      existing.map((candidate) =>
-        candidate.feature.id === item.feature.id && candidate.projectId === item.projectId
-          ? { ...candidate, feature }
-          : candidate,
-      ),
-    );
-  }, []);
+  const replaceFeature = useCallback(
+    (item: TodayItem, feature: Feature) => {
+      setItems((existing) =>
+        existing.map((candidate) =>
+          candidate.feature.id === item.feature.id && candidate.projectId === item.projectId
+            ? { ...candidate, feature }
+            : candidate,
+        ),
+      );
+    },
+    [setItems],
+  );
 
-  const replaceItem = useCallback((previous: TodayItem, next: TodayItem) => {
-    setItems((existing) =>
-      existing.map((candidate) =>
-        candidate.feature.id === previous.feature.id && candidate.projectId === previous.projectId
-          ? next
-          : candidate,
-      ),
-    );
-  }, []);
+  const replaceItem = useCallback(
+    (previous: TodayItem, next: TodayItem) => {
+      setItems((existing) =>
+        existing.map((candidate) =>
+          candidate.feature.id === previous.feature.id && candidate.projectId === previous.projectId
+            ? next
+            : candidate,
+        ),
+      );
+    },
+    [setItems],
+  );
 
   /** Applies the Organize dialog: an optional move first, then the remaining field changes. */
   async function saveOrganize(item: TodayItem, values: OrganizeValues) {
@@ -249,6 +246,8 @@ export function useTodayController() {
     saving,
     preview,
     groups,
+    sections,
+    progress,
     todayIso,
     attention: attentionCount(groups),
     openCount: items.filter((item) => item.feature.status !== 'done').length,
@@ -265,6 +264,18 @@ export function useTodayController() {
       setSearchParams(next === 'due' ? {} : { view: next }, { replace: true }),
     projects,
     epicsByProject,
+    dateTarget,
+    openDateDialog: (item: TodayItem) => setDateTarget(item),
+    closeDateDialog: () => setDateTarget(null),
+    saveDate: (item: TodayItem, dueDate: string | null) => {
+      setDateTarget(null);
+      void changeDueDate(item, dueDate);
+    },
+    /** The capture floating action and the "n" shortcut share the one capture field. */
+    focusCapture: () => {
+      captureRef.current?.focus();
+      captureRef.current?.scrollIntoView?.({ block: 'center' });
+    },
     organizing,
     organizeError,
     organizeSaving,
@@ -279,9 +290,8 @@ export function useTodayController() {
     changeDueDate: (item: TodayItem, dueDate: string | null) => void changeDueDate(item, dueDate),
     moveOverdueToToday: () => void moveOverdueToToday(),
     retry: () => {
-      setLoading(true);
       setError('');
-      setReloadToken((value) => value + 1);
+      today.reload();
     },
   };
 }

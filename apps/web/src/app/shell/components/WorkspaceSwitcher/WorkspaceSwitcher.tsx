@@ -1,5 +1,5 @@
 import { DropdownMenuV2, type DropdownMenuV2Item } from '@corefoundry-labs/forge-ui';
-import { ChevronDown, Folder, Settings } from '@corefoundry-labs/forge-icons';
+import { ChevronDown, Settings } from '@corefoundry-labs/forge-icons';
 import styles from './WorkspaceSwitcher.module.css';
 
 export interface WorkspaceOption {
@@ -14,11 +14,12 @@ export interface WorkspaceSwitcherProps {
   onManage?: () => void;
   currentName?: string;
   dataNodeId?: string;
-  compact?: boolean;
   /** Keeps the "Workspace" caption for assistive technology only. */
   hideLabel?: boolean;
   /** Phone header: the control is a circle with the workspace's initial; the name stays its accessible name. */
   initialOnly?: boolean;
+  /** Header breadcrumb: the workspace name as quiet text that opens the menu. */
+  inline?: boolean;
 }
 
 export function WorkspaceSwitcher({
@@ -28,9 +29,9 @@ export function WorkspaceSwitcher({
   onManage,
   currentName = 'Local Workspace',
   dataNodeId,
-  compact = false,
   hideLabel = false,
   initialOnly = false,
+  inline = false,
 }: WorkspaceSwitcherProps) {
   const selectedName = workspaces.find((workspace) => workspace.id === value)?.name ?? currentName;
 
@@ -58,17 +59,12 @@ export function WorkspaceSwitcher({
 
     return (
       <div
-        className={[
-          styles.field,
-          compact && styles.compactField,
-          initialOnly && styles.initialField,
-        ]
+        className={[styles.field, initialOnly && styles.initialField, inline && styles.inlineField]
           .filter(Boolean)
           .join(' ')}
         data-node-id={dataNodeId}
-        data-testid={compact ? 'workspace-compact-control' : undefined}
       >
-        <span className={compact || hideLabel || initialOnly ? styles.compactLabel : undefined}>
+        <span className={hideLabel || initialOnly || inline ? styles.compactLabel : undefined}>
           Workspace
         </span>
         <div className={styles.selector}>
@@ -81,14 +77,13 @@ export function WorkspaceSwitcher({
                 type="button"
                 className={[
                   styles.trigger,
-                  compact && styles.compactTrigger,
                   initialOnly && styles.initialTrigger,
+                  inline && styles.inlineTrigger,
                 ]
                   .filter(Boolean)
                   .join(' ')}
                 aria-label={`Workspace: ${selectedName}`}
               >
-                {compact && <Folder className={styles.compactIcon} aria-hidden="true" size={20} />}
                 {initialOnly && (
                   <span className={styles.initial} aria-hidden="true">
                     {selectedName.trim().charAt(0).toUpperCase() || 'W'}

@@ -5,3 +5,5 @@ export * from './MoreView';
 export * from './NavigationItem';
 export * from './PageHeader';
 export * from './WorkspaceSwitcher';
+export * from './SettingsView';
+export * from './StatusBar';

@@ -79,7 +79,7 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
   await expect(projectDialog).toBeVisible();
   await projectDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(projectDialog).toBeHidden();
-  await page.getByRole('button', { name: 'New project', exact: true }).click();
+  await page.getByRole('main').getByRole('button', { name: 'New project', exact: true }).click();
   await expect(projectDialog).toBeVisible();
   await projectDialog.getByLabel('Project name', { exact: true }).fill(projectName);
   await projectDialog
@@ -93,7 +93,7 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
   await expect(projectHeading).toBeVisible();
   const siblingProjectNames = [`FormiAI ${suffix}`, `Taringa 2.0 ${suffix}`];
   for (const siblingName of siblingProjectNames) {
-    await page.getByRole('button', { name: 'New project', exact: true }).click();
+    await page.getByRole('main').getByRole('button', { name: 'New project', exact: true }).click();
     await expect(projectDialog).toBeVisible();
     await projectDialog.getByLabel('Project name', { exact: true }).fill(siblingName);
     await projectDialog.getByRole('button', { name: 'Create project', exact: true }).click();
@@ -171,7 +171,7 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
   await selectWorkspace(page, secondWorkspace.name);
   await expect(projectHeading).toHaveCount(0);
   const secondProjectName = `Second workspace project ${suffix}`;
-  await page.getByRole('button', { name: 'New project', exact: true }).click();
+  await page.getByRole('main').getByRole('button', { name: 'New project', exact: true }).click();
   await expect(projectDialog).toBeVisible();
   await projectDialog.getByLabel('Project name', { exact: true }).fill(secondProjectName);
   await projectDialog.getByRole('button', { name: 'Create project', exact: true }).click();
@@ -206,7 +206,9 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
   await expect(
     page.getByText('This Workspace is archived. Restore it in settings to create projects.'),
   ).toBeVisible();
-  await expect(page.getByRole('button', { name: 'New project', exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole('main').getByRole('button', { name: 'New project', exact: true }),
+  ).toHaveCount(0);
   expect(
     (await (await page.request.get(`/api/v1/workspaces/${workspace.id}`)).json()).archived_at,
   ).toEqual(expect.any(String));

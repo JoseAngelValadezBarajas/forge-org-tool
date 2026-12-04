@@ -1,218 +1,344 @@
+/* Today, composed from Figma 390:23 (Windows) and 390:180 (Android): light rows on the page, no
+   cards. Sizes are the frame's; colours are Forge tokens. */
 .page {
-  display: grid;
-  gap: var(--forge-space-4, 16px);
-  width: min(860px, 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
   min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
+}
+.status {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
 }
 
 .heading {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
-
+.headingText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
 .heading h1 {
   margin: 0;
-  color: var(--forge-text-primary);
+  color: var(--forge-text);
   font-size: 30px;
-  font-weight: 700;
-  line-height: 38px;
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--forge-accent);
-  font-size: 12px;
   font-weight: 600;
-  line-height: 18px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  line-height: normal;
 }
-
-.summary {
+.date {
   margin: 0;
   color: var(--forge-text-muted);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: normal;
+}
+.viewsTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.viewsTrigger:hover,
+.viewsTrigger[aria-expanded='true'] {
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+.viewsTrigger:focus-visible,
+.captureInput:focus-visible,
+.captureSubmit:focus-visible,
+.actionsTrigger:focus-visible,
+.fab:focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: 2px;
 }
 
 .capture {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--forge-space-3, 12px);
-}
-
-.preview {
-  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: var(--forge-space-2, 8px);
+  gap: 10px;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 8px 0 15px;
+  border: 1px solid var(--forge-border);
+  border-radius: 12px;
+  background: transparent;
+}
+.capture:focus-within {
+  border-color: var(--forge-accent);
+}
+.capturePlus {
+  flex: none;
+  color: var(--forge-text);
+}
+.captureInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--forge-text);
+  font: inherit;
+  font-size: 14px;
+}
+.captureInput::placeholder {
   color: var(--forge-text-muted);
-  font-size: 13px;
+  opacity: 1;
+}
+.captureInput:focus-visible {
+  outline: 0;
+}
+.captureSubmit {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.captureSubmit:not(:disabled) {
+  color: var(--forge-accent);
+}
+.captureSubmit:disabled {
+  cursor: default;
+}
+.preview {
+  margin: -8px 0 0;
+  color: var(--forge-text-muted);
+  font-size: 12px;
 }
 
 .notice {
   display: flex;
   align-items: center;
-  gap: var(--forge-space-2, 8px);
-  padding: var(--forge-space-2, 8px) var(--forge-space-3, 12px);
-  border: 1px solid var(--forge-border-subtle);
-  border-radius: var(--forge-radius-sm, 6px);
-  background: var(--forge-surface-raised);
-  color: var(--forge-text-primary);
+  gap: 8px;
+  color: var(--forge-text-muted);
   font-size: 13px;
-}
-
-.notice span {
-  flex: 1;
-  min-width: 0;
 }
 
 .section {
-  display: grid;
-  gap: var(--forge-space-2, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-
-.section h2 {
+.section + .section {
+  padding-top: 18px;
+  border-top: 1px solid var(--forge-border);
+}
+.sectionHeading {
   display: flex;
   align-items: center;
-  gap: var(--forge-space-2, 8px);
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+.sectionHeading h2 {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
   margin: 0;
-  color: var(--forge-text-primary);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 20px;
-  text-transform: uppercase;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-
-.section h2 button {
-  margin-left: auto;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.section h2[data-tone='overdue'] {
+.section[data-section='overdue'] .sectionHeading h2 > :first-child {
   color: var(--forge-danger);
 }
-
 .count {
-  color: var(--forge-text-subtle);
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: 0;
 }
-
+.headingAction {
+  order: 2;
+  padding: 0 6px;
+  min-height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.headingAction:hover {
+  color: var(--forge-text);
+  text-decoration: underline;
+}
 .list {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--forge-border-subtle);
-  border-radius: var(--forge-radius-lg, 10px);
-  background: var(--forge-surface);
-  overflow: hidden;
 }
-
 .row {
   display: flex;
   align-items: center;
-  gap: var(--forge-space-3, 12px);
-  min-width: 0;
-  padding: var(--forge-space-2, 8px) var(--forge-space-3, 12px);
+  gap: 14px;
+  box-sizing: border-box;
+  min-height: 60px;
+  padding: 0 6px 0 2px;
 }
-
-.row + .row {
-  border-top: 1px solid var(--forge-border-subtle);
-}
-
-.titleCell {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-}
-
-.note {
-  color: var(--forge-text-muted);
-  font-size: 12px;
-  line-height: 18px;
-}
-
-.views {
+.check {
+  /* CheckboxV2 keeps its 44 px touch target; the margin lets the 20 px circle sit where Figma puts it. */
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--forge-space-2, 8px);
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -12px;
+  /* Figma draws an outline-only circle; the package paints the box with surface-container. */
+  --cf-v2-surface-container: transparent;
 }
-
-.viewCount {
-  margin-left: 6px;
-  color: var(--forge-text-subtle);
-  font-weight: 500;
-}
-
-.title {
+.info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 5px;
   min-width: 0;
+}
+.title {
   overflow: hidden;
-  color: var(--forge-text-primary);
+  color: var(--forge-text);
   font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .title:hover {
   text-decoration: underline;
 }
-
-.due {
+.secondary {
+  overflow: hidden;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.secondary[data-overdue='true'] {
+  color: var(--forge-danger);
+}
+.actionsTrigger {
+  display: inline-grid;
+  place-items: center;
   flex: none;
-  min-width: 88px;
+  width: 44px;
+  height: 44px;
+  margin-inline-end: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font-size: 19px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.actionsTrigger:hover,
+.actionsTrigger[aria-expanded='true'] {
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 22px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--forge-border);
   color: var(--forge-text-muted);
   font-size: 12px;
-  text-align: right;
+}
+.empty {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+  line-height: 20px;
 }
 
-.due[data-overdue='true'] {
-  color: var(--forge-danger);
-  font-weight: 600;
+.fab {
+  display: none;
 }
 
-.dateInput {
-  flex: none;
-  width: 150px;
-}
-
-.meta {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--forge-space-3, 12px);
-}
-
-@media (max-width: 640px) {
+/* Android (Figma 390:180): 28 px title, 48 px capture, 62 px rows, floating capture action. */
+@media (max-width: 720px) {
+  .page {
+    gap: 16px;
+  }
+  .heading h1 {
+    font-size: 28px;
+  }
+  .date {
+    font-size: 12px;
+  }
   .capture {
-    grid-template-columns: minmax(0, 1fr);
+    height: 48px;
   }
-
   .row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: var(--forge-space-1, 4px) var(--forge-space-3, 12px);
+    gap: 12px;
+    min-height: 62px;
+    padding: 0;
   }
-
-  .title {
-    white-space: normal;
+  .check {
+    width: 44px;
+    height: 44px;
+    margin-inline: -12px;
   }
-
-  .meta {
-    grid-column: 2;
-    flex-wrap: wrap;
-    gap: var(--forge-space-2, 8px);
+  .actionsTrigger {
+    margin-inline-end: -12px;
+    font-size: 18px;
   }
-
-  .due {
-    min-width: 0;
-    text-align: left;
+  .progress {
+    font-size: 11px;
+    min-height: 20px;
+  }
+  .fab {
+    position: fixed;
+    inset-inline-end: 24px;
+    inset-block-end: calc(70px + 14px + env(safe-area-inset-bottom, 0px));
+    z-index: 4;
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--forge-accent);
+    color: var(--forge-bg);
+    cursor: pointer;
+  }
+  /* The on-screen keyboard is the capture action already; the bar hides with it. */
+  .page:has(input:focus) .fab {
+    display: none;
   }
 }

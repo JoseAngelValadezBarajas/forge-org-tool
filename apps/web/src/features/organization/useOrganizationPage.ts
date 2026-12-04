@@ -1,12 +1,21 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { organizationApi } from '@forge-org/api-client';
 import { useOrganizationController } from './useOrganizationController';
 
 export function useOrganizationPage() {
-  const [projectDialogOpen, setProjectDialogOpen] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  // The sidebar's "+" next to Projects arrives here with ?new=project and opens the same dialog.
+  const newProjectRequested = searchParams.get('new') === 'project';
+  const [projectDialogOpen, setProjectDialogOpen] = useState(newProjectRequested);
+  // Adjust during render (not in an effect) so a request on the same route opens the dialog.
+  if (newProjectRequested && !projectDialogOpen) setProjectDialogOpen(true);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const controller = useOrganizationController();
   const { createProject, projects, workspaceId } = controller;
+  useEffect(() => {
+    if (newProjectRequested) setSearchParams({}, { replace: true });
+  }, [newProjectRequested, setSearchParams]);
   const [recentEpics, setRecentEpics] = useState<
     Array<{
       workspaceId: string;

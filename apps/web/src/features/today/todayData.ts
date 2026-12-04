@@ -57,8 +57,11 @@ export async function loadTodayData(
   }
   const workspaceId = workspace.id;
   if (options.bootstrap) {
-    localStorage.setItem(ACTIVE_WORKSPACE_KEY, workspaceId);
-    announce('forge:active-workspace-change', { workspaceId });
+    // Announce only a real change: listeners reload on it, so announcing every load would loop.
+    if (saved !== workspaceId) {
+      localStorage.setItem(ACTIVE_WORKSPACE_KEY, workspaceId);
+      announce('forge:active-workspace-change', { workspaceId, source: 'today-bootstrap' });
+    }
   }
 
   let projects = await organizationApi.listProjects(workspaceId);

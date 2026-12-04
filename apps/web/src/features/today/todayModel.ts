@@ -98,3 +98,74 @@ export function dueLabel(dueDate: string | null | undefined, todayIso: string): 
 export function attentionCount(groups: Record<TodaySectionId, TodayItem[]>): number {
   return groups.overdue.length + groups.today.length;
 }
+
+/**
+ * The sections Today shows. Every open item lands in exactly one, by the first rule that applies:
+ *
+ * 1. Overdue      due before today.
+ * 2. In progress  status `in_progress`, whatever its date.
+ * 3. For today    due today.
+ * 4. Next 7 days  due within a week.
+ * 5. Later        due after that.
+ * 6. No date      no due date.
+ *
+ * The date-only grouping above (`groupTodayItems`) stays the basis of reminders and the
+ * attention count; this one is the presentation of the Today page.
+ */
+export type FocusSectionId = 'overdue' | 'progress' | 'today' | 'week' | 'later' | 'nodate';
+
+export const FOCUS_SECTIONS: { id: FocusSectionId; title: string }[] = [
+  { id: 'overdue', title: 'Overdue' },
+  { id: 'progress', title: 'In progress' },
+  { id: 'today', title: 'For today' },
+  { id: 'week', title: 'Next 7 days' },
+  { id: 'later', title: 'Later' },
+  { id: 'nodate', title: 'No date' },
+];
+
+export function focusSectionFor(feature: Feature, todayIso: string): FocusSectionId {
+  const byDate = sectionFor(feature.due_date, todayIso);
+  if (byDate === 'overdue') return 'overdue';
+  if (feature.status === 'in_progress') return 'progress';
+  return byDate;
+}
+
+export function focusSections(
+  items: TodayItem[],
+  todayIso: string,
+): Record<FocusSectionId, TodayItem[]> {
+  const sections: Record<FocusSectionId, TodayItem[]> = {
+    overdue: [],
+    progress: [],
+    today: [],
+    week: [],
+    later: [],
+    nodate: [],
+  };
+  for (const item of items.filter((candidate) => isOpen(candidate.feature))) {
+    sections[focusSectionFor(item.feature, todayIso)].push(item);
+  }
+  for (const id of Object.keys(sections) as FocusSectionId[]) sections[id].sort(compareItems);
+  return sections;
+}
+
+function localIso(timestamp: string): string | null {
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime()) ? null : toIso(date);
+}
+
+/**
+ * "N of M tasks completed". M is the work of the day (overdue, in progress and for today, still
+ * open) plus what was completed today; N is the part completed today (by the item's last update).
+ */
+export function dailyProgress(
+  items: TodayItem[],
+  sections: Record<FocusSectionId, TodayItem[]>,
+  todayIso: string,
+): { done: number; total: number } {
+  const done = items.filter(
+    ({ feature }) => feature.status === 'done' && localIso(feature.updated_at) === todayIso,
+  ).length;
+  const open = sections.overdue.length + sections.progress.length + sections.today.length;
+  return { done, total: done + open };
+}

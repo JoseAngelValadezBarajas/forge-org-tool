@@ -30,17 +30,17 @@ route, nothing replaces history.
 
 ## Destination inventory
 
-| Destination | Opens                      | Status                                                                                                                   |
-| ----------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Today       | `/`                        | Functional                                                                                                               |
-| Inbox       | `/?view=unorganized`       | **Temporary equivalent**: Today's Unorganized view (Inbox items without an Epic). It is not the full Inbox project list. |
-| Upcoming    | `/?view=upcoming`          | **Temporary equivalent**: Today's Upcoming view (due in 14 days)                                                         |
-| Projects    | `/overview`                | Functional. Planning, epics, work items and transfer stay reachable from here and by deep link                           |
-| Review      | `/?view=verify`            | **Temporary equivalent**: Today's Verify view (work waiting verification)                                                |
-| Insights    | none                       | **Pending.** Disabled in the sidebar (announced as unavailable) and a static row in More. No metrics, no link            |
-| Settings    | `/workspaces/:id/settings` | Functional (workspace settings). Appearance lives in the topbar (desktop) and in More (phone)                            |
-| More        | `/more`                    | Functional: Review, Insights (pending), Settings, Workspaces, Storage, Appearance; plus Upcoming when the bar shows four |
-| Storage     | `/settings/storage`        | Functional; the sidebar footer shows the real provider and status                                                        |
+| Destination | Opens                | Status                                                                                                                                      |
+| ----------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Today       | `/`                  | Functional                                                                                                                                  |
+| Inbox       | `/?view=unorganized` | **Temporary equivalent**: Today's Unorganized view (Inbox items without an Epic). It is not the full Inbox project list.                    |
+| Upcoming    | `/?view=upcoming`    | **Temporary equivalent**: Today's Upcoming view (due in 14 days)                                                                            |
+| Projects    | `/overview`          | Functional. Planning, epics, work items and transfer stay reachable from here and by deep link                                              |
+| Review      | `/?view=verify`      | **Temporary equivalent**: Today's Verify view (work waiting verification)                                                                   |
+| Insights    | none                 | **Pending.** Disabled in the sidebar (announced as unavailable) and a static row in More. No metrics, no link                               |
+| Settings    | `/settings`          | Functional: Appearance (Dark, Light, System, High contrast), Reminders, Workspace settings and Workspaces, Storage                          |
+| More        | `/more`              | Functional: Review, Insights (pending), Settings, Storage (real provider, Cloud/Local tag); plus Inbox and Upcoming when the bar is reduced |
+| Storage     | `/settings/storage`  | Functional; the status bar shows the real provider and status and switches it                                                               |
 
 Unchanged: workspace switching, project list and search, command palette (now also lists the
 destinations above), due reminders, BYOC storage providers, Android cloud-only behaviour, import and
@@ -48,13 +48,10 @@ export routes, and every existing deep link.
 
 ## Differences from the design
 
-The register of justified differences, the geometry pinned by tests and the CoreFoundry theming
-limitation are in [`docs/quality/design-fidelity-gate.md`](../quality/design-fidelity-gate.md).
-Summary: no counts, no window title bar or footer status bar (the storage control is the sidebar
-footer), a workspace selector under the brand, a workspace-initial circle instead of the mock's
-avatar on the phone header, no floating capture button, no separate Inbox/Review/Insights pages yet.
-The active item colour is the Figma copper tint through a scoped navigation theme, not the stronger
-default role.
+The visual contract is [`docs/design/forge-0.2.0-visual-contract.md`](../design/forge-0.2.0-visual-contract.md).
+The register of justified differences, the geometry pinned by tests and the CoreFoundry limitations
+are in [`docs/quality/design-fidelity-gate.md`](../quality/design-fidelity-gate.md). Workspace
+switching lives in the header context, storage in the status bar, theme and reminders in Settings.
 
 ## Validation
 

@@ -43,17 +43,17 @@ the author of the change.
 
 ## Frames
 
-| Screen                 | Node       | Viewport  | Implementation evidence                                 |
-| ---------------------- | ---------- | --------- | ------------------------------------------------------- |
-| Windows Today          | `390:23`   | 1120x760  | `chromium-windows-today-1120x760*`, `native-webview2-*` |
-| Android Today          | `390:180`  | 390x844   | `chromium-android-today-390x844*`                       |
-| Android More           | `395:2048` | 390x844   | `chromium-android-more-390x844*`                        |
-| Product Evolution page | `389:107`  | reference | overview of the three frames above, read for intent     |
+| Screen                 | Node       | Viewport                                            | Implementation evidence                                                                 |
+| ---------------------- | ---------- | --------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Windows Today          | `390:23`   | 1120x716 content (760 less the 44 px native chrome) | `docs/evidence/design-driven-001/chromium-windows-today-1120x716*`, `native-webview2-*` |
+| Android Today          | `390:180`  | 390x844                                             | `chromium-android-today-390x844*`                                                       |
+| Android More           | `395:2048` | 390x844                                             | `chromium-android-more-390x844*`                                                        |
+| Product Evolution page | `389:107`  | reference                                           | overview of the three frames above, read for intent                                     |
 
 ## How to run
 
 ```
-FORGE_EVIDENCE_DIR=docs/evidence/design-fidelity-001 \
+FORGE_EVIDENCE_DIR=docs/evidence/design-driven-001 \
   node tooling/e2e/run-playwright-isolated.mjs e2e/fidelity --project=chromium-desktop
 ```
 
@@ -66,35 +66,44 @@ data; it is a manual script, not part of CI.
 ## Geometry pinned by the test
 
 CoreFoundry 1.3.0 exposes `--cf-v2-navigation-item-*` and `--cf-v2-list-item-*` geometry variables.
-They are internal (not part of the documented contract), so the shell sets them in exactly two
+They are internal (not part of the documented contract), so the shell sets them in exactly three
 places (`AppSidebar.module.css`, `BottomNavigation.module.css`, `MoreView.module.css`) and the test
 fails if a CoreFoundry upgrade moves the result.
 
-| Element                | Pinned value                                        |
-| ---------------------- | --------------------------------------------------- |
-| Sidebar                | 224 px (72 px collapsed)                            |
-| Sidebar item           | 37 px high, 6 px radius, active `#30261e`/`#d8874d` |
-| Inactive label         | `#9ea5ad` (`--forge-text-muted`)                    |
-| Bottom bar item        | 56 px high, 70 px wide at 390 px                    |
-| Bottom bar active cell | `#30261e` tint, copper icon and label               |
-| More row               | at most 56 px                                       |
+| Element                | Pinned value                                                          |
+| ---------------------- | --------------------------------------------------------------------- |
+| Sidebar                | 224 px (72 px collapsed)                                              |
+| Sidebar item           | 37 px high, 6 px radius, active `#30261e`/`#d8874d`                   |
+| Inactive sidebar label | `#f5f3ee` (the frame draws primary text, not muted)                   |
+| Bottom bar item        | 56 px high, 70 px wide at 390 px; inactive `#9ea5ad`                  |
+| Bottom bar active cell | `#30261e` tint, copper icon and label                                 |
+| More row               | at most 66 px (Figma pitch 65 px)                                     |
+| Header                 | workspace control and search present, no Appearance select            |
+| Themes                 | effective CoreFoundry mode and computed colours, not only the capture |
 
-## Register of justified differences (DESIGN-FIDELITY-001)
+Fixtures are deterministic and created through the real API: the tasks of the frames
+(`Revisar integración de paquetes`, `Validar flujo Android`, `Actualizar documentación`,
+`Revisar pull requests`) in the projects of the frames plus two Inbox tasks.
 
-| Difference                                                          | Why                                                                                                  |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| No window title bar, controls or `Forge` footer status bar          | Tauri draws the controls. The storage status lives in the sidebar footer and also switches provider. |
-| Workspace selector under the brand                                  | Needed to switch workspaces; not drawn in the frame.                                                 |
-| No counts next to Today and Inbox                                   | Not available without an extra query; none is invented.                                              |
-| No `+` next to PROJECTS                                             | Projects are created from Projects; the row has search and collapse instead.                         |
-| Topbar shows Ctrl K as text and an Appearance select                | Existing command palette and theme control; breadcrumb is shown only inside a project.               |
-| Phone header: workspace initial circle, no `JA` avatar, plus Search | There is no user profile. The circle opens the workspace menu and is the real workspace's initial.   |
-| No floating capture button, no inline capture, no circular checkbox | Today transformation is out of scope (FEAT-003).                                                     |
-| More: Review, Insights, Settings, then Workspaces, Storage, Theme   | Functional destinations kept; Insights stays marked unavailable; storage shows the real provider.    |
-| More: no Cloud/Local tag on the storage row                         | The row's secondary line already names the provider.                                                 |
-| Bottom bar drops to four, then three destinations with large text   | Words are never broken mid-word and text scaling is not limited. Hidden destinations live in More.   |
-| Content of Today (tasks, dates, language)                           | Seeded real data, not the mock's.                                                                    |
-| Font rendering, icon antialiasing                                   | Chromium/WebView2 versus Figma renderer.                                                             |
+## Register of justified differences (DESIGN-DRIVEN-001)
+
+Evidence is in `docs/evidence/design-driven-001/` (side-by-side and difference overlay per frame).
+
+| Difference                                                                                               | Evidence                 | Why / proposal                                                                                          |
+| -------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| No window title bar or controls; no phone status bar or home indicator                                   | frames show OS chrome    | Native areas, not drawn by the page. Compared with the chrome cropped.                                  |
+| Spanish copy and date in the frames; English in the product                                              | `Jueves, 3 de diciembre` | The product is not localised yet; no string is translated ad hoc. Localisation is a separate feature.   |
+| Header shows the real workspace name, not `Workspace`                                                    | topbar                   | It is the real context and the switcher. A literal `Workspace` would hide it.                           |
+| Tasks with no date appear as a `NO DATE` section (and `NEXT 7 DAYS`, `OVERDUE`, `LATER` when they exist) | Today frames             | The frame shows two sections; omitting groups would hide real work. Rules in `todayModel.ts`.           |
+| Sidebar projects are alphabetical and include Forge and Inbox                                            | sidebar                  | The frame lists three projects but a task belongs to `Forge`; the fixture creates it. Order is by name. |
+| Phone header shows the workspace initial, not `JA`                                                       | header                   | There is no user profile; no fake user is shown. The circle switches workspace.                         |
+| Inactive items in More: Insights is a static, unavailable row                                            | More                     | Insights has no page; it is announced as unavailable instead of linking nowhere.                        |
+| More storage row: `Local DB` with a `Local` tag; frame is `Supabase · BYOC` with `Cloud`                 | More                     | The row shows the real provider; the frame's text is illustrative.                                      |
+| Bottom bar drops to four, then three destinations with large text                                        | 320 px x2 capture        | Words are never broken and text scaling is not limited; hidden destinations live in More.               |
+| `Views` menu and `...` row menu are text-based                                                           | Today                    | The frame has no equivalent for the relocated filters; they stay reachable.                             |
+| FAB label contrast                                                                                       | FAB                      | Copper `#d8874d` with dark glyph meets 4.5:1 for the icon; no text on it.                               |
+| High contrast: V1 tokens (sidebar, borders) keep the dark family                                         | HC capture               | Pre-existing architecture: high contrast is a V2 mode. CoreFoundry parts switch, V1 surfaces do not.    |
+| Font rendering, icon antialiasing, subpixel colour fringes                                               | screenshots              | Chromium/WebView2 versus the Figma renderer.                                                            |
 
 ## CoreFoundry theming limitation
 
@@ -107,6 +116,11 @@ only, through a nested `ThemeScope` fed by a derived theme (`navigationTheme.ts`
 - `#9ea5ad` cannot be set as `onSurfaceVariant`: `validateTheme` rejects it (3.76:1 on
   `surfaceVariant`), so inactive labels use `--forge-text-muted`.
 - The item geometry variables are internal.
+- `TextInputV2` has no adornment slots, so the capture field is a native input inside the form
+  (leading `+`, trailing `↵`). Proposal: documented `startAdornment`/`endAdornment` slots.
+- `CheckboxV2` paints its box with `surface-container`; the outline-only circle of the frame needs
+  that role set to transparent in the row scope. Proposal: a documented `appearance="outline"`.
+- Impact on other products: none of these are changed here; the proposals are additive.
 
 Proposal for CoreFoundry (not done here, requires authorization): a documented `NavigationItemV2`
 selected-state role (for example `navigationSelected`/`onNavigationSelected`) and documented

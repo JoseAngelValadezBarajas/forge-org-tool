@@ -12,16 +12,10 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
     project: `Accessible project ${suffix}`,
   });
 
-  // Phones keep Appearance in More (the header is brand, workspace and search); desktop in the topbar.
-  await page.goto(mobile ? '/more' : '/');
-  const appearance = mobile
-    ? page.getByRole('combobox', { name: 'Theme' })
-    : page.getByRole('banner', { name: 'Application controls' }).getByRole('combobox', {
-        name: 'Appearance',
-      });
-  await expect(page.getByRole('combobox', { name: mobile ? 'Theme' : 'Appearance' })).toHaveCount(
-    1,
-  );
+  // Appearance lives in Settings on every form factor (the header is context and search only).
+  await page.goto('/settings');
+  const appearance = page.getByRole('combobox', { name: 'Theme' });
+  await expect(appearance).toHaveCount(1);
   for (const theme of ['dark', 'light', 'system']) {
     await appearance.selectOption(theme);
     await expect(page.locator('[data-testid="application-shell"]')).toHaveAttribute(

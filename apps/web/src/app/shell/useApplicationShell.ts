@@ -14,7 +14,12 @@ import {
 } from '@forge-org/api-client';
 import { useDueReminders } from '../../features/today';
 import { useTheme } from '../theme';
-import { BOTTOM_DESTINATIONS, activeDestination, type DestinationId } from './destinations';
+import {
+  BOTTOM_DESTINATIONS,
+  DESTINATIONS,
+  activeDestination,
+  type DestinationId,
+} from './destinations';
 import { getProjectContext, storageProviderLabel } from './navigationContext';
 
 const SIDEBAR_COLLAPSED_KEY = 'forge-sidebar-collapsed';
@@ -44,9 +49,6 @@ export function useApplicationShell() {
   const activeWorkspace = workspaces.find((workspace) => workspace.id === navigationWorkspaceId);
   const [projectWorkspaceId, setProjectWorkspaceId] = useState('');
   const [projectRefresh, setProjectRefresh] = useState(0);
-  const [projectsExpanded, setProjectsExpanded] = useState(true);
-  const [projectSearchOpen, setProjectSearchOpen] = useState(false);
-  const [projectQuery, setProjectQuery] = useState('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === 'true',
   );
@@ -299,13 +301,6 @@ export function useApplicationShell() {
       : isPlanningContext
         ? 'EPICS'
         : 'OVERVIEW';
-  const orderedProjects = [...projects].sort(
-    (left, right) =>
-      Number(right.id === context?.projectId) - Number(left.id === context?.projectId),
-  );
-  const filteredProjects = orderedProjects.filter((project) =>
-    project.name.toLocaleLowerCase().includes(projectQuery.trim().toLocaleLowerCase()),
-  );
   const mobileWorkspaceId = navigationWorkspaceId || activeWorkspaceId;
   const mobileBoardPath = context
     ? `/planning/${context.workspaceId}/${context.projectId}`
@@ -313,7 +308,16 @@ export function useApplicationShell() {
       ? `/planning/${mobileWorkspaceId}/${projects[0].id}`
       : undefined;
   const activeDest = activeDestination(location.pathname, location.search);
-  const settingsPath = mobileWorkspaceId ? `/workspaces/${mobileWorkspaceId}/settings` : undefined;
+  const pageLabel =
+    location.pathname === '/workspaces/manage'
+      ? 'Workspaces'
+      : location.pathname === '/settings/storage'
+        ? 'Storage'
+        : DESTINATIONS[activeDestination(location.pathname, location.search)].label;
+  const settingsPath = '/settings';
+  const workspaceSettingsPath = mobileWorkspaceId
+    ? `/workspaces/${mobileWorkspaceId}/settings`
+    : undefined;
   const storageDetail =
     storageSnapshot.provider === 'local'
       ? 'Local SQLite on this device'
@@ -344,12 +348,6 @@ export function useApplicationShell() {
     projects,
     navigationError,
     projectWorkspaceId,
-    projectsExpanded,
-    setProjectsExpanded,
-    projectSearchOpen,
-    setProjectSearchOpen,
-    projectQuery,
-    setProjectQuery,
     sidebarCollapsed,
     setSidebarCollapsed,
     storageSnapshot,
@@ -367,7 +365,6 @@ export function useApplicationShell() {
     isFeatureContext,
     isEpicContext,
     currentContextLabel,
-    filteredProjects,
     mobileWorkspaceId,
     mobileBoardPath,
     productDestinations,
@@ -375,6 +372,8 @@ export function useApplicationShell() {
     barDestinations,
     setBarDestinations,
     settingsPath,
+    workspaceSettingsPath,
+    pageLabel,
     storageDetail,
     storageLabel,
     theme,

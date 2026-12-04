@@ -1,19 +1,29 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  AlertV2,
-  BadgeV2,
-  ButtonV2,
-  CardV2,
-  CheckboxV2,
-  FeedbackStateV2,
-  TextInputV2,
-} from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2, CheckboxV2, DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
+import { CheckCircle, ChevronDown, Plus } from '@corefoundry-labs/forge-icons';
+import { DueDateDialog } from './DueDateDialog';
 import { OrganizeDialog } from './OrganizeDialog';
-import { ReminderSettings } from './ReminderSettings';
 import styles from './TodayPage.module.css';
-import { dueLabel, TODAY_SECTIONS, type TodayItem } from './todayModel';
-import { TODAY_VIEWS } from './viewsModel';
+import {
+  dueLabel,
+  FOCUS_SECTIONS,
+  focusSectionFor,
+  type FocusSectionId,
+  type TodayItem,
+} from './todayModel';
+import { TODAY_VIEWS, type TodayView } from './viewsModel';
 import { useTodayController } from './useTodayController';
+
+/** What each decision view is called on screen: the sidebar names the same views. */
+const VIEW_TITLE: Record<TodayView, string> = {
+  due: 'Today',
+  upcoming: 'Upcoming',
+  blocked: 'Blocked',
+  verify: 'Review',
+  stalled: 'Stalled',
+  unorganized: 'Inbox',
+};
 
 export function TodayPage() {
   const {
@@ -23,16 +33,16 @@ export function TodayPage() {
     setText,
     saving,
     preview,
-    groups,
+    sections,
+    progress,
     todayIso,
-    attention,
     openCount,
-    showProject,
     inboxName,
     notice,
     dismissNotice,
     undoCompletion,
     captureRef,
+    focusCapture,
     submitCapture,
     complete,
     changeDueDate,
@@ -49,76 +59,84 @@ export function TodayPage() {
     openOrganize,
     closeOrganize,
     saveOrganize,
+    dateTarget,
+    openDateDialog,
+    closeDateDialog,
+    saveDate,
     retry,
   } = useTodayController();
 
-  const heading = new Date().toLocaleDateString('en-US', {
+  const date = new Date().toLocaleDateString(undefined, {
     weekday: 'long',
-    month: 'long',
     day: 'numeric',
+    month: 'long',
   });
 
   if (loading) {
     return (
-      <CardV2 variant="outlined">
-        <FeedbackStateV2 state="loading" title="Loading Today…" />
-      </CardV2>
+      <div className={styles.page} aria-busy="true">
+        <p className={styles.status} role="status">
+          Loading Today…
+        </p>
+      </div>
     );
   }
 
+  const actions = { onComplete: complete, onChangeDate: changeDueDate, onOrganize: openOrganize };
+  const viewMenu = TODAY_VIEWS.map(({ id }) => ({
+    id: `view-${id}`,
+    label: `${VIEW_TITLE[id]}${counts[id] > 0 ? ` · ${counts[id]}` : ''}${view === id ? ' (current)' : ''}`,
+    onSelect: () => setView(id),
+  }));
+
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-testid="today-page">
       <header className={styles.heading}>
-        <p className={styles.eyebrow}>{heading}</p>
-        <h1>Today</h1>
-        <p className={styles.summary}>
-          {attention > 0
-            ? `${attention} need${attention === 1 ? 's' : ''} your attention`
-            : openCount > 0
-              ? 'Nothing is due today'
-              : 'You are all caught up'}
-        </p>
+        <div className={styles.headingText}>
+          <h1>{VIEW_TITLE[view]}</h1>
+          <p className={styles.date}>
+            {view === 'due' ? date : `${entries.length} ${entries.length === 1 ? 'task' : 'tasks'}`}
+          </p>
+        </div>
+        <DropdownMenuV2
+          aria-label="Views"
+          align="end"
+          density="comfortable"
+          items={viewMenu}
+          trigger={
+            <button type="button" className={styles.viewsTrigger} aria-label="Views">
+              <span>Views</span>
+              <ChevronDown aria-hidden="true" size={14} />
+            </button>
+          }
+        />
       </header>
 
       <form className={styles.capture} onSubmit={submitCapture} aria-label="Quick capture">
-        <TextInputV2
+        <Plus aria-hidden="true" size={18} className={styles.capturePlus} />
+        <input
           ref={captureRef}
-          size="lg"
+          className={styles.captureInput}
           aria-label="Capture a task"
-          placeholder='Add a task, e.g. "Fix login friday" (press n)'
+          placeholder="Capture a task…"
           value={text}
           onChange={(event) => setText(event.target.value)}
           autoComplete="off"
         />
-        <ButtonV2 type="submit" loading={saving} disabled={!preview.title}>
-          Add
-        </ButtonV2>
-        {preview.dueDate && (
-          <span className={styles.preview} aria-live="polite">
-            <BadgeV2 tone="info" variant="subtle">
-              Due {dueLabel(preview.dueDate, todayIso)}
-            </BadgeV2>
-            <span>{preview.title}</span>
-          </span>
-        )}
+        <button
+          type="submit"
+          className={styles.captureSubmit}
+          aria-label="Add task"
+          disabled={!preview.title || saving}
+        >
+          <span aria-hidden="true">↵</span>
+        </button>
       </form>
-
-      <ReminderSettings />
-
-      <div role="group" aria-label="Views" className={styles.views}>
-        {TODAY_VIEWS.map(({ id, label }) => (
-          <ButtonV2
-            key={id}
-            size="sm"
-            variant={view === id ? 'primary' : 'ghost'}
-            aria-pressed={view === id}
-            onClick={() => setView(id)}
-          >
-            {label}
-            {counts[id] > 0 && <span className={styles.viewCount}>{counts[id]}</span>}
-          </ButtonV2>
-        ))}
-      </div>
+      {preview.dueDate && (
+        <p className={styles.preview} aria-live="polite">
+          Due {dueLabel(preview.dueDate, todayIso)} · {preview.title}
+        </p>
+      )}
 
       {error && (
         <AlertV2 tone="error">
@@ -151,19 +169,13 @@ export function TodayPage() {
       )}
 
       {view !== 'due' ? (
-        <section className={styles.section} aria-labelledby="today-view-title">
-          <h2 id="today-view-title">
-            {TODAY_VIEWS.find((candidate) => candidate.id === view)?.label}{' '}
-            <span className={styles.count}>{entries.length}</span>
-          </h2>
-          {entries.length === 0 ? (
-            <CardV2 variant="outlined">
-              <FeedbackStateV2
-                state="empty"
-                title={TODAY_VIEWS.find((candidate) => candidate.id === view)?.empty ?? ''}
-              />
-            </CardV2>
-          ) : (
+        entries.length === 0 ? (
+          <p className={styles.empty}>
+            {TODAY_VIEWS.find((candidate) => candidate.id === view)?.empty}
+          </p>
+        ) : (
+          <section className={styles.section} aria-label={VIEW_TITLE[view]}>
+            <SectionHeading id="today-view-title" title={VIEW_TITLE[view]} count={entries.length} />
             <ul className={styles.list}>
               {entries.map(({ item, note }) => (
                 <TaskRow
@@ -171,54 +183,71 @@ export function TodayPage() {
                   item={item}
                   note={note}
                   todayIso={todayIso}
-                  showProject={showProject}
-                  onComplete={complete}
-                  onChangeDate={changeDueDate}
-                  onOrganize={openOrganize}
+                  section={focusSectionFor(item.feature, todayIso)}
+                  {...actions}
+                  onSetDate={openDateDialog}
                 />
               ))}
             </ul>
-          )}
-        </section>
+          </section>
+        )
       ) : openCount === 0 ? (
-        <CardV2 variant="outlined">
-          <FeedbackStateV2
-            state="empty"
-            title="Nothing to do yet"
-            description={`Type a task above and press Enter. It lands in ${inboxName}; add a day like “friday” or “in 3 days” to give it a deadline.`}
-          />
-        </CardV2>
+        <p className={styles.empty}>
+          Nothing to do yet. Type a task above and press Enter. It lands in {inboxName}; add a day
+          like “friday” or “in 3 days” to give it a deadline.
+        </p>
       ) : (
-        TODAY_SECTIONS.map(({ id, title }) => {
-          const section = groups[id];
-          if (section.length === 0) return null;
-          return (
-            <section key={id} className={styles.section} aria-labelledby={`today-${id}`}>
-              <h2 id={`today-${id}`} data-tone={id}>
-                {title} <span className={styles.count}>{section.length}</span>
-                {id === 'overdue' && (
-                  <ButtonV2 variant="ghost" size="sm" onClick={moveOverdueToToday}>
+        FOCUS_SECTIONS.filter(({ id }) => sections[id].length > 0).map(({ id, title }) => (
+          <section
+            key={id}
+            className={styles.section}
+            aria-labelledby={`today-${id}`}
+            data-section={id}
+          >
+            <SectionHeading
+              id={`today-${id}`}
+              title={title}
+              count={sections[id].length}
+              action={
+                id === 'overdue' ? (
+                  <button
+                    type="button"
+                    className={styles.headingAction}
+                    onClick={moveOverdueToToday}
+                  >
                     Move all to today
-                  </ButtonV2>
-                )}
-              </h2>
-              <ul className={styles.list}>
-                {section.map((item) => (
-                  <TaskRow
-                    key={`${item.projectId}:${item.feature.id}`}
-                    item={item}
-                    todayIso={todayIso}
-                    showProject={showProject}
-                    onComplete={complete}
-                    onChangeDate={changeDueDate}
-                    onOrganize={openOrganize}
-                  />
-                ))}
-              </ul>
-            </section>
-          );
-        })
+                  </button>
+                ) : undefined
+              }
+            />
+            <ul className={styles.list}>
+              {sections[id].map((item) => (
+                <TaskRow
+                  key={`${item.projectId}:${item.feature.id}`}
+                  item={item}
+                  todayIso={todayIso}
+                  section={id}
+                  {...actions}
+                  onSetDate={openDateDialog}
+                />
+              ))}
+            </ul>
+          </section>
+        ))
       )}
+
+      {view === 'due' && progress.total > 0 && (
+        <p className={styles.progress} data-testid="daily-progress">
+          <CheckCircle aria-hidden="true" size={14} />
+          <span>
+            {progress.done} of {progress.total} {progress.total === 1 ? 'task' : 'tasks'} completed
+          </span>
+        </p>
+      )}
+
+      <button type="button" className={styles.fab} aria-label="New task" onClick={focusCapture}>
+        <Plus aria-hidden="true" size={22} />
+      </button>
 
       {organizing && (
         <OrganizeDialog
@@ -232,6 +261,35 @@ export function TodayPage() {
           onClose={closeOrganize}
         />
       )}
+      {dateTarget && (
+        <DueDateDialog
+          key={`${dateTarget.projectId}:${dateTarget.feature.id}`}
+          item={dateTarget}
+          onSave={(dueDate) => saveDate(dateTarget, dueDate)}
+          onClose={closeDateDialog}
+        />
+      )}
+    </div>
+  );
+}
+
+function SectionHeading({
+  id,
+  title,
+  count,
+  action,
+}: {
+  id: string;
+  title: string;
+  count: number;
+  action?: ReactNode;
+}) {
+  return (
+    <div className={styles.sectionHeading}>
+      <h2 id={id}>
+        <span>{title}</span> <span className={styles.count}>{count}</span>
+      </h2>
+      {action}
     </div>
   );
 }
@@ -240,80 +298,77 @@ function TaskRow({
   item,
   note,
   todayIso,
-  showProject,
+  section,
   onComplete,
   onChangeDate,
+  onSetDate,
   onOrganize,
 }: {
   item: TodayItem;
   note?: string;
   todayIso: string;
-  showProject: boolean;
+  section: FocusSectionId;
   onComplete: (item: TodayItem) => void;
   onChangeDate: (item: TodayItem, dueDate: string | null) => void;
+  onSetDate: (item: TodayItem) => void;
   onOrganize: (item: TodayItem) => void;
 }) {
   const { feature } = item;
+  const overdue = !!feature.due_date && feature.due_date < todayIso;
+  // The section already says "for today"; other dates are part of the secondary line.
+  const showDate = !!feature.due_date && section !== 'today';
+  const secondary = [
+    feature.kind === 'bug' ? 'Bug' : null,
+    item.projectName,
+    showDate ? dueLabel(feature.due_date, todayIso) : null,
+    note ?? null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   return (
     <li className={styles.row}>
-      <CheckboxV2
-        aria-label={`Complete ${feature.title}`}
-        checked={false}
-        onChange={() => onComplete(item)}
-      />
-      <div className={styles.titleCell}>
+      <span className={styles.check}>
+        <CheckboxV2
+          shape="circle"
+          aria-label={`Complete ${feature.title}`}
+          checked={false}
+          onChange={() => onComplete(item)}
+        />
+      </span>
+      <div className={styles.info}>
         <Link
           className={styles.title}
           to={`/planning/${item.workspaceId}/${item.projectId}/features/${feature.id}`}
         >
           {feature.title}
         </Link>
-        {note && <small className={styles.note}>{note}</small>}
-      </div>
-      <div className={styles.meta}>
-        {feature.kind === 'bug' && (
-          <BadgeV2 tone="error" variant="subtle" size="sm">
-            Bug
-          </BadgeV2>
-        )}
-        {showProject && (
-          <BadgeV2 tone="neutral" variant="outline" size="sm">
-            {item.projectName}
-          </BadgeV2>
-        )}
-        <span
-          className={styles.due}
-          data-overdue={!!feature.due_date && feature.due_date < todayIso}
-        >
-          {dueLabel(feature.due_date, todayIso)}
+        <span className={styles.secondary} data-overdue={overdue}>
+          {secondary}
         </span>
-        {!!feature.due_date && feature.due_date < todayIso && (
-          <ButtonV2
-            variant="ghost"
-            size="sm"
-            aria-label={`Move ${feature.title} to today`}
-            onClick={() => onChangeDate(item, todayIso)}
-          >
-            Move to today
-          </ButtonV2>
-        )}
-        <ButtonV2
-          variant="ghost"
-          size="sm"
-          aria-label={`Organize ${feature.title}`}
-          onClick={() => onOrganize(item)}
-        >
-          Organize
-        </ButtonV2>
-        <TextInputV2
-          size="sm"
-          type="date"
-          className={styles.dateInput}
-          aria-label={`Due date for ${feature.title}`}
-          value={feature.due_date ?? ''}
-          onChange={(event) => onChangeDate(item, event.target.value || null)}
-        />
       </div>
+      <DropdownMenuV2
+        aria-label={`Actions for ${feature.title}`}
+        align="end"
+        density="comfortable"
+        items={[
+          { id: 'organize', label: 'Organize…', onSelect: () => onOrganize(item) },
+          { id: 'due-today', label: 'Due today', onSelect: () => onChangeDate(item, todayIso) },
+          { id: 'choose-date', label: 'Choose a date…', onSelect: () => onSetDate(item) },
+          ...(feature.due_date
+            ? [{ id: 'clear-date', label: 'Clear date', onSelect: () => onChangeDate(item, null) }]
+            : []),
+        ]}
+        trigger={
+          <button
+            type="button"
+            className={styles.actionsTrigger}
+            aria-label={`Actions for ${feature.title}`}
+          >
+            <span aria-hidden="true">···</span>
+          </button>
+        }
+      />
     </li>
   );
 }

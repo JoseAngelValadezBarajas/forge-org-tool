@@ -70,9 +70,6 @@
   color: var(--forge-text-muted);
   font-size: 0.72rem;
 }
-.compactField {
-  width: 40px;
-}
 .compactLabel {
   position: absolute;
   width: 1px !important;
@@ -84,29 +81,6 @@
   white-space: nowrap;
   border: 0;
 }
-.compactField .selector,
-.compactTrigger {
-  width: 40px;
-  height: 40px;
-}
-.compactTrigger {
-  position: relative;
-  justify-content: center;
-  padding: 0;
-  border-color: var(--forge-border-subtle);
-}
-.compactIcon {
-  color: var(--forge-text-secondary);
-}
-.compactTrigger .selectedName,
-.compactTrigger .chevron {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-}
 @media (max-width: 720px) {
   .field {
     width: 100%;
@@ -116,11 +90,6 @@
   .trigger {
     width: 100%;
     min-width: 0;
-  }
-  .compactField,
-  .compactField .selector,
-  .compactField .trigger {
-    width: 40px;
   }
 }
 
@@ -144,11 +113,10 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 1px solid var(--forge-border);
   border-radius: 50%;
-  background: var(--forge-surface-interactive);
-  color: var(--forge-text);
-  font-size: 13px;
+  background: var(--cf-v2-primary-container);
+  color: var(--cf-v2-on-primary-container);
+  font-size: 11px;
   font-weight: 600;
 }
 .initialTrigger .selectedName {
@@ -158,4 +126,34 @@
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+/* Header breadcrumb (Figma 390:115): quiet text, opens the workspace menu. */
+.inlineField {
+  display: inline-flex;
+  width: auto;
+}
+.inlineField .selector {
+  width: auto;
+  height: 32px;
+}
+.inlineTrigger {
+  width: auto;
+  height: 32px;
+  padding: 0 6px;
+  margin-inline-start: -6px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.inlineTrigger:hover,
+.inlineTrigger[aria-expanded='true'] {
+  border-color: transparent;
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+.inlineTrigger .selectedName {
+  max-width: 24ch;
 }
