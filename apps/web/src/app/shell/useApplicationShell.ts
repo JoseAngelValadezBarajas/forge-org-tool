@@ -14,7 +14,8 @@ import {
 } from '@forge-org/api-client';
 import { useDueReminders } from '../../features/today';
 import { useTheme } from '../theme';
-import { getProjectContext } from './navigationContext';
+import { activeDestination } from './destinations';
+import { getProjectContext, storageProviderLabel } from './navigationContext';
 
 const SIDEBAR_COLLAPSED_KEY = 'forge-sidebar-collapsed';
 
@@ -59,6 +60,8 @@ export function useApplicationShell() {
   const storageProviderRef = useRef(storageSnapshot.provider);
   const storageDataRevision = useRef(0);
   const [contextOverview, setContextOverview] = useState<PlanningOverview | null>(null);
+  // The bottom bar reports whether it had to drop to four destinations; More then lists Upcoming.
+  const [compactBar, setCompactBar] = useState(false);
   const workspaceFallbackName = navigationError
     ? 'Workspace unavailable'
     : storageSnapshot.provider === 'supabase'
@@ -309,6 +312,13 @@ export function useApplicationShell() {
     : projectWorkspaceId === mobileWorkspaceId && projects[0]
       ? `/planning/${mobileWorkspaceId}/${projects[0].id}`
       : undefined;
+  const activeDest = activeDestination(location.pathname, location.search);
+  const settingsPath = mobileWorkspaceId ? `/workspaces/${mobileWorkspaceId}/settings` : undefined;
+  const storageDetail =
+    storageSnapshot.provider === 'local'
+      ? 'Local SQLite on this device'
+      : 'Supabase (your own project)';
+  const storageLabel = storageProviderLabel(storageSnapshot);
   const productDestinations = [
     {
       id: 'overview',
@@ -361,6 +371,12 @@ export function useApplicationShell() {
     mobileWorkspaceId,
     mobileBoardPath,
     productDestinations,
+    activeDest,
+    compactBar,
+    setCompactBar,
+    settingsPath,
+    storageDetail,
+    storageLabel,
     theme,
     resolvedTheme,
     forgeTheme,
@@ -370,3 +386,5 @@ export function useApplicationShell() {
     selectWorkspace,
   };
 }
+
+export type ApplicationShell = ReturnType<typeof useApplicationShell>;

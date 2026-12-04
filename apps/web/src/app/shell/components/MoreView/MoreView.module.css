@@ -1,0 +1,39 @@
+.more {
+  display: grid;
+  gap: 24px;
+  max-width: 640px;
+}
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.lede {
+  margin: 4px 0 0;
+  color: var(--cf-v2-on-surface-variant);
+}
+.section {
+  display: grid;
+  gap: 4px;
+}
+.sectionTitle {
+  margin: 0;
+  color: var(--cf-v2-on-surface-variant);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.appearance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+}

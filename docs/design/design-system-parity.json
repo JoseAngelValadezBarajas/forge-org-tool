@@ -4446,8 +4446,8 @@
         "current": ["apps/web/src/app/shell/index.ts#NavigationItem"]
       },
       "styles": {
-        "target": "apps/web/src/app/shell/components/NavigationItem/NavigationItem.module.css",
-        "current": ["apps/web/src/app/shell/components/NavigationItem/NavigationItem.module.css"]
+        "target": "apps/web/src/app/shell/components/AppSidebar/AppSidebar.module.css",
+        "current": ["apps/web/src/app/shell/components/AppSidebar/AppSidebar.module.css"]
       },
       "tests": {
         "target": "apps/web/src/app/shell/components/NavigationItem/NavigationItem.test.tsx",

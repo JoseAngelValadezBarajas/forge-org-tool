@@ -408,10 +408,8 @@ describe('Project Overview route', () => {
     renderOverview();
     await screen.findByRole('heading', { name: 'Atlas' });
     const nav = within(screen.getByRole('navigation', { name: 'Project navigation' }));
-    expect(nav.getByRole('link', { name: 'Workspace Overview' })).toHaveAttribute(
-      'href',
-      '/overview',
-    );
+    const primary = within(screen.getByRole('navigation', { name: 'Primary navigation' }));
+    expect(primary.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/overview');
     expect(nav.getByRole('link', { name: 'Atlas' })).toHaveAttribute('href', '/projects/w1/p1');
     const breadcrumb = within(screen.getByRole('navigation', { name: 'Breadcrumb' }));
     expect(breadcrumb.getByRole('link', { name: 'Project board' })).toHaveAttribute(
@@ -445,10 +443,10 @@ describe('Project Overview route', () => {
     const projectNavigation = within(
       screen.getByRole('navigation', { name: 'Project navigation' }),
     );
-    expect(
-      projectNavigation.queryByRole('link', { name: 'Workspace Overview' }),
-    ).toBeInTheDocument();
-    expect(projectNavigation.getByRole('link', { name: 'Workspace Overview' })).toHaveAttribute(
+    const primaryNavigation = within(
+      screen.getByRole('navigation', { name: 'Primary navigation' }),
+    );
+    expect(primaryNavigation.getByRole('link', { name: 'Projects' })).toHaveAttribute(
       'aria-current',
       'page',
     );

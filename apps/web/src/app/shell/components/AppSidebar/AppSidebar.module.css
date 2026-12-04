@@ -1,0 +1,222 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100vh;
+  padding: 16px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--forge-surface-sidebar);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 4px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--forge-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--forge-accent);
+  color: var(--forge-bg);
+  font-size: 18px;
+  font-weight: 700;
+}
+.brandName {
+  color: var(--forge-text);
+}
+.toggle,
+.sectionButton {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--forge-text-subtle);
+  cursor: pointer;
+}
+.toggle:hover,
+.sectionButton:hover {
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+.toggle:focus-visible,
+.sectionButton:focus-visible,
+.storage:focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: 1px;
+}
+.nav {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--forge-border-subtle);
+}
+.sectionTitle {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--forge-text-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sectionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+.item {
+  min-width: 0;
+}
+/* Inactive destinations recede; the active one keeps the CoreFoundry primary container. */
+.sidebar .item {
+  font-weight: 500;
+}
+.sidebar .item:not([data-active]) {
+  color: var(--cf-v2-on-surface-variant);
+}
+.sidebar .item:not([data-active]):hover {
+  color: var(--cf-v2-on-surface);
+}
+.projectList {
+  display: grid;
+  gap: 2px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.search {
+  min-height: 36px;
+}
+.empty,
+.error {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--forge-text-muted);
+  font-size: 0.82rem;
+}
+.error {
+  color: var(--forge-danger);
+  overflow-wrap: anywhere;
+}
+.footer {
+  display: grid;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--forge-border-subtle);
+}
+.storage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.storage:hover,
+.storage[aria-expanded='true'] {
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+.statusDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--forge-success, currentColor);
+}
+.storage:not([data-status='ready']):not([data-status='local']) .statusDot {
+  background: var(--forge-warning, currentColor);
+}
+.storageLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.storageChevron {
+  margin-inline-start: auto;
+  flex: none;
+}
+
+/* Collapsed: an icon rail. Labels stay in the DOM, visually hidden, so every control keeps
+   its accessible name. */
+.sidebar[data-collapsed='true'] {
+  align-items: center;
+  overflow: visible;
+  padding-inline: 8px;
+}
+.sidebar[data-collapsed='true'] .header {
+  flex-direction: column;
+  padding-inline: 0;
+}
+.sidebar[data-collapsed='true'] .brandName,
+.sidebar[data-collapsed='true'] .sectionTitle,
+.sidebar[data-collapsed='true'] .storageLabel,
+.sidebar[data-collapsed='true'] .storageChevron,
+.sidebar[data-collapsed='true'] .item > span:not(:first-child) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sidebar[data-collapsed='true'] .nav,
+.sidebar[data-collapsed='true'] .footer {
+  justify-items: center;
+}
+.sidebar[data-collapsed='true'] .sectionRow {
+  grid-template-columns: auto;
+}
+.sidebar[data-collapsed='true'] .item {
+  justify-content: center;
+  width: 40px;
+  padding-inline: 0;
+}
+.sidebar[data-collapsed='true'] .search {
+  position: absolute;
+  inset-block-start: 64px;
+  inset-inline-start: 72px;
+  z-index: 3;
+  width: 200px;
+}
+.sidebar[data-collapsed='true'] .storage {
+  justify-content: center;
+  width: 40px;
+}

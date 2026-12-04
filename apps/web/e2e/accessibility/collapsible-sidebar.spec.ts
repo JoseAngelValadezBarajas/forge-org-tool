@@ -38,21 +38,15 @@ test('PA-SHELL-02 collapsible sidebar preserves navigation and viewport geometry
   const workspaceBox = await compactWorkspace.boundingBox();
   expect(workspaceBox).not.toBeNull();
   expect(workspaceBox!.width).toBe(40);
-  const workspaceOverview = projectNavigation.getByRole('link', { name: 'Workspace Overview' });
-  await expect(workspaceOverview.locator('[data-navigation-label]')).toHaveCount(1);
-  await expect(workspaceOverview.locator('[data-navigation-label]')).toHaveCSS(
-    'position',
-    'absolute',
-  );
-  await expect(workspaceOverview.locator('[data-navigation-label]')).toHaveCSS('width', '1px');
-  await expect(workspaceOverview.locator('[data-navigation-label]')).toHaveCSS(
-    'clip',
-    'rect(0px, 0px, 0px, 0px)',
-  );
-  await expect(projectLink.locator('[data-navigation-label]')).toHaveCSS(
-    'clip',
-    'rect(0px, 0px, 0px, 0px)',
-  );
+  // Collapsed items keep their visible label in the DOM, visually hidden, so names survive.
+  const projectsDestination = page
+    .getByRole('navigation', { name: 'Primary navigation' })
+    .getByRole('link', { name: 'Projects' });
+  const projectsLabel = projectsDestination.locator('span').last();
+  await expect(projectsLabel).toHaveCSS('position', 'absolute');
+  await expect(projectsLabel).toHaveCSS('width', '1px');
+  await expect(projectsLabel).toHaveCSS('clip', 'rect(0px, 0px, 0px, 0px)');
+  await expect(projectLink.locator('span').last()).toHaveCSS('clip', 'rect(0px, 0px, 0px, 0px)');
   const searchButton = projectNavigation.getByRole('button', { name: 'Open project search' });
   const expandProjectsButton = projectNavigation.getByRole('button', { name: 'Collapse projects' });
   await expect(searchButton).toBeVisible();

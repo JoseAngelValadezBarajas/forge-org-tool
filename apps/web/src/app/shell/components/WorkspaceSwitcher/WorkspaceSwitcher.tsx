@@ -15,6 +15,8 @@ export interface WorkspaceSwitcherProps {
   currentName?: string;
   dataNodeId?: string;
   compact?: boolean;
+  /** Keeps the "Workspace" caption for assistive technology only. */
+  hideLabel?: boolean;
 }
 
 export function WorkspaceSwitcher({
@@ -25,6 +27,7 @@ export function WorkspaceSwitcher({
   currentName = 'Local Workspace',
   dataNodeId,
   compact = false,
+  hideLabel = false,
 }: WorkspaceSwitcherProps) {
   const selectedName = workspaces.find((workspace) => workspace.id === value)?.name ?? currentName;
 
@@ -56,7 +59,7 @@ export function WorkspaceSwitcher({
         data-node-id={dataNodeId}
         data-testid={compact ? 'workspace-compact-control' : undefined}
       >
-        <span className={compact ? styles.compactLabel : undefined}>Workspace</span>
+        <span className={compact || hideLabel ? styles.compactLabel : undefined}>Workspace</span>
         <div className={styles.selector}>
           <DropdownMenuV2
             aria-label="Workspaces"

@@ -251,14 +251,18 @@ describe('M1 application shell', () => {
       await within(sidebar).findByRole('navigation', { name: 'Project navigation' }),
     ).toBeInTheDocument();
     expect(within(sidebar).getByRole('button', { name: /^Workspace:/ })).toBeInTheDocument();
-    expect(await within(sidebar).findByRole('heading', { name: 'Project' })).toBeInTheDocument();
+    expect(await within(sidebar).findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
     const projectNavigation = await within(sidebar).findByRole('navigation', {
       name: 'Project navigation',
     });
-    expect(within(projectNavigation).queryByRole('link', { name: 'Overview' })).toBeNull();
-    expect(
-      within(projectNavigation).getByRole('link', { name: 'Workspace Overview' }),
-    ).toHaveAttribute('aria-current', 'page');
+    const primary = within(sidebar).getByRole('navigation', { name: 'Primary navigation' });
+    expect(within(primary).getByRole('link', { name: 'Projects' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(within(primary).getByRole('link', { name: 'Today' })).not.toHaveAttribute(
+      'aria-current',
+    );
     expect(
       await within(projectNavigation).findByRole('link', { name: 'FormiAI' }),
     ).not.toHaveAttribute('aria-current', 'page');
@@ -541,7 +545,9 @@ describe('M1 application shell', () => {
     expect(screen.getByTestId('app-shell-grid')).toHaveAttribute('data-sidebar-collapsed', 'true');
     expect(localStorage.getItem('forge-sidebar-collapsed')).toBe('true');
     expect(
-      within(projectNavigation).getByRole('link', { name: 'Workspace Overview' }),
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('link', {
+        name: 'Projects',
+      }),
     ).toHaveAttribute('aria-current', 'page');
     expect(
       within(projectNavigation)
@@ -555,24 +561,146 @@ describe('M1 application shell', () => {
     expect(screen.getByTestId('app-shell-grid')).toHaveAttribute('data-sidebar-collapsed', 'true');
   });
 
-  it('provides compact mobile navigation for Projects, the current Board, Search and Settings', () => {
-    renderRoute('/planning/w1/p1');
+  it('provides bottom navigation with the five Forge destinations and Search in the header', () => {
+    renderRoute('/overview');
 
     const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    const hrefs = Object.fromEntries(
+      within(navigation)
+        .getAllByRole('link')
+        .map((link) => [link.textContent, link.getAttribute('href')]),
+    );
+    expect(hrefs).toEqual({
+      Today: '/',
+      Inbox: '/?view=unorganized',
+      Upcoming: '/?view=upcoming',
+      Projects: '/overview',
+      More: '/more',
+    });
     expect(within(navigation).getByRole('link', { name: 'Projects' })).toHaveAttribute(
-      'href',
-      '/overview',
+      'aria-current',
+      'page',
     );
-    expect(within(navigation).getByRole('link', { name: 'Today' })).toHaveAttribute('href', '/');
-    expect(within(navigation).getByRole('link', { name: 'Board' })).toHaveAttribute(
+    expect(navigation).toHaveAttribute('data-destinations', '5');
+    expect(
+      within(screen.getByRole('banner', { name: 'Workspace controls' })).getByRole('button', {
+        name: 'Search',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it.each([
+    ['/?view=unorganized', 'Inbox'],
+    ['/?view=upcoming', 'Upcoming'],
+    ['/?view=verify', 'More'],
+    ['/planning/w1/p1', 'Projects'],
+    ['/workspaces/w1/settings', 'More'],
+    ['/more', 'More'],
+  ])('marks the matching bottom destination current at %s', (route, expected) => {
+    renderRoute(route);
+    const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    const current = within(navigation)
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('aria-current') === 'page');
+    expect(current.map((link) => link.textContent)).toEqual([expected]);
+  });
+
+  it('moves Upcoming into More when five labels do not fit, without limiting text scale', () => {
+    const width = vi
+      .spyOn(HTMLElement.prototype, 'clientWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.dataset.testid === 'bottom-navigation' ? 320 : 0;
+      });
+    // 12 px per character: the longest word, "Upcoming", needs 96 px in a 64 px cell.
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      return { width: (this.textContent?.length ?? 0) * 12 } as DOMRect;
+    });
+    try {
+      renderRoute('/?view=upcoming');
+      const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+      expect(navigation).toHaveAttribute('data-destinations', '4');
+      expect(within(navigation).queryByRole('link', { name: 'Upcoming' })).toBeNull();
+      // Upcoming now lives in More, so More is the current destination.
+      expect(within(navigation).getByRole('link', { name: 'More' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+      fireEvent.click(within(navigation).getByRole('link', { name: 'More' }));
+      expect(
+        within(screen.getByTestId('more-view')).getByRole('link', { name: /^Upcoming/ }),
+      ).toHaveAttribute('href', '/?view=upcoming');
+    } finally {
+      width.mockRestore();
+      rect.mockRestore();
+    }
+  });
+
+  it('keeps five destinations when the labels fit', () => {
+    const width = vi
+      .spyOn(HTMLElement.prototype, 'clientWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.dataset.testid === 'bottom-navigation' ? 390 : 0;
+      });
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      return { width: (this.textContent?.length ?? 0) * 8 } as DOMRect;
+    });
+    try {
+      renderRoute('/');
+      expect(screen.getByTestId('bottom-navigation')).toHaveAttribute('data-destinations', '5');
+    } finally {
+      width.mockRestore();
+      rect.mockRestore();
+    }
+  });
+
+  it('opens More with secondary destinations, an unavailable Insights and storage', () => {
+    renderRoute('/more');
+    const more = screen.getByTestId('more-view');
+    expect(within(more).getByRole('link', { name: /^Review/ })).toHaveAttribute(
       'href',
-      '/planning/w1/p1',
+      '/?view=verify',
     );
-    expect(within(navigation).getByRole('button', { name: 'Search' })).toBeInTheDocument();
-    expect(within(navigation).getByRole('link', { name: 'Settings' })).toHaveAttribute(
+    // Insights has no page yet: a static row that says so, never a broken link.
+    expect(within(more).getByText('Insights')).toBeInTheDocument();
+    expect(within(more).queryByRole('link', { name: /Insights/ })).toBeNull();
+    expect(within(more).getByText('Not available yet.')).toBeInTheDocument();
+    expect(within(more).getByRole('link', { name: /Local DB/ })).toHaveAttribute(
       'href',
-      '/workspaces/w1/settings',
+      '/settings/storage',
     );
+    expect(within(more).getByLabelText('Theme')).toBeInTheDocument();
+  });
+
+  it('lists every sidebar destination, keeps Insights disabled and tracks the decision views', () => {
+    renderRoute('/?view=verify');
+    const primary = within(screen.getByTestId('app-sidebar')).getByRole('navigation', {
+      name: 'Primary navigation',
+    });
+    expect(
+      within(primary)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Today', 'Inbox', 'Upcoming', 'Projects', 'Review', 'Insights']);
+    expect(within(primary).getByRole('link', { name: 'Review' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    const insights = within(primary).getByRole('link', { name: /Insights/ });
+    expect(insights).toHaveAttribute('aria-disabled', 'true');
+    expect(insights).not.toHaveAttribute('href');
+  });
+
+  it('opens the command palette with Ctrl+K and offers the primary destinations', () => {
+    renderRoute('/');
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    for (const name of ['Go to Inbox', 'Go to Upcoming', 'Go to Review', 'Go to More']) {
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    }
+    expect(screen.queryByRole('button', { name: 'Go to Insights' })).toBeNull();
   });
 
   it('keeps the active Workspace and its Projects in the persistent shell navigation', async () => {
@@ -787,13 +915,14 @@ describe('M1 application shell', () => {
     renderRoute('/planning/w1/p1');
 
     const navigation = screen.getByRole('navigation', { name: 'Project navigation' });
-    expect(within(navigation).getByRole('link', { name: 'Workspace Overview' })).toHaveAttribute(
-      'href',
-      '/overview',
-    );
+    expect(
+      within(screen.getByRole('navigation', { name: 'Primary navigation' })).getByRole('link', {
+        name: 'Projects',
+      }),
+    ).toHaveAttribute('href', '/overview');
     fireEvent.click(
       within(screen.getByRole('banner', { name: 'Application controls' })).getByRole('button', {
-        name: 'Search',
+        name: /^Search/,
       }),
     );
     expect(screen.getByRole('button', { name: 'Go to Planning' })).toBeInTheDocument();

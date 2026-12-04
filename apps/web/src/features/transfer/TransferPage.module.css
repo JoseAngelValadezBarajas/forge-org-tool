@@ -194,8 +194,14 @@
 }
 .panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--forge-space-3);
   min-width: 0;
+}
+/* A long action label wraps inside a narrow panel instead of pushing the page sideways. */
+.panel button,
+.panel button span {
+  white-space: normal;
 }
 .panel h3,
 .panel h4,
@@ -261,7 +267,7 @@
 @media (max-width: 720px) {
   .steps,
   .workflowGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .contextWorkflowGrid {
     grid-template-columns: minmax(0, 1fr);

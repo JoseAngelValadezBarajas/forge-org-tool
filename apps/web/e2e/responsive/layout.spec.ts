@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createFeature, createWorkspaceWithProject } from '../support/api';
 
 const VIEWPORTS = [
+  { name: 'narrow phone', width: 320, height: 640 },
   { name: 'small phone', width: 360, height: 740 },
   { name: 'phone', width: 390, height: 844 },
   { name: 'tablet', width: 768, height: 1024 },
@@ -33,6 +34,8 @@ async function seed(page: Page) {
   const base = `${workspace.id}/${project.id}`;
   return [
     '/',
+    '/more',
+    '/?view=unorganized',
     '/workspaces/manage',
     '/settings/storage',
     `/workspaces/${workspace.id}/settings`,

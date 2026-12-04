@@ -12,15 +12,16 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
     project: `Accessible project ${suffix}`,
   });
 
-  await page.goto('/');
+  // Phones keep Appearance in More (the header is brand, workspace and search); desktop in the topbar.
+  await page.goto(mobile ? '/more' : '/');
   const appearance = mobile
-    ? page.getByRole('banner', { name: 'Workspace controls' }).getByRole('combobox', {
-        name: 'Appearance',
-      })
+    ? page.getByRole('combobox', { name: 'Theme' })
     : page.getByRole('banner', { name: 'Application controls' }).getByRole('combobox', {
         name: 'Appearance',
       });
-  await expect(page.getByRole('combobox', { name: 'Appearance' })).toHaveCount(1);
+  await expect(page.getByRole('combobox', { name: mobile ? 'Theme' : 'Appearance' })).toHaveCount(
+    1,
+  );
   for (const theme of ['dark', 'light', 'system']) {
     await appearance.selectOption(theme);
     await expect(page.locator('[data-testid="application-shell"]')).toHaveAttribute(
@@ -37,7 +38,7 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
     ? page.getByRole('banner', { name: 'Workspace controls' }).getByRole('button', {
         name: 'Search',
       })
-    : page.getByTestId('app-topbar').getByRole('button', { name: 'Search' });
+    : page.getByTestId('app-topbar').getByRole('button', { name: /^Search/ });
   if (mobile) {
     const workspaceBox = await page.getByRole('button', { name: /^Workspace:/ }).boundingBox();
     const paletteBox = await openPalette.boundingBox();

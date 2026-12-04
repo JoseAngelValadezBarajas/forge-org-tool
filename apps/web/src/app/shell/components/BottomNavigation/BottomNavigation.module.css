@@ -1,0 +1,28 @@
+/* Bottom navigation is a composition: equal grid cells, each one vertical NavigationItemV2.
+   It is shown on narrow viewports only; the sidebar covers wider ones. */
+.bar {
+  display: none;
+}
+@media (max-width: 720px) {
+  .bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 8;
+    display: grid;
+    grid-template-columns: repeat(var(--bottom-nav-count, 5), minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    border-top: 1px solid var(--cf-v2-outline-variant);
+    background: var(--cf-v2-surface);
+  }
+  .bar[data-keyboard-open='true'] {
+    display: none;
+  }
+  .bar > * {
+    min-height: 56px;
+    font-weight: 500;
+  }
+  .bar > :not([data-active]) {
+    color: var(--cf-v2-on-surface-variant);
+  }
+}
