@@ -123,10 +123,7 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
   await expect(page.getByText('Project archived')).toBeVisible();
   await page.goto('/overview');
   await projectFilters.click();
-  await projectFilters
-    .locator('..')
-    .getByRole('button', { name: 'Archivados', exact: true })
-    .click();
+  await projectFilters.locator('..').getByRole('button', { name: 'Archived', exact: true }).click();
   const archivedCard = main.getByRole('article', { name: projectName, exact: true });
   await expect(archivedCard).toHaveAttribute('data-state', 'Archived');
   await projectFilters.click();

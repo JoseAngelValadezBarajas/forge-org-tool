@@ -78,6 +78,7 @@ function ApplicationShell() {
     isEpicContext,
     currentContextLabel,
     isNewTask,
+    isSettingsPage,
     activeDest,
     barDestinations,
     setBarDestinations,
@@ -123,6 +124,11 @@ function ApplicationShell() {
                 <FigmaIcon name="ArrowLeft" size={20} />
                 <span>Inbox</span>
                 <span className={styles.srOnly}>, back to Inbox</span>
+              </Link>
+            ) : isSettingsPage ? (
+              <Link to="/more" className={styles.backLink}>
+                <FigmaIcon name="ArrowLeft" size={20} />
+                <span>Back</span>
               </Link>
             ) : (
               <Link to="/" className={styles.brand}>

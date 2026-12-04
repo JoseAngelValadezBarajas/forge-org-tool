@@ -20,7 +20,7 @@ import { pendingReview } from '../review/index';
  * - Completadas  work with status `done` whose LAST UPDATE falls inside the period. The model has
  *   no completion date and no record of transitions, so this is an approximation: a done item
  *   edited later moves to the day of that edit, and an item reopened leaves the count. It is
- *   shown as "actualizadas como completadas", never as exact history.
+ *   shown as "updated as completed", never as exact history.
  *
  * Periods, in the local time zone of the device, today included:
  * - week  the calendar week that contains today, Monday to Sunday (days after today count 0).
@@ -54,9 +54,9 @@ export type Activity = {
 
 export type Snapshot = { blocked: number; inProgress: number; verify: number };
 
-const WEEK_LABELS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-const WEEK_NAMES = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const WEEK_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const WEEK_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function parseIso(iso: string): Date {
   const [year, month, day] = iso.split('-').map(Number);

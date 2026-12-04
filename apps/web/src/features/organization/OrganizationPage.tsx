@@ -69,7 +69,7 @@ export function OrganizationPage() {
     <div className={styles.stack} data-hc-bridge="">
       <header className={styles.heading}>
         <h1>Projects</h1>
-        <p>De una tarea a un proyecto completo.</p>
+        <p>From a single task to a complete project.</p>
       </header>
       {error && <AlertV2 tone="error">{error}</AlertV2>}
       {selectedWorkspace.archived_at && (
@@ -80,14 +80,14 @@ export function OrganizationPage() {
       <div className={styles.toolbar} role="group" aria-label="Project list controls">
         <details className={styles.filters}>
           <summary aria-label="Project filters">
-            {showArchived ? 'Archivados' : `Activos · ${activeProjects}`}
+            {showArchived ? 'Archived' : `Active · ${activeProjects}`}
           </summary>
           <div className={styles.filterPanel}>
             <ButtonV2 variant="ghost" onClick={() => setShowArchived(false)}>
-              Activos
+              Active
             </ButtonV2>
             <ButtonV2 variant="ghost" onClick={() => setShowArchived(true)}>
-              Archivados
+              Archived
             </ButtonV2>
             <SearchField
               aria-label="Search projects"
@@ -104,7 +104,7 @@ export function OrganizationPage() {
           aria-pressed={showArchived}
           onClick={() => setShowArchived(!showArchived)}
         >
-          Archivados
+          Archived
         </ButtonV2>
         {!selectedWorkspace.archived_at && (
           <ButtonV2
@@ -112,7 +112,7 @@ export function OrganizationPage() {
             aria-label="New project"
             onClick={() => setProjectDialogOpen(true)}
           >
-            + Nuevo<span className={styles.desktop}> proyecto</span>
+            + New<span className={styles.desktop}> project</span>
           </ButtonV2>
         )}
       </div>
@@ -137,7 +137,7 @@ export function OrganizationPage() {
               </Link>
               <p>
                 {loaded
-                  ? `${summary.epicCount} epics · ${summary.featureCount} elementos`
+                  ? `${summary.epicCount} epics · ${summary.featureCount} items`
                   : summary?.unavailable
                     ? 'Planning summary unavailable'
                     : 'Loading project summary…'}
@@ -178,7 +178,7 @@ export function OrganizationPage() {
       )}
       {!showArchived && visibleProjects.length > 0 && (
         <section aria-label="Recent activity" className={styles.recent}>
-          <h2>Reciente</h2>
+          <h2>Recent</h2>
           {recentItems.length > 0 ? (
             recentItems
               .slice(0, 1)

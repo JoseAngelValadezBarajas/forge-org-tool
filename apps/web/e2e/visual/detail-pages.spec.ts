@@ -118,9 +118,9 @@ async function geometry(
   }
 }
 
-/** Opens "Más detalles" only when it is closed, so the step is safe to repeat. */
+/** Opens "More details" only when it is closed, so the step is safe to repeat. */
 async function openMore(page: Page) {
-  const summary = page.locator('summary', { hasText: /^Más detalles/ });
+  const summary = page.locator('summary', { hasText: /^More details/ });
   const open = await summary.evaluate((node) => (node.parentElement as HTMLDetailsElement).open);
   if (!open) await summary.click();
 }

@@ -53,7 +53,7 @@ describe('OrganizationPage', () => {
 
     expect(await screen.findByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'Atlas' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Reciente' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Recent' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'New project' })).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText('Project filters'));
     expect(screen.getByRole('link', { name: 'Import Project' })).toHaveAttribute(
@@ -293,7 +293,7 @@ describe('OrganizationPage', () => {
     expect(screen.getByRole('link', { name: 'Atlas' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText('Project filters'));
-    expect(screen.getByText('Activos · 1')).toBeVisible();
+    expect(screen.getByText('Active · 1')).toBeVisible();
   });
 
   it('keeps workspace totals truthful while searching across active and archived projects', async () => {
@@ -346,20 +346,20 @@ describe('OrganizationPage', () => {
 
     expect(await screen.findAllByRole('article', { name: 'Atlas' })).toHaveLength(1);
     fireEvent.click(screen.getByLabelText('Project filters'));
-    expect(screen.getByText('Activos · 1')).toBeVisible();
+    expect(screen.getByText('Active · 1')).toBeVisible();
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search projects' }), {
       target: { value: 'Atlas' },
     });
 
     expect(screen.getAllByRole('article', { name: 'Atlas' })).toHaveLength(1);
     expect(screen.queryByRole('article', { name: 'Legacy' })).not.toBeInTheDocument();
-    expect(screen.getByText('Activos · 1')).toBeVisible();
+    expect(screen.getByText('Active · 1')).toBeVisible();
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search projects' }), {
       target: { value: '' },
     });
     fireEvent.click(
       within(screen.getByRole('group', { name: 'Project list controls' })).getAllByRole('button', {
-        name: 'Archivados',
+        name: 'Archived',
       })[0],
     );
     expect(await screen.findByRole('article', { name: 'Legacy' })).toBeInTheDocument();
@@ -514,7 +514,7 @@ describe('OrganizationPage', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText('0 epics · 2 elementos')).toBeInTheDocument();
+    expect(await screen.findByText('0 epics · 2 items')).toBeInTheDocument();
     expect(
       fetchMock.mock.calls
         .map(([path]) => String(path))

@@ -437,7 +437,7 @@ test.describe('design fidelity @fidelity', () => {
       await page.setViewportSize(VIEWPORTS.windows);
       await page.goto('/settings');
       await settle(page);
-      await page.getByRole('button', { name: /Apariencia/ }).click();
+      await page.getByRole('button', { name: /Appearance/ }).click();
       await page.getByRole('combobox', { name: 'Theme' }).selectOption(mode);
       await page.keyboard.press('Escape');
       const state = await effective();

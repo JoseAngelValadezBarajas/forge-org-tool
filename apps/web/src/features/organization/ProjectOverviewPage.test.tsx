@@ -157,7 +157,7 @@ describe('Project Overview route', () => {
     renderOverview();
     expect(screen.getByRole('status', { name: 'Loading project overview' })).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Atlas' })).toBeInTheDocument();
-    expect(screen.getByText('1 epics · 6 elementos · Research')).toBeVisible();
+    expect(screen.getByText('1 epics · 6 items · Research')).toBeVisible();
     fireEvent.click(screen.getByLabelText('Project actions'));
     const details = screen.getByRole('region', { name: 'Project details' });
     expect(details).toHaveTextContent('Persisted project notes');
@@ -198,7 +198,7 @@ describe('Project Overview route', () => {
     });
     renderOverview();
     await screen.findByRole('heading', { name: 'Atlas' });
-    expect(screen.getByRole('heading', { name: /Epics activos/ })).toHaveTextContent('2');
+    expect(screen.getByRole('heading', { name: /Active Epics/ })).toHaveTextContent('2');
     expect(screen.getByRole('link', { name: 'Custom state Epic' })).toBeVisible();
     expect(screen.queryByRole('link', { name: 'Archived Epic' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Epics' }));
@@ -211,7 +211,7 @@ describe('Project Overview route', () => {
       unassigned_features: [features[1]!, features[4]!, features[3]!],
     });
     renderOverview();
-    expect(await screen.findByText('0 epics · 3 elementos · Research')).toBeVisible();
+    expect(await screen.findByText('0 epics · 3 items · Research')).toBeVisible();
     expect(screen.getByText('No active Epics yet.')).toBeVisible();
   });
 
@@ -338,7 +338,7 @@ describe('Project Overview route', () => {
     vi.mocked(organizationApi.getProject).mockRejectedValueOnce(new Error('Project unavailable'));
     renderOverview();
     expect(await screen.findByRole('alert')).toHaveTextContent('Project unavailable');
-    expect(screen.queryByRole('heading', { name: /Epics activos/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Active Epics/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Retry loading overview' }));
     expect(await screen.findByRole('heading', { name: 'Atlas' })).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -360,7 +360,7 @@ describe('Project Overview route', () => {
       expect(await screen.findByRole('alert')).toBeVisible();
       expect(screen.getByRole('button', { name: 'Retry loading overview' })).toBeEnabled();
       expect(screen.queryByRole('heading', { name: 'Atlas' })).not.toBeInTheDocument();
-      expect(screen.queryByRole('heading', { name: /Epics activos/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: /Active Epics/ })).not.toBeInTheDocument();
     },
   );
 
@@ -370,9 +370,9 @@ describe('Project Overview route', () => {
     );
     renderOverview();
     expect(await screen.findByRole('alert')).toHaveTextContent('Planning unavailable');
-    expect(screen.queryByRole('heading', { name: /Epics activos/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Active Epics/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Retry loading overview' }));
-    expect(await screen.findByRole('heading', { name: /Epics activos/ })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: /Active Epics/ })).toBeVisible();
   });
 
   it('keeps shell project context on Overview while Planning still opens the board', async () => {

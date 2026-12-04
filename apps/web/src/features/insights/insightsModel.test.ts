@@ -48,7 +48,7 @@ describe('insights activity', () => {
     expect(activity.total).toBe(3);
     expect(
       activity.buckets.filter((bucket) => bucket.current).map((bucket) => bucket.label),
-    ).toEqual(['V']);
+    ).toEqual(['F']);
   });
 
   it('groups 30 days in six explicit intervals whose sum is the total', () => {

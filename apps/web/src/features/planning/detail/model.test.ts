@@ -9,7 +9,7 @@ describe('work item model', () => {
 
   it('offers the next step of each status, and nothing once done', () => {
     expect(workItemActions('in_progress')).toEqual([
-      { label: 'Enviar a Verify', status: 'verify', primary: true },
+      { label: 'Send to Verify', status: 'verify', primary: true },
     ]);
     expect(workItemActions('verify').map((action) => action.status)).toEqual([
       'done',
@@ -17,7 +17,7 @@ describe('work item model', () => {
     ]);
     expect(workItemActions('verify')[1].primary).toBe(false);
     expect(workItemActions('ready').map((action) => action.status)).toEqual(['in_progress']);
-    expect(workItemActions('backlog')[0].label).toBe('Iniciar trabajo');
+    expect(workItemActions('backlog')[0].label).toBe('Start work');
     expect(workItemActions('done')).toEqual([]);
   });
 });

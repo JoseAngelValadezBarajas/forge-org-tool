@@ -19,13 +19,13 @@ export type WorkItemAction = { label: string; status: Feature['status']; primary
  */
 export function workItemActions(status: string): WorkItemAction[] {
   if (status === 'in_progress')
-    return [{ label: 'Enviar a Verify', status: 'verify', primary: true }];
+    return [{ label: 'Send to Verify', status: 'verify', primary: true }];
   if (status === 'verify') {
     return [
-      { label: 'Marcar como Done', status: 'done', primary: true },
-      { label: 'Devolver a In Progress', status: 'in_progress', primary: false },
+      { label: 'Mark as Done', status: 'done', primary: true },
+      { label: 'Return to In Progress', status: 'in_progress', primary: false },
     ];
   }
   if (status === 'done') return [];
-  return [{ label: 'Iniciar trabajo', status: 'in_progress', primary: true }];
+  return [{ label: 'Start work', status: 'in_progress', primary: true }];
 }

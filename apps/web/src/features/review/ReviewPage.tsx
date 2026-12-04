@@ -27,7 +27,7 @@ export function ReviewPage() {
   const pendingTab = tab === 'pending';
   return (
     <div className={styles.page} data-testid="review-page" data-hc-bridge="">
-      <PageHeading title="Review" description="Terminar no es lo mismo que verificar." />
+      <PageHeading title="Review" description="Finished is not the same as verified." />
 
       <div className={styles.filters}>
         <ChipToggleGroup
@@ -35,8 +35,8 @@ export function ReviewPage() {
           value={tab}
           onChange={review.setTab}
           options={[
-            { id: 'pending', label: `Pendientes · ${review.pendingCount}` },
-            { id: 'completed', label: 'Completados' },
+            { id: 'pending', label: `Pending · ${review.pendingCount}` },
+            { id: 'completed', label: 'Completed' },
           ]}
         />
         <ButtonV2
@@ -47,20 +47,20 @@ export function ReviewPage() {
           aria-controls="review-filters"
           onClick={review.toggleFilters}
         >
-          Filtros
+          Filters
         </ButtonV2>
       </div>
 
       {review.filtersOpen && (
         <div id="review-filters" className={styles.filterPanel}>
-          <label htmlFor="review-project">Proyecto</label>
+          <label htmlFor="review-project">Project</label>
           <SelectV2
             id="review-project"
             size="sm"
             value={review.projectId}
             onChange={(event) => review.setProjectId(event.target.value)}
           >
-            <option value="">Todos los proyectos</option>
+            <option value="">All projects</option>
             {review.projects.map((project) => (
               <option key={project.id} value={project.id}>
                 {project.name}
@@ -83,15 +83,15 @@ export function ReviewPage() {
         <div className={styles.sectionHead}>
           <SectionHeading
             id="review-section"
-            title={pendingTab ? 'Listos para revisar' : 'Completados recientemente'}
+            title={pendingTab ? 'Ready for review' : 'Recently completed'}
             count={visible.length}
           />
         </div>
         {visible.length === 0 ? (
           <p className={styles.empty}>
             {pendingTab
-              ? 'Nada espera verificación. El trabajo llega aquí cuando pasa a Verify.'
-              : 'Todavía no hay trabajo completado en este workspace.'}
+              ? 'Nothing is waiting for verification. Work arrives here when it moves to Verify.'
+              : 'No work has been completed in this workspace yet.'}
           </p>
         ) : (
           <ul className={styles.list}>
@@ -109,7 +109,7 @@ export function ReviewPage() {
                   <h3 className={styles.title}>{item.feature.title}</h3>
                   <p className={styles.criteria}>{criteriaText(review.criteriaFor(item))}</p>
                   <Link className={styles.action} to={review.detailPath(item)}>
-                    <span>{pendingTab ? 'Revisar evidencia' : 'Abrir elemento'}</span>
+                    <span>{pendingTab ? 'Review evidence' : 'Open item'}</span>
                     <span className={styles.chevron}>
                       <FigmaIcon name="ChevronRight" size={24} />
                     </span>
@@ -124,11 +124,11 @@ export function ReviewPage() {
       <hr className={styles.divider} />
       <p className={styles.help}>
         <span className={styles.helpWide}>
-          Verifica los criterios y la evidencia antes de mover el elemento a Done. Puedes devolverlo
-          a In Progress si falta trabajo.
+          Check the criteria and the evidence before moving the item to Done. You can return it to
+          In Progress if work is missing.
         </span>
         <span className={styles.helpNarrow}>
-          Revisa los criterios y la evidencia antes de marcar Done.
+          Check the criteria and the evidence before marking Done.
         </span>
       </p>
     </div>

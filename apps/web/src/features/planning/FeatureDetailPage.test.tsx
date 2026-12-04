@@ -73,18 +73,18 @@ describe('FeatureDetailPage', () => {
     expect(screen.getByText('A clear summary for the team.')).toBeVisible();
     expect(screen.getByText(/^US-STORY-1$/)).toBeVisible();
     const properties = screen.getByLabelText('Work item properties');
-    expect(within(properties).getByText('Tipo').closest('div')).toHaveTextContent('User Story');
+    expect(within(properties).getByText('Type').closest('div')).toHaveTextContent('User Story');
     expect(screen.getByRole('combobox', { name: /^Work item status$/ })).toHaveValue('ready');
     expect(screen.getByRole('combobox', { name: /^Work item priority$/ })).toHaveValue('high');
     expect(screen.getByRole('region', { name: /^Acceptance criteria$/ })).toBeVisible();
-    // Secondary content waits in "Más detalles".
+    // Secondary content waits in "More details".
     expect(screen.getByRole('region', { name: /^Tasks$/ })).toBeInTheDocument();
     expect(screen.getByText('Make the detail easy to scan.')).toBeInTheDocument();
     expect(screen.getByText('Keep the existing notes.')).toBeInTheDocument();
     expect(screen.getByText('Design')).toBeInTheDocument();
     // A Story takes no attachments: the row says so instead of offering an action.
     expect(screen.getByText('Las capturas se adjuntan a los Bugs.')).toBeVisible();
-    expect(screen.queryByRole('button', { name: '+ Añadir' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '+ Add' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Edit feature title')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Edit details' }));
     expect(await screen.findByLabelText('Edit feature title')).toHaveValue('Readable story');
@@ -261,7 +261,7 @@ describe('FeatureDetailPage', () => {
     );
 
     await screen.findByText('First');
-    fireEvent.click(screen.getByText('+ Añadir criterio'));
+    fireEvent.click(screen.getByText('+ Add criterion'));
     fireEvent.change(screen.getByLabelText('Acceptance criterion'), {
       target: { value: 'Concurrent criterion' },
     });

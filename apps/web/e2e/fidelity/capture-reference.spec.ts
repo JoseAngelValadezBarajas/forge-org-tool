@@ -185,7 +185,7 @@ test('FEAT-003B/004 populated Figma comparisons and effective themes @fidelity',
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.setViewportSize(VIEWPORTS.windows);
     await page.goto('/settings');
-    await page.getByRole('button', { name: /Apariencia/ }).click();
+    await page.getByRole('button', { name: /Appearance/ }).click();
     await page.getByRole('combobox', { name: 'Theme' }).selectOption(preference);
     await expect(page.getByRole('combobox', { name: 'Theme' })).toHaveValue(preference);
     await page.keyboard.press('Escape');

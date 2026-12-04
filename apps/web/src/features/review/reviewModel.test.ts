@@ -71,9 +71,9 @@ describe('review model', () => {
       satisfied: 2,
       total: 3,
     });
-    expect(criteriaText({ satisfied: 2, total: 3 })).toBe('2 de 3 criterios marcados');
-    expect(criteriaText({ satisfied: 0, total: 0 })).toBe('Sin criterios de aceptación');
-    expect(criteriaText(null)).toBe('Criterios no disponibles');
-    expect(criteriaText(undefined)).toBe('Cargando criterios…');
+    expect(criteriaText({ satisfied: 2, total: 3 })).toBe('2 of 3 criteria marked');
+    expect(criteriaText({ satisfied: 0, total: 0 })).toBe('No acceptance criteria');
+    expect(criteriaText(null)).toBe('Criteria not available');
+    expect(criteriaText(undefined)).toBe('Loading criteria…');
   });
 });

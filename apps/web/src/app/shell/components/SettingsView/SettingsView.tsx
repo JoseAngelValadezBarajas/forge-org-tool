@@ -44,11 +44,11 @@ export function SettingsView({
 }: SettingsViewProps) {
   const settings = useSettingsView();
   const reminderValue = !settings.remindersAvailable
-    ? 'No disponibles en este dispositivo'
+    ? 'Not available on this device'
     : settings.reminders.enabled
-      ? `Cada mañana a las ${settings.reminders.time}`
-      : 'Desactivados';
-  const storageValue = storageKind === 'cloud' ? 'Supabase BYOC' : 'SQLite local';
+      ? `Every morning at ${settings.reminders.time}`
+      : 'Off';
+  const storageValue = storageKind === 'cloud' ? 'Supabase BYOC' : 'Local SQLite';
 
   return (
     <section
@@ -61,32 +61,32 @@ export function SettingsView({
         <h1 id="settings-title" className={styles.title}>
           Settings
         </h1>
-        <p className={styles.lede}>Tus datos. Tu espacio de trabajo.</p>
+        <p className={styles.lede}>Your data. Your workspace.</p>
       </div>
 
       <section className={styles.section} aria-labelledby="settings-preferences">
         <h2 id="settings-preferences" className={styles.sectionTitle}>
-          Preferencias
+          Preferences
         </h2>
         <ul className={styles.list}>
           <ListItemV2
             as="li"
-            title="Apariencia"
-            secondary={`${THEME_LABELS[theme]} · Acento Forge`}
+            title="Appearance"
+            secondary={`${THEME_LABELS[theme]} · Forge accent`}
             onPress={() => settings.open('appearance')}
             chevron={false}
             end={chevron}
           />
           <ListItemV2
             as="li"
-            title="Densidad"
-            secondary="Comfortable · fija en esta versión"
+            title="Density"
+            secondary="Comfortable · fixed in this version"
             disabled
             chevron={false}
           />
           <ListItemV2
             as="li"
-            title="Recordatorios"
+            title="Reminders"
             secondary={reminderValue}
             onPress={settings.remindersAvailable ? () => settings.open('reminders') : undefined}
             disabled={!settings.remindersAvailable}
@@ -98,12 +98,12 @@ export function SettingsView({
 
       <section className={styles.section} aria-labelledby="settings-data">
         <h2 id="settings-data" className={styles.sectionTitle}>
-          Datos y aplicación
+          Data and application
         </h2>
         <ul className={styles.list}>
           <ListItemV2
             as="li"
-            title="Almacenamiento"
+            title="Storage"
             secondary={storageValue}
             control={Link}
             controlProps={{ to: '/settings/storage' }}
@@ -112,8 +112,8 @@ export function SettingsView({
           />
           <ListItemV2
             as="li"
-            title="Importar y exportar"
-            secondary="Exporta e importa los datos del workspace"
+            title="Import and export"
+            secondary="Export and import the workspace data"
             control={transferPath ? Link : undefined}
             controlProps={transferPath ? { to: transferPath } : undefined}
             disabled={!transferPath}
@@ -122,8 +122,8 @@ export function SettingsView({
           />
           <ListItemV2
             as="li"
-            title="Acerca de Forge"
-            secondary={`Versión ${settings.version}`}
+            title="About Forge"
+            secondary={`Version ${settings.version}`}
             onPress={() => settings.open('about')}
             chevron={false}
             end={chevron}
@@ -131,14 +131,13 @@ export function SettingsView({
         </ul>
         <p className={styles.caption}>
           <span className={styles.desktopOnly}>
-            Elige el proveedor de datos. Cambiar de proveedor no sincroniza automáticamente tus
-            datos.
+            Choose the data provider. Changing provider does not sync your data automatically.
           </span>
           <span className={styles.mobileOnly}>
             {settings.platform === 'android'
-              ? 'Android usa el proveedor cloud actualmente.'
-              : `Usando el proveedor ${storageLabel} actualmente.`}{' '}
-            Cambiar de proveedor no sincroniza tus datos.
+              ? 'Android currently uses the cloud provider.'
+              : `Currently using the ${storageLabel} provider.`}{' '}
+            Changing provider does not sync your data.
           </span>
         </p>
       </section>
@@ -147,7 +146,7 @@ export function SettingsView({
         <DialogV2
           open
           onOpenChange={(open) => !open && settings.close()}
-          title="Apariencia"
+          title="Appearance"
           description="El tema se guarda en este dispositivo."
         >
           <label className={styles.field} htmlFor="settings-theme">
@@ -172,25 +171,25 @@ export function SettingsView({
         <DialogV2
           open
           onOpenChange={(open) => !open && settings.close()}
-          title="Recordatorios"
-          description="Preferencias de este dispositivo."
+          title="Reminders"
+          description="Preferences of this device."
         >
           <ReminderSettings />
         </DialogV2>
       )}
 
       {settings.dialog === 'about' && (
-        <DialogV2 open onOpenChange={(open) => !open && settings.close()} title="Acerca de Forge">
+        <DialogV2 open onOpenChange={(open) => !open && settings.close()} title="About Forge">
           <dl className={styles.about}>
-            <dt>Aplicación</dt>
+            <dt>Application</dt>
             <dd>Forge</dd>
-            <dt>Versión</dt>
+            <dt>Version</dt>
             <dd data-testid="about-version">{settings.version}</dd>
             <dt>Plataforma</dt>
             <dd>{settings.platformName}</dd>
-            <dt>Compilación</dt>
+            <dt>Build</dt>
             <dd>{settings.build}</dd>
-            <dt>Almacenamiento</dt>
+            <dt>Storage</dt>
             <dd>{storageValue}</dd>
           </dl>
         </DialogV2>

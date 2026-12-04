@@ -66,7 +66,7 @@ test('Inbox → Epic → Board → existing detail persists in the same project'
 
   await page.goto(overview);
   const epic = page.getByRole('link', { name: 'Delivery' });
-  await expect(epic).toContainText('1 elementos · 0%');
+  await expect(epic).toContainText('1 items · 0%');
   await epic.click();
   const board = new URL(page.url()).pathname;
   const move = page.getByRole('button', { name: 'Move Revisar flujo de planificación' });

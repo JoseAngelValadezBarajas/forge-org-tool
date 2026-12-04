@@ -1090,10 +1090,10 @@ describe('M1 application shell', () => {
     ).toBeNull();
     // The row names its real value and opens the choice in its own view.
     const settingsView = screen.getByTestId('settings-view');
-    expect(within(settingsView).getByRole('button', { name: /Apariencia/ })).toHaveTextContent(
-      'Dark · Acento Forge',
+    expect(within(settingsView).getByRole('button', { name: /Appearance/ })).toHaveTextContent(
+      'Dark · Forge accent',
     );
-    fireEvent.click(within(settingsView).getByRole('button', { name: /Apariencia/ }));
+    fireEvent.click(within(settingsView).getByRole('button', { name: /Appearance/ }));
     const appearance = screen.getByLabelText('Theme');
     expect(appearance).toHaveValue('dark');
     expect(screen.getByTestId('application-shell')).toHaveAttribute('data-theme', 'dark');
@@ -1109,19 +1109,19 @@ describe('M1 application shell', () => {
     renderRoute('/settings');
     const settingsView = screen.getByTestId('settings-view');
     expect(within(settingsView).getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
-    for (const title of ['Preferencias', 'Datos y aplicación']) {
+    for (const title of ['Preferences', 'Data and application']) {
       expect(within(settingsView).getByRole('heading', { name: title })).toBeInTheDocument();
     }
     // Density has no persisted preference: shown as fixed, never as a control.
-    expect(within(settingsView).queryByRole('button', { name: /Densidad/ })).toBeNull();
+    expect(within(settingsView).queryByRole('button', { name: /Density/ })).toBeNull();
     expect(
-      within(settingsView).getByText('Comfortable · fija en esta versión'),
+      within(settingsView).getByText('Comfortable · fixed in this version'),
     ).toBeInTheDocument();
-    expect(within(settingsView).getByRole('link', { name: /Almacenamiento/ })).toHaveAttribute(
+    expect(within(settingsView).getByRole('link', { name: /Storage/ })).toHaveAttribute(
       'href',
       '/settings/storage',
     );
-    fireEvent.click(within(settingsView).getByRole('button', { name: /Acerca de Forge/ }));
+    fireEvent.click(within(settingsView).getByRole('button', { name: /About Forge/ }));
     expect(screen.getByTestId('about-version')).toHaveTextContent(/^\d+\.\d+\.\d+/);
     expect(screen.getByTestId('about-version')).not.toHaveTextContent('ejemplo');
   });

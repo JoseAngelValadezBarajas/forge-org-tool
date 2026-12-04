@@ -36,13 +36,13 @@ export function CriteriaPanel({
   return (
     <section aria-label="Acceptance criteria" className={styles.criteria}>
       <div className={styles.sectionRow}>
-        <h2>Criterios de aceptación</h2>
+        <h2>Acceptance criteria</h2>
         <span className={styles.count} data-testid="criteria-count">
           {criteria.filter((item) => item.satisfied).length}/{criteria.length}
         </span>
       </div>
       {criteria.length === 0 ? (
-        <p className={styles.muted}>Sin criterios de aceptación todavía.</p>
+        <p className={styles.muted}>No acceptance criteria yet.</p>
       ) : (
         <ul className={styles.list}>
           {criteria.map((item, index) => (
@@ -127,7 +127,7 @@ export function CriteriaPanel({
       )}
       {!archived && (
         <details className={styles.addDetails}>
-          <summary>+ Añadir criterio</summary>
+          <summary>+ Add criterion</summary>
           <form onSubmit={addCriterion}>
             <label htmlFor="criterion-title">Acceptance criterion</label>
             <TextInputV2

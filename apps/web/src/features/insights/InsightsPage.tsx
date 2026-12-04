@@ -29,28 +29,28 @@ export function InsightsPage() {
   }
 
   const stats = [
-    { id: 'completed', label: 'Completadas', value: insights.completed, mobile: true },
-    { id: 'blocked', label: 'Bloqueadas', value: state.blocked, mobile: true },
-    { id: 'progress', label: 'En progreso', value: state.inProgress, mobile: false },
-    { id: 'verify', label: 'En Verify', value: state.verify, mobile: false },
+    { id: 'completed', label: 'Completed', value: insights.completed, mobile: true },
+    { id: 'blocked', label: 'Blocked', value: state.blocked, mobile: true },
+    { id: 'progress', label: 'In progress', value: state.inProgress, mobile: false },
+    { id: 'verify', label: 'In Verify', value: state.verify, mobile: false },
   ];
-  const chartTitle = insights.period === 'week' ? 'Actividad semanal' : 'Actividad · 30 días';
+  const chartTitle = insights.period === 'week' ? 'Weekly activity' : 'Activity · 30 days';
 
   return (
     <div className={styles.page} data-testid="insights-page" data-hc-bridge="">
       <PageHeading
         title="Insights"
-        description="Entiende tu flujo de trabajo, no solo tus números."
+        description="Understand your workflow, not just your numbers."
       />
 
       <div className={styles.range}>
         <ChipToggleGroup
-          label="Periodo"
+          label="Period"
           value={insights.period}
           onChange={insights.setPeriod}
           options={[
-            { id: 'week', label: 'Esta semana' },
-            { id: '30d', label: '30 días' },
+            { id: 'week', label: 'This week' },
+            { id: '30d', label: '30 days' },
           ]}
         />
         {insights.workspaceName && (
@@ -69,7 +69,7 @@ export function InsightsPage() {
         </AlertV2>
       )}
 
-      <div className={styles.stats} role="group" aria-label="Resumen">
+      <div className={styles.stats} role="group" aria-label="Summary">
         {stats.map((stat) => (
           <StatisticV2
             key={stat.id}
@@ -87,10 +87,10 @@ export function InsightsPage() {
         <div className={styles.sectionRow}>
           <h2 id="insights-chart">{chartTitle}</h2>
           <span data-testid="insights-total">
-            {plural(activity.total, 'completada', 'completadas')}
+            {plural(activity.total, 'completed', 'completed')}
           </span>
         </div>
-        <ol className={styles.bars} aria-label={`${chartTitle}: completadas por intervalo`}>
+        <ol className={styles.bars} aria-label={`${chartTitle}: completed per interval`}>
           {activity.buckets.map((bucket) => (
             <li key={bucket.id} className={styles.day}>
               <span className={styles.barArea} aria-hidden="true">
@@ -105,7 +105,7 @@ export function InsightsPage() {
                 {bucket.label}
               </span>
               <span className={styles.visuallyHidden}>
-                {bucket.title}: {plural(bucket.value, 'completada', 'completadas')}
+                {bucket.title}: {plural(bucket.value, 'completed', 'completed')}
               </span>
             </li>
           ))}
@@ -115,31 +115,31 @@ export function InsightsPage() {
 
       <section className={styles.attention} aria-labelledby="insights-attention">
         <div className={styles.sectionRow}>
-          <h2 id="insights-attention">Atención</h2>
+          <h2 id="insights-attention">Attention</h2>
         </div>
         <ul className={styles.signals}>
           <li className={styles.signal}>
             <span data-testid="insights-blocked-signal">
               {state.blocked > 0
-                ? `${plural(state.blocked, 'elemento bloqueado', 'elementos bloqueados')}`
-                : 'Ningún elemento bloqueado'}
+                ? `${plural(state.blocked, 'blocked item', 'blocked items')}`
+                : 'No blocked items'}
             </span>
-            {state.blocked > 0 && <Link to="/?view=blocked">Ver</Link>}
+            {state.blocked > 0 && <Link to="/?view=blocked">View</Link>}
           </li>
           <li className={styles.signal}>
             <span data-testid="insights-verify-signal">
               {state.verify > 0
-                ? `${plural(state.verify, 'elemento', 'elementos')} en Verify`
-                : 'Nada en Verify'}
+                ? `${plural(state.verify, 'item', 'items')} in Verify`
+                : 'Nothing in Verify'}
             </span>
-            {state.verify > 0 && <Link to="/review">Revisar</Link>}
+            {state.verify > 0 && <Link to="/review">Review</Link>}
           </li>
         </ul>
       </section>
 
       <p className={styles.note}>
-        Bloqueadas, En progreso y En Verify son el estado de ahora. Completadas cuenta elementos en
-        Done cuya última actualización cae en el periodo; Forge no guarda la fecha de finalización.
+        Blocked, In progress and In Verify are the state right now. Completed counts items in Done
+        whose last update falls in the period; Forge does not store the completion date.
       </p>
     </div>
   );

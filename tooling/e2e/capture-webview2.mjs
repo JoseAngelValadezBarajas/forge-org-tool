@@ -210,8 +210,8 @@ try {
         .click();
       await expect(page.getByRole('heading', { name: 'Work item', level: 1 })).toBeVisible();
       await screenshot('work-item');
-      await page.getByRole('button', { name: 'Iniciar trabajo' }).click();
-      await page.getByRole('button', { name: 'Enviar a Verify' }).click();
+      await page.getByRole('button', { name: 'Start work' }).click();
+      await page.getByRole('button', { name: 'Send to Verify' }).click();
       await expect(page.getByRole('combobox', { name: 'Work item status' })).toHaveValue('verify');
       await nav('Review').click();
       await expect(page).toHaveURL(/\/review$/);
@@ -221,7 +221,7 @@ try {
       await expect(page.getByTestId('insights-verify')).toContainText('1');
       await screenshot('insights');
       await page.getByTestId('app-sidebar').getByRole('link', { name: 'Settings' }).click();
-      await page.getByText('Acerca de Forge', { exact: true }).first().click();
+      await page.getByText('About Forge', { exact: true }).first().click();
       await expect(page.getByTestId('about-version')).toHaveText(/\d+\.\d+\.\d+/);
       await screenshot('settings');
       await noOverflow();

@@ -154,7 +154,7 @@ test('FEAT-005 measures the six planning references with persisted data', async 
           h: 5,
         });
         if (!mobile)
-          await measure(rows, 'Recent heading', page.getByRole('heading', { name: 'Reciente' }), {
+          await measure(rows, 'Recent heading', page.getByRole('heading', { name: 'Recent' }), {
             x,
             y: 445,
             h: 25,
@@ -165,7 +165,7 @@ test('FEAT-005 measures the six planning references with persisted data', async 
         await measure(
           rows,
           'Active Epic list heading',
-          page.getByRole('heading', { name: /Epics activos/ }),
+          page.getByRole('heading', { name: /Active Epics/ }),
           {
             x,
             y: mobile ? 192 : 194,
@@ -180,7 +180,7 @@ test('FEAT-005 measures the six planning references with persisted data', async 
         await measure(
           rows,
           'Milestone heading',
-          page.getByRole('heading', { name: 'Próximo hito' }),
+          page.getByRole('heading', { name: 'Next milestone' }),
           { x, y: mobile ? 464 : 480, h: 25 },
         );
       } else {
@@ -283,7 +283,7 @@ test('FEAT-005 resolves every theme before taking planning screenshots', async (
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.setViewportSize(VIEWPORTS.windows);
     await page.goto('/settings');
-    await page.getByRole('button', { name: /Apariencia/ }).click();
+    await page.getByRole('button', { name: /Appearance/ }).click();
     await page.getByRole('combobox', { name: 'Theme' }).selectOption(preference);
     await page.keyboard.press('Escape');
     const effective = preference === 'system' ? scheme : preference;
@@ -348,7 +348,7 @@ test('FEAT-005 contains boards and long names under responsive text scaling', as
         if (screen === 'projects') await expect(page.getByRole('progressbar')).toHaveCount(2);
         if (screen === 'overview')
           await expect(
-            page.getByRole('region', { name: /Epics activos/ }).getByRole('link'),
+            page.getByRole('region', { name: /Active Epics/ }).getByRole('link'),
           ).toHaveCount(12);
         if (screen === 'board') await expect(page.getByTestId('board-work-item')).toBeVisible();
         await page.evaluate((multiplier) => {

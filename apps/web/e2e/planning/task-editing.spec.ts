@@ -23,7 +23,7 @@ test('PA-TASK-001 renames and deletes tasks with Undo, and the changes persist t
   await page.request.post(tasksUrl, { data: { title: `Review ${suffix}` } });
 
   await page.goto(`/planning/${workspace.id}/${project.id}/features/${feature.id}`);
-  await page.getByText(/^Más detalles/).click();
+  await page.getByText(/^More details/).click();
   await expect(page.getByText(`Write draft ${suffix}`)).toBeVisible();
 
   // Rename inline: Enter saves.
@@ -48,7 +48,7 @@ test('PA-TASK-001 renames and deletes tasks with Undo, and the changes persist t
   await page.getByRole('button', { name: `Delete Review ${suffix}` }).click();
   await expect(page.getByText(`Review ${suffix}`, { exact: true })).toHaveCount(0);
   await page.reload();
-  await page.getByText(/^Más detalles/).click();
+  await page.getByText(/^More details/).click();
   await expect(page.getByText(`Write final draft ${suffix}`)).toBeVisible();
   await expect(page.getByText(`Review ${suffix}`, { exact: true })).toHaveCount(0);
   const remaining = (await (await page.request.get(tasksUrl)).json()) as Array<{ title: string }>;

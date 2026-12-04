@@ -85,7 +85,7 @@ function ProjectOverview({
       <header className={styles.heading}>
         <h1>{project.name}</h1>
         <p>
-          {activeEpics.length} epics · {featureCount} elementos · {overview.workspace.name}
+          {activeEpics.length} epics · {featureCount} items · {overview.workspace.name}
         </p>
         <details className={styles.actions}>
           <summary aria-label="Project actions">⋯</summary>
@@ -137,7 +137,7 @@ function ProjectOverview({
       </div>
       <section className={styles.epics} aria-labelledby="project-epics">
         <h2 id="project-epics">
-          {epicsOnly ? 'Epics' : 'Epics activos'}
+          {epicsOnly ? 'Epics' : 'Active Epics'}
           <span>{listedEpics.length}</span>
         </h2>
         {listedEpics.map((epic) => (
@@ -147,7 +147,7 @@ function ProjectOverview({
             title={<span className={styles.epicTitle}>{epic.title}</span>}
             secondary={
               <span className={styles.epicMeta}>
-                {epic.features.length} elementos · {epic.progress ?? 0}%
+                {epic.features.length} items · {epic.progress ?? 0}%
                 {epic.archived_at ? ' · Archived' : ''}
               </span>
             }
@@ -161,7 +161,7 @@ function ProjectOverview({
         {listedEpics.length === 0 && <p>No {epicsOnly ? '' : 'active '}Epics yet.</p>}
       </section>
       <section className={styles.milestone} aria-labelledby="next-milestone">
-        <h2 id="next-milestone">Próximo hito</h2>
+        <h2 id="next-milestone">Next milestone</h2>
         <p>No milestone scheduled.</p>
       </section>
       {newEpic}

@@ -60,8 +60,8 @@ export function summarizeCriteria(criteria: Criterion[]): CriteriaSummary {
 }
 
 export function criteriaText(summary: CriteriaSummary | null | undefined): string {
-  if (summary === undefined) return 'Cargando criterios…';
-  if (summary === null) return 'Criterios no disponibles';
-  if (summary.total === 0) return 'Sin criterios de aceptación';
-  return `${summary.satisfied} de ${summary.total} criterios marcados`;
+  if (summary === undefined) return 'Loading criteria…';
+  if (summary === null) return 'Criteria not available';
+  if (summary.total === 0) return 'No acceptance criteria';
+  return `${summary.satisfied} of ${summary.total} criteria marked`;
 }

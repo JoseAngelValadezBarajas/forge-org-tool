@@ -320,6 +320,8 @@ export function useApplicationShell() {
         ? 'Storage'
         : DESTINATIONS[activeDestination(location.pathname, location.search)].label;
   const isNewTask = location.pathname === '/inbox/new';
+  const isSettingsPage =
+    location.pathname === '/settings' || location.pathname === '/settings/storage';
   const settingsPath = '/settings';
   const storageDetail =
     storageSnapshot.provider === 'local'
@@ -373,6 +375,7 @@ export function useApplicationShell() {
     isEpicContext,
     currentContextLabel,
     isNewTask,
+    isSettingsPage,
     mobileWorkspaceId,
     mobileBoardPath,
     productDestinations,

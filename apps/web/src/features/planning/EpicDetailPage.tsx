@@ -74,7 +74,7 @@ function WorkBoard() {
         value={model.featureKind}
         onChange={(event) => model.setFeatureKind(event.target.value)}
       >
-        <option value="all">Todos los tipos</option>
+        <option value="all">All types</option>
         <option value="story">Story</option>
         <option value="bug">Bug</option>
       </SelectV2>
@@ -85,7 +85,7 @@ function WorkBoard() {
         value={model.featurePriority}
         onChange={(event) => model.setFeaturePriority(event.target.value)}
       >
-        <option value="all">Prioridad</option>
+        <option value="all">Priority</option>
         <PriorityOptions />
       </SelectV2>
     </>
@@ -278,7 +278,7 @@ function WorkBoard() {
                       aria-label={`Add work item to ${label}`}
                       onClick={() => openCreate(value as PlanningColumnStatus)}
                     >
-                      + Añadir
+                      + Add
                     </ButtonV2>
                   )}
                 </section>
@@ -287,8 +287,8 @@ function WorkBoard() {
           </div>
           <p className={styles.help}>
             {isMobile
-              ? 'Desliza o cambia de columna para consultar Backlog, Ready, Verify y Done.'
-              : 'Cinco estados compartidos. Abre cualquier elemento para consultar criterios y evidencia.'}
+              ? 'Swipe or change column to see Backlog, Ready, Verify and Done.'
+              : 'Five shared states. Open any item to see its criteria and evidence.'}
           </p>
           {model.features.length === 0 && (
             <p>

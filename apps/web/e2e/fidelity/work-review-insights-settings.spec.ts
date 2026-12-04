@@ -176,7 +176,7 @@ test('FEAT-006/007 measures the eight references with persisted data', async ({ 
         await measure(
           rows,
           'Primary action',
-          page.getByRole('button', { name: 'Enviar a Verify' }),
+          page.getByRole('button', { name: 'Send to Verify' }),
           {
             x,
             y: mobile ? undefined : 595,
@@ -196,9 +196,9 @@ test('FEAT-006/007 measures the eight references with persisted data', async ({ 
           { x, y: mobile ? undefined : 371, w, h: 126 },
         );
         if (!mobile)
-          await measure(rows, 'Filters', page.getByRole('button', { name: 'Filtros' }), { h: 36 });
+          await measure(rows, 'Filters', page.getByRole('button', { name: 'Filters' }), { h: 36 });
       } else if (screen === 'insights') {
-        const stats = page.getByRole('group', { name: 'Resumen' });
+        const stats = page.getByRole('group', { name: 'Summary' });
         await measure(rows, 'Stats', stats, { x, y: mobile ? undefined : 191, w });
         await measure(rows, 'Completadas', page.getByTestId('insights-completed'), {
           x,
@@ -211,7 +211,7 @@ test('FEAT-006/007 measures the eight references with persisted data', async ({ 
         await expect(page.getByTestId('insights-progress')).toContainText('7');
         await expect(page.getByTestId('insights-verify')).toContainText('2');
       } else {
-        const first = page.getByRole('button', { name: /Apariencia/ }).locator('..');
+        const first = page.getByRole('button', { name: /Appearance/ }).locator('..');
         await measure(rows, 'First row', first, { x, w, h: 53 });
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -267,7 +267,7 @@ test('FEAT-006/007 resolves every theme before taking screenshots', async ({ pag
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.setViewportSize(VIEWPORTS.windows);
     await page.goto('/settings');
-    await page.getByRole('button', { name: /Apariencia/ }).click();
+    await page.getByRole('button', { name: /Appearance/ }).click();
     await page.getByRole('combobox', { name: 'Theme' }).selectOption(preference);
     await page.keyboard.press('Escape');
     const effective = preference === 'system' ? scheme : preference;

@@ -60,7 +60,7 @@ export function FeatureDetailPage() {
               {epicName}
             </Link>
           ) : (
-            'Sin epic'
+            'No epic'
           )}
         </p>
       </header>
@@ -94,14 +94,14 @@ export function FeatureDetailPage() {
             )}
           </div>
           <h2 className={styles.title}>{feature.title}</h2>
-          <p className={styles.description}>{feature.description || 'Sin descripción.'}</p>
+          <p className={styles.description}>{feature.description || 'No description.'}</p>
 
           {editing && <FeatureEditDialog {...model} feature={feature} />}
 
           <dl className={styles.properties} aria-label="Work item properties">
             <div className={styles.field}>
               <dt>
-                <label htmlFor="work-item-status">Estado</label>
+                <label htmlFor="work-item-status">Status</label>
               </dt>
               <dd>
                 <SelectV2
@@ -122,7 +122,7 @@ export function FeatureDetailPage() {
             </div>
             <div className={styles.field}>
               <dt>
-                <label htmlFor="work-item-priority">Prioridad</label>
+                <label htmlFor="work-item-priority">Priority</label>
               </dt>
               <dd>
                 <SelectV2
@@ -141,11 +141,11 @@ export function FeatureDetailPage() {
               </dd>
             </div>
             <div className={styles.field}>
-              <dt>Proyecto</dt>
+              <dt>Project</dt>
               <dd className={styles.value}>{projectName || '—'}</dd>
             </div>
             <div className={styles.field}>
-              <dt>Tipo</dt>
+              <dt>Type</dt>
               <dd className={styles.value}>{isBug ? 'Bug' : 'User Story'}</dd>
             </div>
           </dl>
@@ -156,7 +156,7 @@ export function FeatureDetailPage() {
 
           <div className={styles.attachments}>
             <FigmaIcon name="Link" size={16} />
-            <span>Evidencia y adjuntos</span>
+            <span>Evidence and attachments</span>
             {isBug ? (
               !archived && (
                 <button
@@ -164,7 +164,7 @@ export function FeatureDetailPage() {
                   className={styles.add}
                   onClick={() => void chooseBugScreenshot()}
                 >
-                  + Añadir
+                  + Add
                 </button>
               )
             ) : (
@@ -188,12 +188,12 @@ export function FeatureDetailPage() {
             </div>
           )}
           {feature.status === 'done' && !archived && (
-            <p className={styles.state}>Completado. Puedes devolverlo desde Estado.</p>
+            <p className={styles.state}>Completed. You can return it from Status.</p>
           )}
 
           <details className={styles.more} open={isBug}>
             <summary>
-              Más detalles · {model.tasks.length} subtareas · {dependencies.length} dependencias
+              More details · {model.tasks.length} subtasks · {dependencies.length} dependencies
             </summary>
             <div className={styles.moreBody}>
               {isBug && <BugReproduction feature={feature} />}
@@ -202,19 +202,19 @@ export function FeatureDetailPage() {
                 <section className={styles.notes} aria-label="Notes">
                   {feature.goal && (
                     <>
-                      <h3>Objetivo</h3>
+                      <h3>Goal</h3>
                       <p>{feature.goal}</p>
                     </>
                   )}
                   {feature.notes && (
                     <>
-                      <h3>Notas</h3>
+                      <h3>Notes</h3>
                       <p>{feature.notes}</p>
                     </>
                   )}
                   {selectedTags.length > 0 && (
                     <>
-                      <h3>Etiquetas</h3>
+                      <h3>Tags</h3>
                       <p>{selectedTags.join(', ')}</p>
                     </>
                   )}
@@ -228,7 +228,7 @@ export function FeatureDetailPage() {
                   aria-label="Dependencies"
                   className={styles.notes}
                 >
-                  <h3>Dependencias</h3>
+                  <h3>Dependencies</h3>
                   <ul>
                     {dependencies.map((item) => (
                       <li key={item.id}>
