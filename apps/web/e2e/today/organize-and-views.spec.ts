@@ -19,7 +19,8 @@ test('PA-TODAY-003 Organize moves a captured task to another project and Epic, d
     workspace.id,
   );
 
-  await page.goto('/?view=unorganized');
+  await page.goto('/?view=unorganized'); // the earlier link redirects to /inbox
+  await expect(page).toHaveURL(/\/inbox$/);
   await expect(page.getByRole('link', { name: `Fix login ${suffix}` })).toBeVisible();
   await page.getByRole('button', { name: `Actions for Fix login ${suffix}` }).click();
   await page.getByRole('menuitem', { name: 'Organize…' }).click();

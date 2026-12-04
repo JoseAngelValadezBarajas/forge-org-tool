@@ -314,6 +314,7 @@ export function useApplicationShell() {
       : location.pathname === '/settings/storage'
         ? 'Storage'
         : DESTINATIONS[activeDestination(location.pathname, location.search)].label;
+  const isNewTask = location.pathname === '/inbox/new';
   const settingsPath = '/settings';
   const workspaceSettingsPath = mobileWorkspaceId
     ? `/workspaces/${mobileWorkspaceId}/settings`
@@ -365,6 +366,7 @@ export function useApplicationShell() {
     isFeatureContext,
     isEpicContext,
     currentContextLabel,
+    isNewTask,
     mobileWorkspaceId,
     mobileBoardPath,
     productDestinations,

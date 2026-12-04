@@ -5,7 +5,7 @@
  * entry therefore says honestly what it opens today:
  *
  * - Today      `/`                       the Today page.
- * - Inbox      `/?view=unorganized`      Today's Unorganized decision view: Inbox items without an Epic.
+ * - Inbox      `/inbox`                  its own page: Inbox items without an Epic (`/inbox/new` is New task).
  * - Upcoming   `/?view=upcoming`         Today's Upcoming decision view: due in the next two weeks.
  * - Projects   `/overview`               the existing organization and planning entry point.
  * - Review     `/?view=verify`           Today's Verify decision view: work waiting for verification.
@@ -29,7 +29,7 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
   inbox: {
     id: 'inbox',
     label: 'Inbox',
-    path: '/?view=unorganized',
+    path: '/inbox',
     note: 'Inbox items that have no Epic yet.',
   },
   upcoming: {
@@ -87,6 +87,15 @@ export function moreDestinations(visible: DestinationId[]): DestinationId[] {
   );
 }
 
+/** Earlier links to views that are pages of their own now keep working: they redirect. */
+const LEGACY_VIEW_ROUTES: Record<string, string> = {
+  unorganized: '/inbox',
+};
+
+export function legacyViewRoute(view: string | null): string | null {
+  return (view && LEGACY_VIEW_ROUTES[view]) || null;
+}
+
 const DECISION_VIEW_DESTINATION: Record<string, DestinationId> = {
   unorganized: 'inbox',
   upcoming: 'upcoming',
@@ -100,6 +109,7 @@ export function activeDestination(pathname: string, search = ''): DestinationId 
     return DECISION_VIEW_DESTINATION[view] ?? 'today';
   }
   if (pathname === '/more') return 'more';
+  if (pathname === '/inbox' || pathname.startsWith('/inbox/')) return 'inbox';
   if (pathname === '/overview') return 'projects';
   if (/^\/(projects|planning|transfer)(\/|$)/.test(pathname)) return 'projects';
   if (/^\/(settings|workspaces)(\/|$)/.test(pathname)) return 'settings';

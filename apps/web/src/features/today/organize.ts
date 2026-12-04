@@ -18,6 +18,7 @@ export type OrganizeUpdate = {
   kind?: 'story' | 'bug';
   bug_severity?: string | null;
   tags?: string[];
+  due_date?: string | null;
 };
 
 export type OrganizePlan = {

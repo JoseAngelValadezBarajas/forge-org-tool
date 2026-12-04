@@ -10,7 +10,8 @@ import {
   WorkspaceSettingsPage,
 } from '../features/organization';
 import { EpicDetailPage, FeatureDetailPage, PlanningPage } from '../features/planning';
-import { TodayDataProvider, TodayPage } from '../features/today';
+import { InboxPage } from '../features/inbox';
+import { TodayDataProvider } from '../features/today';
 import { TransferPage } from '../features/transfer';
 import {
   AppSidebar,
@@ -27,6 +28,7 @@ import styles from './App.module.css';
 import { Breadcrumbs } from './shell/Breadcrumbs';
 import { DESTINATIONS, SIDEBAR_DESTINATIONS } from './shell/destinations';
 import { destinationIcons } from './shell/destinationIcons';
+import { TodayRoute } from './shell/TodayRoute';
 import { useApplicationShell } from './shell/useApplicationShell';
 
 const bottomIcons = destinationIcons(22);
@@ -230,7 +232,8 @@ function ApplicationShell() {
                 projectName={activeProject?.name}
               />
               <Routes key={storageRevision}>
-                <Route path="/" element={<TodayPage />} />
+                <Route path="/" element={<TodayRoute />} />
+                <Route path="/inbox" element={<InboxPage />} />
                 <Route path="/overview" element={<OrganizationPage />} />
                 <Route
                   path="/more"

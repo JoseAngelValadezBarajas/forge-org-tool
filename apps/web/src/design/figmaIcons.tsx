@@ -2,7 +2,7 @@ import type { SVGProps } from 'react';
 
 /**
  * The icon geometry drawn in Figma `r10szKLgiIPVi2NBmbjTpm` (Icon / Clock, Folder, History, Layers,
- * CheckCircle, Info, Settings, Search, Menu, ChevronRight, Plus). The paths are the unmodified SVGs
+ * CheckCircle, Info, Settings, Search, Menu, ChevronRight, ChevronDown, ArrowLeft, ArrowRight, Plus). The paths are the unmodified SVGs
  * exported from the frames: a 24 unit grid, 1.75 unit round strokes (2 for Search), scaled to the
  * frame size (14, 16, 17, 18, 20 or 22 px).
  *
@@ -21,6 +21,9 @@ export type FigmaIconName =
   | 'Search'
   | 'Menu'
   | 'ChevronRight'
+  | 'ChevronDown'
+  | 'ArrowLeft'
+  | 'ArrowRight'
   | 'Plus';
 
 const PATHS: Record<Exclude<FigmaIconName, 'Plus'>, string[]> = {
@@ -52,6 +55,9 @@ const PATHS: Record<Exclude<FigmaIconName, 'Plus'>, string[]> = {
   ],
   Menu: ['M4 6H20M4 12H20M4 18H20'],
   ChevronRight: ['M9 5L16 12L9 19'],
+  ChevronDown: ['M5 9L12 16L19 9'],
+  ArrowLeft: ['M20 12H4M11 19L4 12L11 5'],
+  ArrowRight: ['M4 12H20M13 19L20 12L13 5'],
 };
 
 export interface FigmaIconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {

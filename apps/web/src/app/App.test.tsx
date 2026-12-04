@@ -574,7 +574,7 @@ describe('M1 application shell', () => {
     );
     expect(hrefs).toEqual({
       Today: '/',
-      Inbox: '/?view=unorganized',
+      Inbox: '/inbox',
       Upcoming: '/?view=upcoming',
       Projects: '/overview',
       More: '/more',
@@ -593,6 +593,8 @@ describe('M1 application shell', () => {
 
   it.each([
     ['/?view=unorganized', 'Inbox'],
+    ['/inbox', 'Inbox'],
+    ['/inbox/new', 'Inbox'],
     ['/?view=upcoming', 'Upcoming'],
     ['/?view=verify', 'More'],
     ['/planning/w1/p1', 'Projects'],
@@ -661,10 +663,7 @@ describe('M1 application shell', () => {
           .map((link) => link.textContent),
       ).toEqual(['Today', 'Projects', 'More']);
       const more = within(screen.getByTestId('more-view'));
-      expect(more.getByRole('link', { name: /^Inbox/ })).toHaveAttribute(
-        'href',
-        '/?view=unorganized',
-      );
+      expect(more.getByRole('link', { name: /^Inbox/ })).toHaveAttribute('href', '/inbox');
       expect(more.getByRole('link', { name: /^Upcoming/ })).toBeInTheDocument();
     } finally {
       width.mockRestore();

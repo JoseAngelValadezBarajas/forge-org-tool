@@ -35,7 +35,7 @@ async function seed(page: Page) {
   return [
     '/',
     '/more',
-    '/?view=unorganized',
+    '/inbox',
     '/workspaces/manage',
     '/settings/storage',
     `/workspaces/${workspace.id}/settings`,

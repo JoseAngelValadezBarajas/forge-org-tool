@@ -1,0 +1,24 @@
+/* Sections and lists of task rows (Figma 390:23, 390:180, 394:121, 394:586). */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--task-section-gap, 2px);
+}
+.section + .section {
+  padding-top: 18px;
+  border-top: 1px solid var(--forge-border);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--task-list-gap, 2px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 720px) {
+  .section + .section {
+    padding-top: 16px;
+  }
+}

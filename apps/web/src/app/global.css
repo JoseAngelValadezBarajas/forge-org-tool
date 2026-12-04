@@ -39,6 +39,20 @@ a:focus-visible {
   --forge-accent: var(--cf-v2-action-primary);
 }
 
+/* Selected surface of the design (`forge/surface-selected`): the subtle copper tint behind the
+   active navigation item, a selected Inbox row and a day with tasks. Dark uses the frame's value
+   (the same one the navigation theme overrides); Light and High contrast use the engine's own
+   primary container, which is what NavigationItemV2 paints there. */
+[data-theme] {
+  --forge-surface-selected: var(--cf-v2-primary-container);
+}
+[data-theme='dark'] {
+  --forge-surface-selected: #30261e;
+}
+[data-cf-mode='high-contrast'] {
+  --forge-surface-selected: var(--cf-v2-primary-container);
+}
+
 /* CardV2 wraps its children in a body element. Cards that act as flex/grid containers
    (data-layout="flow") flatten it so their children keep participating in the layout. */
 [data-layout='flow'] > div {

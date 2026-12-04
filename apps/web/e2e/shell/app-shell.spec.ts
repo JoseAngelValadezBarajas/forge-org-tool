@@ -163,7 +163,7 @@ test('PA-SHELL-05 phone shell: five destinations, deep links, Inbox and Projects
   await evidence(page, 'phone-emulated-today-390');
 
   await bar.getByRole('link', { name: 'Inbox' }).click();
-  await expect(page).toHaveURL(/\/\?view=unorganized$/);
+  await expect(page).toHaveURL(/\/inbox$/);
   await expect(bar.getByRole('link', { name: 'Inbox' })).toHaveAttribute('aria-current', 'page');
 
   await bar.getByRole('link', { name: 'Projects' }).click();

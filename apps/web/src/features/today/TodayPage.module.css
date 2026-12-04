@@ -14,31 +14,6 @@
   font-size: 13px;
 }
 
-.heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.headingText {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-.heading h1 {
-  margin: 0;
-  color: var(--forge-text);
-  font-size: 30px;
-  font-weight: 600;
-  line-height: normal;
-}
-.date {
-  margin: 0;
-  color: var(--forge-text-muted);
-  font-size: 13px;
-  line-height: normal;
-}
 .viewsTrigger {
   display: inline-flex;
   align-items: center;
@@ -59,77 +34,9 @@
   color: var(--forge-text);
 }
 .viewsTrigger:focus-visible,
-.captureInput:focus-visible,
-.captureSubmit:focus-visible,
-.actionsTrigger:focus-visible,
 .fab:focus-visible {
   outline: 2px solid var(--forge-accent);
   outline-offset: 2px;
-}
-
-.capture {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-sizing: border-box;
-  height: 46px;
-  padding: 0 15px;
-  border: 1px solid var(--forge-border);
-  border-radius: 12px;
-  background: transparent;
-}
-.capture:focus-within {
-  border-color: var(--forge-accent);
-}
-.capturePlus {
-  flex: none;
-  color: var(--forge-text);
-}
-.captureInput {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--forge-text);
-  font: inherit;
-  font-size: 14px;
-}
-.captureInput::placeholder {
-  color: var(--forge-text-muted);
-  opacity: 1;
-}
-.captureInput:focus-visible {
-  outline: 0;
-}
-.captureSubmit {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--forge-text-muted);
-  font-size: 16px;
-  line-height: normal;
-  /* The glyph keeps the frame's 15 px inset; the 44 px touch target extends past it. */
-  margin-inline-end: -14px;
-  cursor: pointer;
-}
-.captureSubmit:not(:disabled) {
-  color: var(--forge-accent);
-}
-.captureSubmit:disabled {
-  cursor: default;
-}
-.preview {
-  margin: -8px 0 0;
-  color: var(--forge-text-muted);
-  font-size: 12px;
 }
 
 .notice {
@@ -140,41 +47,6 @@
   font-size: 13px;
 }
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.section + .section {
-  padding-top: 18px;
-  border-top: 1px solid var(--forge-border);
-}
-.sectionHeading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 24px;
-}
-.sectionHeading h2 {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0;
-  color: var(--forge-text-muted);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: normal;
-  text-transform: uppercase;
-}
-.section[data-section='overdue'] .sectionHeading h2 > :first-child {
-  color: var(--forge-danger);
-}
-.count {
-  font-weight: 400;
-  letter-spacing: 0;
-}
 .headingAction {
   order: 2;
   padding: 0 6px;
@@ -191,89 +63,6 @@
   color: var(--forge-text);
   text-decoration: underline;
 }
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  box-sizing: border-box;
-  min-height: 60px;
-  padding: 0 6px 0 2px;
-}
-.check {
-  /* CheckboxV2 keeps its 44 px touch target; the margin lets the 20 px circle sit where Figma puts it. */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin: -12px;
-  /* Figma 390:3: a 20 px outline-only circle, 1.3 px muted stroke. The package paints the box with
-     surface-container and a 2 px outline, so those roles are set for the row only. */
-  --cf-v2-surface-container: transparent;
-  --cf-v2-checkbox-border-width: 1.3px;
-  --cf-v2-outline: var(--forge-text-muted);
-}
-.info {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-}
-.title {
-  overflow: hidden;
-  color: var(--forge-text);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.title:hover {
-  text-decoration: underline;
-}
-.secondary {
-  overflow: hidden;
-  color: var(--forge-text-muted);
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.secondary[data-overdue='true'] {
-  color: var(--forge-danger);
-}
-.actionsTrigger {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin-inline-end: -12px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--forge-text-muted);
-  font-size: 19px;
-  font-weight: 500;
-  line-height: normal;
-  cursor: pointer;
-}
-.actionsTrigger:hover,
-.actionsTrigger[aria-expanded='true'] {
-  background: var(--forge-surface-raised);
-  color: var(--forge-text);
-}
-
 .progress {
   box-sizing: content-box;
   display: flex;
@@ -302,32 +91,6 @@
 @media (max-width: 720px) {
   .page {
     gap: 16px;
-  }
-  .heading h1 {
-    font-size: 28px;
-  }
-  .date {
-    font-size: 12px;
-  }
-  .capture {
-    height: 48px;
-  }
-  /* Figma 390:8: a 44 px completion target (circle at x=36), 12 px gap, title at x=80. The
-     desktop geometry (20 px control at x=2) is not reused here. */
-  .row {
-    gap: 12px;
-    min-height: 62px;
-    padding: 0;
-  }
-  .check {
-    margin: 0;
-  }
-  .actionsTrigger {
-    margin-inline-end: -14px;
-    font-size: 18px;
-  }
-  .section + .section {
-    padding-top: 16px;
   }
   .progress {
     padding-top: 16px;

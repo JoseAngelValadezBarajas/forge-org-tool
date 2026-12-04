@@ -1,10 +1,13 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { AlertV2, ButtonV2, CheckboxV2, DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2, DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
 import { ChevronDown } from '@corefoundry-labs/forge-icons';
 import { FigmaIcon } from '../../design/figmaIcons';
 import { DueDateDialog } from './DueDateDialog';
 import { OrganizeDialog } from './OrganizeDialog';
+import { CaptureField } from './CaptureField';
+import { PageHeading } from './PageHeading';
+import { SectionHeading } from './SectionHeading';
+import { TaskList, TaskSection } from './TaskList';
+import { TaskRow, taskMenuItems } from './TaskRow';
 import styles from './TodayPage.module.css';
 import {
   dueLabel,
@@ -92,52 +95,36 @@ export function TodayPage() {
 
   return (
     <div className={styles.page} data-testid="today-page" data-hc-bridge="">
-      <header className={styles.heading}>
-        <div className={styles.headingText}>
-          <h1>{VIEW_TITLE[view]}</h1>
-          <p className={styles.date}>
-            {view === 'due' ? date : `${entries.length} ${entries.length === 1 ? 'task' : 'tasks'}`}
-          </p>
-        </div>
-        <DropdownMenuV2
-          aria-label="Views"
-          align="end"
-          density="comfortable"
-          items={viewMenu}
-          trigger={
-            <button type="button" className={styles.viewsTrigger} aria-label="Views">
-              <span>Views</span>
-              <ChevronDown aria-hidden="true" size={14} />
-            </button>
-          }
-        />
-      </header>
+      <PageHeading
+        title={VIEW_TITLE[view]}
+        description={
+          view === 'due' ? date : `${entries.length} ${entries.length === 1 ? 'task' : 'tasks'}`
+        }
+        action={
+          <DropdownMenuV2
+            aria-label="Views"
+            align="end"
+            density="comfortable"
+            items={viewMenu}
+            trigger={
+              <button type="button" className={styles.viewsTrigger} aria-label="Views">
+                <span>Views</span>
+                <ChevronDown aria-hidden="true" size={14} />
+              </button>
+            }
+          />
+        }
+      />
 
-      <form className={styles.capture} onSubmit={submitCapture} aria-label="Quick capture">
-        <FigmaIcon name="Plus" size={18} className={styles.capturePlus} />
-        <input
-          ref={captureRef}
-          className={styles.captureInput}
-          aria-label="Capture a task"
-          placeholder="Capture a task…"
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          autoComplete="off"
-        />
-        <button
-          type="submit"
-          className={styles.captureSubmit}
-          aria-label="Add task"
-          disabled={!preview.title || saving}
-        >
-          <span aria-hidden="true">↵</span>
-        </button>
-      </form>
-      {preview.dueDate && (
-        <p className={styles.preview} aria-live="polite">
-          Due {dueLabel(preview.dueDate, todayIso)} · {preview.title}
-        </p>
-      )}
+      <CaptureField
+        value={text}
+        onChange={setText}
+        onSubmit={submitCapture}
+        saving={saving}
+        preview={preview}
+        todayIso={todayIso}
+        inputRef={captureRef}
+      />
 
       {error && (
         <AlertV2 tone="error">
@@ -175,11 +162,11 @@ export function TodayPage() {
             {TODAY_VIEWS.find((candidate) => candidate.id === view)?.empty}
           </p>
         ) : (
-          <section className={styles.section} aria-label={VIEW_TITLE[view]}>
+          <TaskSection aria-label={VIEW_TITLE[view]}>
             <SectionHeading id="today-view-title" title={VIEW_TITLE[view]} count={entries.length} />
-            <ul className={styles.list}>
+            <TaskList>
               {entries.map(({ item, note }) => (
-                <TaskRow
+                <TodayTaskRow
                   key={`${item.projectId}:${item.feature.id}`}
                   item={item}
                   note={note}
@@ -189,8 +176,8 @@ export function TodayPage() {
                   onSetDate={openDateDialog}
                 />
               ))}
-            </ul>
-          </section>
+            </TaskList>
+          </TaskSection>
         )
       ) : openCount === 0 ? (
         <p className={styles.empty}>
@@ -199,16 +186,12 @@ export function TodayPage() {
         </p>
       ) : (
         FOCUS_SECTIONS.filter(({ id }) => sections[id].length > 0).map(({ id, title }) => (
-          <section
-            key={id}
-            className={styles.section}
-            aria-labelledby={`today-${id}`}
-            data-section={id}
-          >
+          <TaskSection key={id} aria-labelledby={`today-${id}`} data-section={id}>
             <SectionHeading
               id={`today-${id}`}
               title={title}
               count={sections[id].length}
+              tone={id === 'overdue' ? 'danger' : undefined}
               action={
                 id === 'overdue' ? (
                   <button
@@ -221,9 +204,9 @@ export function TodayPage() {
                 ) : undefined
               }
             />
-            <ul className={styles.list}>
+            <TaskList>
               {sections[id].map((item) => (
-                <TaskRow
+                <TodayTaskRow
                   key={`${item.projectId}:${item.feature.id}`}
                   item={item}
                   todayIso={todayIso}
@@ -232,8 +215,8 @@ export function TodayPage() {
                   onSetDate={openDateDialog}
                 />
               ))}
-            </ul>
-          </section>
+            </TaskList>
+          </TaskSection>
         ))
       )}
 
@@ -274,28 +257,8 @@ export function TodayPage() {
   );
 }
 
-function SectionHeading({
-  id,
-  title,
-  count,
-  action,
-}: {
-  id: string;
-  title: string;
-  count: number;
-  action?: ReactNode;
-}) {
-  return (
-    <div className={styles.sectionHeading}>
-      <h2 id={id}>
-        <span>{title}</span> <span className={styles.count}>{count}</span>
-      </h2>
-      {action}
-    </div>
-  );
-}
-
-function TaskRow({
+/** Today's row: the secondary line says project, date and why the item is in this view. */
+function TodayTaskRow({
   item,
   note,
   todayIso,
@@ -326,50 +289,13 @@ function TaskRow({
   ]
     .filter(Boolean)
     .join(' · ');
-
   return (
-    <li className={styles.row}>
-      <span className={styles.check}>
-        <CheckboxV2
-          shape="circle"
-          aria-label={`Complete ${feature.title}`}
-          checked={false}
-          onChange={() => onComplete(item)}
-        />
-      </span>
-      <div className={styles.info}>
-        <Link
-          className={styles.title}
-          to={`/planning/${item.workspaceId}/${item.projectId}/features/${feature.id}`}
-        >
-          {feature.title}
-        </Link>
-        <span className={styles.secondary} data-overdue={overdue}>
-          {secondary}
-        </span>
-      </div>
-      <DropdownMenuV2
-        aria-label={`Actions for ${feature.title}`}
-        align="end"
-        density="comfortable"
-        items={[
-          { id: 'organize', label: 'Organize…', onSelect: () => onOrganize(item) },
-          { id: 'due-today', label: 'Due today', onSelect: () => onChangeDate(item, todayIso) },
-          { id: 'choose-date', label: 'Choose a date…', onSelect: () => onSetDate(item) },
-          ...(feature.due_date
-            ? [{ id: 'clear-date', label: 'Clear date', onSelect: () => onChangeDate(item, null) }]
-            : []),
-        ]}
-        trigger={
-          <button
-            type="button"
-            className={styles.actionsTrigger}
-            aria-label={`Actions for ${feature.title}`}
-          >
-            <span aria-hidden="true">···</span>
-          </button>
-        }
-      />
-    </li>
+    <TaskRow
+      item={item}
+      secondary={secondary}
+      overdue={overdue}
+      onComplete={onComplete}
+      menu={taskMenuItems(item, todayIso, { onOrganize, onChangeDate, onSetDate })}
+    />
   );
 }

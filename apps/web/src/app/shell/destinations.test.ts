@@ -15,6 +15,8 @@ describe('activeDestination', () => {
     ['/', '', 'today'],
     ['/', '?view=due', 'today'],
     ['/', '?view=unorganized', 'inbox'],
+    ['/inbox', '', 'inbox'],
+    ['/inbox/new', '', 'inbox'],
     ['/', '?view=upcoming', 'upcoming'],
     ['/', '?view=verify', 'review'],
     ['/overview', '', 'projects'],

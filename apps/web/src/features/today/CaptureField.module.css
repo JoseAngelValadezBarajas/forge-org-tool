@@ -1,0 +1,77 @@
+/* The capture field of Figma 390:23 (Windows), 390:180 (Android Today) and 394:121 / 394:262
+   (Inbox). Sizes are the frame's; colours are Forge tokens. */
+.capture {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 15px;
+  border: 1px solid var(--forge-border);
+  border-radius: 12px;
+  background: transparent;
+}
+.capture:focus-within {
+  border-color: var(--forge-accent);
+}
+.capturePlus {
+  flex: none;
+  color: var(--forge-text);
+}
+.captureInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--forge-text);
+  font: inherit;
+  font-size: 14px;
+}
+.captureInput::placeholder {
+  color: var(--forge-text-muted);
+  opacity: 1;
+}
+.captureInput:focus-visible {
+  outline: 0;
+}
+.captureSubmit {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font-size: 16px;
+  line-height: normal;
+  /* The glyph keeps the frame's 15 px inset; the 44 px touch target extends past it. */
+  margin-inline-end: -14px;
+  cursor: pointer;
+}
+.captureSubmit:not(:disabled) {
+  color: var(--forge-accent);
+}
+.captureSubmit:disabled {
+  cursor: default;
+}
+.captureSubmit:focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: 2px;
+}
+.preview {
+  margin: -8px 0 0;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  /* Today's frame draws 48 px; Inbox's draws 46 px (it sets --quick-capture-height). */
+  .capture {
+    height: var(--quick-capture-height, 48px);
+  }
+}
