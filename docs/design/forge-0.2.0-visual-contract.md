@@ -11,22 +11,37 @@ previous UI recoloured. Components come from the published CoreFoundry 1.3.0 pac
 (`NavigationItemV2`, `ListItemV2`, `CheckboxV2`, `ButtonV2`, `DropdownMenuV2`, `TextInputV2`,
 `FormFieldV2`, `TextareaV2`); none is copied.
 
-## Dimensions and colours
+## Dimensions and colours (from the node properties, DESIGN-DRIVEN-002)
 
-| Element         | Windows (1120 wide)                                          | Android (390 wide)                              |
-| --------------- | ------------------------------------------------------------ | ----------------------------------------------- |
-| Sidebar         | 224 px (72 px collapsed), `#121416`, 1 px `#30363d` edge     | not shown                                       |
-| Sidebar item    | 37 px high, 6 px radius, icon 18 px                          | -                                               |
-| Active item     | `#30261e` tint, label and icon `#d8874d`                     | same tint on the bottom cell                    |
-| Header          | context line (32 px high, 20 px top, 48 px side)             | 58 px: FORGE mark + circular workspace + search |
-| Content column  | 48 px side padding, 18 px top                                | `calc(100% - 48px)`, 22 px top, 96 px bottom    |
-| Title           | 30 px / 600 and a 13 px secondary date                       | 28 px / 600, 12 px date                         |
-| Capture         | 46 px field, 8 px radius, `+`, placeholder, `↵`              | 48 px                                           |
-| Task row        | 60 px, 20 px circle, 14 px title, 11 px project              | 62 px                                           |
-| Status bar      | 31 px, storage status left, `Forge` right                    | not shown                                       |
-| Bottom bar      | -                                                            | 56 px cells, 70 px wide, radius 10, icon 20     |
-| Floating action | -                                                            | 48 px, radius 12, copper, above the bar         |
-| Page background | `#111315`; text `#f5f3ee`; muted `#9ea5ad`; accent `#d8874d` |                                                 |
+Read from `get_design_context` of `390:23`, `390:180` and `395:2048`, not from screenshots. The
+effective page is the frame less native chrome: Windows 1120x715 (760 less the 44 px window bar and
+its 1 px divider), phone 390x794 (844 less the 32 px status area and 18 px gesture area).
+
+| Element       | Windows                                                                                                                                           | Android                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sidebar       | 224 px, padding 22/14/20, 7 px rhythm, 196 px items, then a 1 px separator                                                                        | not shown                                                                                                                                                                                   |
+| Nav item      | 37 px, radius 6, pl 10 / pr 8, gap 8, icon **16**, label 13/500, count 11/400                                                                     | -                                                                                                                                                                                           |
+| Section label | WORKSPACE / PROJECTS 10/600, no tracking, x = 14                                                                                                  | -                                                                                                                                                                                           |
+| Project item  | 32 px, pl 10, gap 10, folder **14**, name 12/500; `+` **14**                                                                                      | -                                                                                                                                                                                           |
+| Identity      | mark 32 (radius 8, `F` 18/700), `FORGE` 14/700, gap 10                                                                                            | same, in a 58 px header (px 24) + 1 px divider                                                                                                                                              |
+| Header        | top tools 32 px, y 20, px 48: context 12/400, search **17**, `Ctrl K` 11/400                                                                      | account circle 30 (11/600) at x 336                                                                                                                                                         |
+| Content       | px 48, pt 20, rhythm 18                                                                                                                           | px 24, pt 22 (More: 20), rhythm 16 (More: 12)                                                                                                                                               |
+| Title / date  | 30/600 + 13/400, gap 6                                                                                                                            | 28/600 + 12/400, gap 6                                                                                                                                                                      |
+| Capture       | 46 px, radius 12, px 15, gap 10, `+` **18**, text 14/400, `↵` 16                                                                                  | 48 px                                                                                                                                                                                       |
+| Section       | heading 24 px (11/600, count 11/400), 2 px gaps, divider with 18 px each side                                                                     | 16 px each side                                                                                                                                                                             |
+| Task row      | 60 px, pl 2 / pr 6, gap 14, circle **20** (1.3 px muted stroke), title 14/500, project 11/400, `···` 19/500                                       | 62 px, 44 px completion target (circle at x 36), gap 12, title at x 80, `···` 18/500                                                                                                        |
+| Progress      | 22 px, icon **14**, gap 16, text 12/400                                                                                                           | 20 px, text 11/400                                                                                                                                                                          |
+| Status bar    | 1 px divider + 30 px, dot 7, 11/400, px 18                                                                                                        | not shown                                                                                                                                                                                   |
+| Bottom bar    | -                                                                                                                                                 | 1 px divider + 70 px, px 20, five 70x56 cells (radius 10), icon **20**, gap 6, label 10/500                                                                                                 |
+| FAB           | -                                                                                                                                                 | 48 px, radius 12, copper, plus **22**, 14 px above the bar, 24 px from the edge                                                                                                             |
+| More          | -                                                                                                                                                 | rows 53 px (title 13/500, detail 11/400, gap 4, chevron 16), 12 px rhythm, label 24 px, one separator, provider row 40 px (folder 18, 13/500), tag 24 px (radius 5, 11/500), caption 13/400 |
+| Colours       | `#111315` page, `#121416` sidebar/bars, `#30363d` borders, `#f5f3ee` text, `#9ea5ad` muted, `#d8874d` accent, `#30261e` selected, `#24292e` hover | same                                                                                                                                                                                        |
+| Font          | Inter 400/500/600/700, line-height normal, no letter-spacing                                                                                      | same                                                                                                                                                                                        |
+
+Icon geometry is the one drawn in the frames (24 unit grid, 1.75 round strokes, 2 for Search). The
+frames place those 24 px vectors inside smaller frames (14 to 22 px) without scaling, so Figma's own
+render draws them larger and offset; the contract uses the frame sizes above (the component
+intent). See the register in the gate document.
 
 ## Hierarchy
 
@@ -53,9 +68,12 @@ More: title, description, WORKSPACE rows (Review, Insights, Settings), separator
 
 ## Icons
 
-Lucide icons from `@corefoundry-labs/forge-icons`. Sidebar 18 px, bottom bar 20 px (rendered 22),
-search 17 px, `+` 16 px, folder icon for every project, clock/inbox/history/layers/check/info per
-destination.
+`apps/web/src/design/figmaIcons.tsx` holds the exact SVG geometry exported from the frames (Clock,
+Folder, History, Layers, CheckCircle, Info, Settings, Search, Menu, ChevronRight, Plus).
+`@corefoundry-labs/forge-icons` 1.3.0 draws different shapes for the same names (rounded Folder,
+different Clock and Settings, 1.8 stroke), so it cannot reproduce the frames. Proposal for
+CoreFoundry (not done): publish this geometry. The sidebar toggle keeps a package icon because the
+frames have none.
 
 ## Removed, moved or replaced
 

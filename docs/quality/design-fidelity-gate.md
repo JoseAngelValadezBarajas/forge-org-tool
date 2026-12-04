@@ -43,17 +43,17 @@ the author of the change.
 
 ## Frames
 
-| Screen                 | Node       | Viewport                                            | Implementation evidence                                                                 |
-| ---------------------- | ---------- | --------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Windows Today          | `390:23`   | 1120x716 content (760 less the 44 px native chrome) | `docs/evidence/design-driven-001/chromium-windows-today-1120x716*`, `native-webview2-*` |
-| Android Today          | `390:180`  | 390x844                                             | `chromium-android-today-390x844*`                                                       |
-| Android More           | `395:2048` | 390x844                                             | `chromium-android-more-390x844*`                                                        |
-| Product Evolution page | `389:107`  | reference                                           | overview of the three frames above, read for intent                                     |
+| Screen                 | Node       | Viewport                                             | Implementation evidence                                               |
+| ---------------------- | ---------- | ---------------------------------------------------- | --------------------------------------------------------------------- |
+| Windows Today          | `390:23`   | 1120x715 (760 less 44 px window bar and its divider) | `docs/evidence/design-driven-002/windows-today*`, `native-webview2-*` |
+| Android Today          | `390:180`  | 390x844                                              | `chromium-android-today-390x844*`                                     |
+| Android More           | `395:2048` | 390x844                                              | `chromium-android-more-390x844*`                                      |
+| Product Evolution page | `389:107`  | reference                                            | overview of the three frames above, read for intent                   |
 
 ## How to run
 
 ```
-FORGE_EVIDENCE_DIR=docs/evidence/design-driven-001 \
+FORGE_EVIDENCE_DIR=docs/evidence/design-driven-002 \
   node tooling/e2e/run-playwright-isolated.mjs e2e/fidelity --project=chromium-desktop
 ```
 
@@ -63,47 +63,47 @@ screenshots, side-by-side and overlay images. The Figma renders it compares agai
 WebView2 run drives the debug Tauri host over the WebView2 debug port with an isolated profile and
 data; it is a manual script, not part of CI.
 
-## Geometry pinned by the test
+## Method (DESIGN-DRIVEN-002)
 
-CoreFoundry 1.3.0 exposes `--cf-v2-navigation-item-*` and `--cf-v2-list-item-*` geometry variables.
-They are internal (not part of the documented contract), so the shell sets them in exactly three
-places (`AppSidebar.module.css`, `BottomNavigation.module.css`, `MoreView.module.css`) and the test
-fails if a CoreFoundry upgrade moves the result.
+`apps/web/e2e/fidelity/design-fidelity.spec.ts` measures the reference fixture against coordinates
+derived from the node properties (`get_design_context`), not from screenshots: the clock is pinned to
+Thursday 3 December, the workspace is named `Workspace`, and only the frames' four tasks and projects
+exist (created through the real API). Fixed elements must be within ±1 CSS px. Computed typography
+(family, size, weight, line-height, letter-spacing) and `document.fonts` are recorded per frame. It
+writes `measurements-*.md` (expected vs observed coordinates), `*--side-by-side.png`,
+`*--overlay-50.png` and `*--difference.png`. Only the native chrome of the frame is cropped from the
+reference (window bar, phone status and gesture areas); nothing is simulated in the app. Chromium runs
+with `--disable-lcd-text` so text antialiasing is greyscale like the Figma renderer.
+`design-stress.spec.ts` is a separate fixture (undated, future and overdue work, twelve projects, long
+names, 1.5x and 2x text, 320 px, empty workspace); it never feeds the pixel comparison.
 
-| Element                | Pinned value                                                          |
-| ---------------------- | --------------------------------------------------------------------- |
-| Sidebar                | 224 px (72 px collapsed)                                              |
-| Sidebar item           | 37 px high, 6 px radius, active `#30261e`/`#d8874d`                   |
-| Inactive sidebar label | `#f5f3ee` (the frame draws primary text, not muted)                   |
-| Bottom bar item        | 56 px high, 70 px wide at 390 px; inactive `#9ea5ad`                  |
-| Bottom bar active cell | `#30261e` tint, copper icon and label                                 |
-| More row               | at most 66 px (Figma pitch 65 px)                                     |
-| Header                 | workspace control and search present, no Appearance select            |
-| Themes                 | effective CoreFoundry mode and computed colours, not only the capture |
+CoreFoundry 1.3.0 exposes `--cf-v2-navigation-item-*`, `--cf-v2-list-item-*` and
+`--cf-v2-checkbox-*` geometry variables. They are internal (not part of the documented contract), so
+they are set in four places (`AppSidebar.module.css`, `BottomNavigation.module.css`,
+`MoreView.module.css`, `TodayPage.module.css`); the measured test fails if an upgrade moves a result.
+`.sidebar .item` (specificity 0,2,0) used to override `.projectItem` (0,1,0), which left project rows
+at 37 px and 13 px; it is now `.sidebar .projectItem`.
 
-Fixtures are deterministic and created through the real API: the tasks of the frames
-(`Revisar integración de paquetes`, `Validar flujo Android`, `Actualizar documentación`,
-`Revisar pull requests`) in the projects of the frames plus two Inbox tasks.
+## Register of residual differences (DESIGN-DRIVEN-002)
 
-## Register of justified differences (DESIGN-DRIVEN-001)
+All geometry rows of `measurements-*.md` are within ±1 px. What remains:
 
-Evidence is in `docs/evidence/design-driven-001/` (side-by-side and difference overlay per frame).
-
-| Difference                                                                                               | Evidence                 | Why / proposal                                                                                          |
-| -------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
-| No window title bar or controls; no phone status bar or home indicator                                   | frames show OS chrome    | Native areas, not drawn by the page. Compared with the chrome cropped.                                  |
-| Spanish copy and date in the frames; English in the product                                              | `Jueves, 3 de diciembre` | The product is not localised yet; no string is translated ad hoc. Localisation is a separate feature.   |
-| Header shows the real workspace name, not `Workspace`                                                    | topbar                   | It is the real context and the switcher. A literal `Workspace` would hide it.                           |
-| Tasks with no date appear as a `NO DATE` section (and `NEXT 7 DAYS`, `OVERDUE`, `LATER` when they exist) | Today frames             | The frame shows two sections; omitting groups would hide real work. Rules in `todayModel.ts`.           |
-| Sidebar projects are alphabetical and include Forge and Inbox                                            | sidebar                  | The frame lists three projects but a task belongs to `Forge`; the fixture creates it. Order is by name. |
-| Phone header shows the workspace initial, not `JA`                                                       | header                   | There is no user profile; no fake user is shown. The circle switches workspace.                         |
-| Inactive items in More: Insights is a static, unavailable row                                            | More                     | Insights has no page; it is announced as unavailable instead of linking nowhere.                        |
-| More storage row: `Local DB` with a `Local` tag; frame is `Supabase · BYOC` with `Cloud`                 | More                     | The row shows the real provider; the frame's text is illustrative.                                      |
-| Bottom bar drops to four, then three destinations with large text                                        | 320 px x2 capture        | Words are never broken and text scaling is not limited; hidden destinations live in More.               |
-| `Views` menu and `...` row menu are text-based                                                           | Today                    | The frame has no equivalent for the relocated filters; they stay reachable.                             |
-| FAB label contrast                                                                                       | FAB                      | Copper `#d8874d` with dark glyph meets 4.5:1 for the icon; no text on it.                               |
-| High contrast: V1 tokens (sidebar, borders) keep the dark family                                         | HC capture               | Pre-existing architecture: high contrast is a V2 mode. CoreFoundry parts switch, V1 surfaces do not.    |
-| Font rendering, icon antialiasing, subpixel colour fringes                                               | screenshots              | Chromium/WebView2 versus the Figma renderer.                                                            |
+| Difference                                                                                                                             | Evidence             | Why / proposal                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Icons look smaller than in the Figma render                                                                                            | side-by-side         | Figma places 24 px vectors in 14 to 22 px frames without scaling, so its render draws them 24 px and offset. The product uses the frame sizes (16, 14, 20...), measured on the rendered SVGs. PO to confirm the intent.                                                                                                                                               |
+| Text ink is about 1.3x denser than the Figma render on bright 13 to 14 px text                                                         | `windows-today`      | Not font weight: `document.fonts` loads Inter 400/500/600/700, computed weights match the frame, and text advance widths match (215 px for the first title, Medium 215.1, Regular 212.6). Weight 400 still renders denser than the frame's Medium, with three Chromium rendering flags. It is the rasteriser (DirectWrite vs Figma). No CSS compensation was applied. |
+| `FORGE` mark letter colour in light mode                                                                                               | light capture        | The frame fixes `#111315`; light mode uses the page background token.                                                                                                                                                                                                                                                                                                 |
+| FAB plus is `#111315`, the frame draws `#f5f3ee`                                                                                       | `android-today`      | `#f5f3ee` on copper is 2.5:1, below the 3:1 non-text minimum; the dark glyph is 6.6:1. PO decision.                                                                                                                                                                                                                                                                   |
+| Capture border `#30363d` is 1.5:1 (dark) and 1.3:1 (light)                                                                             | `themes-contrast.md` | It is the frame's border token and the only boundary of the field. Kept for fidelity; High contrast uses the V2 outline (16:1). PO decision.                                                                                                                                                                                                                          |
+| Active `More` cell label is copper; frame `395:2048` keeps it muted                                                                    | `android-more`       | `390:180` draws the active label copper; the frames disagree, the implementation follows `390:180`.                                                                                                                                                                                                                                                                   |
+| Spanish copy in the frames, English in the product; date is lower case (`jueves`)                                                      | all                  | No localisation exists; the clock and locale are pinned only so the date is the frame's.                                                                                                                                                                                                                                                                              |
+| Real workspace name where the frame says `Workspace`; account `JA` replaced by the workspace initial; extra search on the phone header | headers              | Real context; no user profile; search access is required.                                                                                                                                                                                                                                                                                                             |
+| Projects sorted by name (`AutoFund, CoreFoundry, Forge, FormiAI`); frame lists three in another order                                  | sidebar              | The API orders projects; `Forge` exists because a frame task belongs to it.                                                                                                                                                                                                                                                                                           |
+| Inbox count 2 is not reproduced                                                                                                        | sidebar              | It needs two undated tasks, which the approved Today grouping lists under `NO DATE`; the frames omit that group. Grouping is not changed without PO approval.                                                                                                                                                                                                         |
+| `Views` menu, search and workspace chevron in the headers                                                                              | headers              | Relocated filters and the real workspace switcher.                                                                                                                                                                                                                                                                                                                    |
+| Insights is a static unavailable row; More storage shows `Local DB` / `Local`                                                          | `android-more`       | No Insights page; the real provider.                                                                                                                                                                                                                                                                                                                                  |
+| Rounded corners of the frames, `Local workspace` wording, window controls                                                              | frames               | Native window; the status bar shows the real provider.                                                                                                                                                                                                                                                                                                                |
+| High contrast: `data-hc-bridge` compositions read V2 roles; other pages keep V1 tokens                                                 | `themes-contrast.md` | Scoped on purpose; text 13:1 or better, outlines 16:1 in the slice.                                                                                                                                                                                                                                                                                                   |
 
 ## CoreFoundry theming limitation
 
@@ -120,6 +120,11 @@ only, through a nested `ThemeScope` fed by a derived theme (`navigationTheme.ts`
   (leading `+`, trailing `↵`). Proposal: documented `startAdornment`/`endAdornment` slots.
 - `CheckboxV2` paints its box with `surface-container`; the outline-only circle of the frame needs
   that role set to transparent in the row scope. Proposal: a documented `appearance="outline"`.
+- `ListItemV2` fixes `line-height` at 1.3 and 1.35 and draws a `ChevronRight` of its own; the More
+  rows use the end slot for the frame's chevron and override the line height. Proposal: documented
+  `chevron` slot and `line-height` token.
+- `forge-icons` 1.3.0 geometry differs from the frames (see the visual contract). Proposal: publish
+  the frame geometry.
 - Impact on other products: none of these are changed here; the proposals are additive.
 
 Proposal for CoreFoundry (not done here, requires authorization): a documented `NavigationItemV2`

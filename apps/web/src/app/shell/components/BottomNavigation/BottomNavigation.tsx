@@ -28,6 +28,7 @@ export function BottomNavigation({ active, icons, onVisibleChange }: BottomNavig
         className={styles.bar}
         aria-label="Mobile navigation"
         data-testid="bottom-navigation"
+        data-hc-bridge=""
         data-destinations={visible.length}
         data-keyboard-open={keyboardOpen}
         style={{ ['--bottom-nav-count' as string]: visible.length }}

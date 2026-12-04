@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { ButtonV2, ThemeScope } from '@corefoundry-labs/forge-ui';
-import { Search } from '@corefoundry-labs/forge-icons';
+import { FigmaIcon } from '../design/figmaIcons';
 import {
   OrganizationPage,
   ProjectOverviewPage,
@@ -93,11 +93,13 @@ function ApplicationShell() {
         className={styles.app}
         data-testid="application-shell"
         data-theme={resolvedTheme}
+        data-cf-mode={forgeTheme.mode}
       >
         <NavigationThemeScope>
           <header
             className={`${styles.mobileHeader} ${isMobileEpicBoard ? styles.mobileEpicHeader : ''}`}
             aria-label="Workspace controls"
+            data-hc-bridge=""
             data-node-id={isMobileEpicBoard ? '348:211' : undefined}
           >
             <Link to="/" className={styles.brand}>
@@ -110,6 +112,9 @@ function ApplicationShell() {
                 <span className={styles.brandText}>FORGE</span>
               )}
             </Link>
+            <ButtonV2 variant="ghost" onClick={() => setPaletteOpen(true)} aria-label="Search">
+              {isMobileEpicBoard ? '⌕' : <FigmaIcon name="Search" size={20} />}
+            </ButtonV2>
             <div className={styles.mobileWorkspace}>
               <WorkspaceSwitcher
                 value={navigationWorkspaceId}
@@ -123,9 +128,6 @@ function ApplicationShell() {
                 initialOnly
               />
             </div>
-            <ButtonV2 variant="ghost" onClick={() => setPaletteOpen(true)} aria-label="Search">
-              {isMobileEpicBoard ? '⌕' : <Search aria-hidden="true" size={20} />}
-            </ButtonV2>
           </header>
         </NavigationThemeScope>
         <div
@@ -141,6 +143,7 @@ function ApplicationShell() {
             <header
               className={styles.topbar}
               data-testid="app-topbar"
+              data-hc-bridge=""
               data-node-id="344:105"
               aria-label="Application controls"
             >
@@ -211,7 +214,7 @@ function ApplicationShell() {
                 onClick={() => setPaletteOpen(true)}
                 data-node-id="390:117"
               >
-                <Search aria-hidden="true" size={17} />
+                <FigmaIcon name="Search" size={17} />
                 <span aria-hidden="true">Ctrl K</span>
               </button>
             </header>

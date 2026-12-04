@@ -1,5 +1,5 @@
 import { DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
-import { Settings } from '@corefoundry-labs/forge-icons';
+import { FigmaIcon } from '../../../../design/figmaIcons';
 import type { ApplicationShell } from '../../useApplicationShell';
 import styles from './StatusBar.module.css';
 
@@ -12,7 +12,12 @@ export function StatusBar({ shell }: { shell: ApplicationShell }) {
   const { storageSnapshot, storageLabel, configuredStorageProviders, go, selectStorageProvider } =
     shell;
   return (
-    <footer className={styles.bar} data-testid="status-bar" data-node-id="390:175">
+    <footer
+      className={styles.bar}
+      data-testid="status-bar"
+      data-hc-bridge=""
+      data-node-id="390:175"
+    >
       <DropdownMenuV2
         aria-label="Storage providers"
         placement="top"
@@ -33,7 +38,7 @@ export function StatusBar({ shell }: { shell: ApplicationShell }) {
           {
             id: 'configure-storage',
             label: 'Configure storage',
-            icon: <Settings aria-hidden="true" size={15} />,
+            icon: <FigmaIcon name="Settings" size={15} />,
             onSelect: () => go('/settings/storage'),
           },
           { type: 'separator', id: 'storage-separator' },

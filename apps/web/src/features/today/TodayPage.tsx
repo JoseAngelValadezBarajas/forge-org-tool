@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertV2, ButtonV2, CheckboxV2, DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
-import { CheckCircle, ChevronDown, Plus } from '@corefoundry-labs/forge-icons';
+import { ChevronDown } from '@corefoundry-labs/forge-icons';
+import { FigmaIcon } from '../../design/figmaIcons';
 import { DueDateDialog } from './DueDateDialog';
 import { OrganizeDialog } from './OrganizeDialog';
 import styles from './TodayPage.module.css';
@@ -90,7 +91,7 @@ export function TodayPage() {
   }));
 
   return (
-    <div className={styles.page} data-testid="today-page">
+    <div className={styles.page} data-testid="today-page" data-hc-bridge="">
       <header className={styles.heading}>
         <div className={styles.headingText}>
           <h1>{VIEW_TITLE[view]}</h1>
@@ -113,7 +114,7 @@ export function TodayPage() {
       </header>
 
       <form className={styles.capture} onSubmit={submitCapture} aria-label="Quick capture">
-        <Plus aria-hidden="true" size={18} className={styles.capturePlus} />
+        <FigmaIcon name="Plus" size={18} className={styles.capturePlus} />
         <input
           ref={captureRef}
           className={styles.captureInput}
@@ -238,7 +239,7 @@ export function TodayPage() {
 
       {view === 'due' && progress.total > 0 && (
         <p className={styles.progress} data-testid="daily-progress">
-          <CheckCircle aria-hidden="true" size={14} />
+          <FigmaIcon name="CheckCircle" size={14} />
           <span>
             {progress.done} of {progress.total} {progress.total === 1 ? 'task' : 'tasks'} completed
           </span>
@@ -246,7 +247,7 @@ export function TodayPage() {
       )}
 
       <button type="button" className={styles.fab} aria-label="New task" onClick={focusCapture}>
-        <Plus aria-hidden="true" size={22} />
+        <FigmaIcon name="Plus" size={22} />
       </button>
 
       {organizing && (

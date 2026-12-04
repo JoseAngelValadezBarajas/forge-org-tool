@@ -32,6 +32,7 @@ export function SettingsView({
       className={styles.settings}
       aria-labelledby="settings-title"
       data-testid="settings-view"
+      data-hc-bridge=""
     >
       <div>
         <h1 id="settings-title" className={styles.title}>

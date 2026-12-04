@@ -1,101 +1,31 @@
-import { mkdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { expect, test, type Page } from '@playwright/test';
-import { createFeature, createProject, createWorkspace } from '../support/api';
+import { expect, test } from '@playwright/test';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  EVIDENCE_DIR,
+  contrastAudit,
+  capture as shoot,
+  compare,
+  loadedFonts,
+  measure,
+  pinClock,
+  seedReference,
+  settle,
+  typography,
+  VIEWPORTS,
+  writeReport,
+  type Row,
+  type TypeRow,
+} from './support';
 
-// DESIGN-FIDELITY-001. Figma `r10szKLgiIPVi2NBmbjTpm` is the visual source of truth; the method is
-// docs/quality/design-fidelity-gate.md. These run in Chromium with emulated viewports and are NOT
-// WebView2 or Android evidence. They assert geometry and colour tokens of key elements and, when
-// FORGE_EVIDENCE_DIR is set, write implementation screenshots plus side-by-side and overlay
-// comparisons against the stored Figma renders. Baselines are never regenerated here.
+// DESIGN-DRIVEN-002: strict visual parity of the vertical slice against Figma
+// `r10szKLgiIPVi2NBmbjTpm` (390:23, 390:180, 395:2048), measured, not eyeballed. The reference
+// fixture reproduces only what the frames show; stress scenarios live in design-stress.spec.ts.
+// Expected coordinates are the frames' auto-layout results (see docs/design/forge-0.2.0-visual-contract.md).
 
-const here = dirname(fileURLToPath(import.meta.url));
-const REFERENCE_DIR = join(here, '../../../../docs/evidence/design-fidelity-001/reference');
-const EVIDENCE_DIR = process.env.FORGE_EVIDENCE_DIR;
-
-const FRAMES = {
-  windows: { node: '390:23', file: 'figma-390-23-windows-today.png' },
-  android: { node: '390:180', file: 'figma-390-180-android-today.png' },
-  more: { node: '395:2048', file: 'figma-395-2048-android-more.png' },
-} as const;
-
-/**
- * Deterministic fixtures: the tasks and projects of the Figma frames, created through the real API
- * (Today 390:23 / 390:180). Dates are relative to the run so "For today" stays today.
- */
-async function seed(page: Page) {
-  const suffix = Date.now();
-  const workspace = await createWorkspace(page, `Fidelity ${suffix}`);
-  const now = new Date();
-  // Local calendar date: the app compares due dates with the user's local today.
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const projects: Record<string, string> = {};
-  for (const name of ['FormiAI', 'AutoFund', 'CoreFoundry', 'Forge', 'Inbox']) {
-    projects[name] = (await createProject(page, workspace.id, name)).id;
-  }
-  const task = (project: string, data: Record<string, unknown>) =>
-    createFeature(page, workspace.id, projects[project], { kind: 'story', ...data });
-  await task('CoreFoundry', { title: 'Revisar integración de paquetes', status: 'in_progress' });
-  await task('Forge', { title: 'Validar flujo Android', status: 'in_progress' });
-  await task('FormiAI', { title: 'Actualizar documentación', due_date: today });
-  await task('CoreFoundry', { title: 'Revisar pull requests', due_date: today });
-  await task('Inbox', { title: 'Idea sin organizar' });
-  await task('Inbox', { title: 'Otra idea sin organizar' });
-  await page.addInitScript((id) => {
-    localStorage.setItem('forge-active-workspace', id);
-    // Only the first visit: later reloads keep the theme a test selected through Settings.
-    if (!localStorage.getItem('forge-theme')) localStorage.setItem('forge-theme', 'dark');
-  }, workspace.id);
-  return { workspace };
-}
-
-async function settle(page: Page) {
-  await page.waitForLoadState('networkidle');
-  await expect(page.locator('[data-state="loading"], [aria-busy="true"]')).toHaveCount(0);
-}
-
-async function capture(page: Page, name: string) {
-  if (!EVIDENCE_DIR) return;
-  await page.waitForTimeout(300); // let the 120 ms selection transition finish
-  mkdirSync(EVIDENCE_DIR, { recursive: true });
-  await page.screenshot({ path: join(EVIDENCE_DIR, `${name}.png`) });
-}
-
-/** Reference | implementation side by side, and a difference overlay, rendered as one PNG each. */
-async function compare(
-  page: Page,
-  frame: keyof typeof FRAMES,
-  name: string,
-  w: number,
-  h: number,
-  cropTop = 0,
-) {
-  if (!EVIDENCE_DIR) return;
-  const ref = readFileSync(join(REFERENCE_DIR, FRAMES[frame].file)).toString('base64');
-  const impl = readFileSync(join(EVIDENCE_DIR, `${name}.png`)).toString('base64');
-  const view = await page.context().newPage();
-  await view.setViewportSize({ width: w * 2 + 24, height: h + 40 });
-  await view.setContent(
-    `<body style="margin:0;background:#444;color:#fff;font:12px sans-serif">
-      <div style="display:flex;gap:24px;padding:20px 0 0 0">
-        <figure style="margin:0"><figcaption>Figma ${FRAMES[frame].node}</figcaption><div style="width:${w}px;height:${h}px;overflow:hidden"><img style="margin-top:-${cropTop}px" src="data:image/png;base64,${ref}"></div></figure>
-        <figure style="margin:0"><figcaption>Implementation (Chromium, emulated)</figcaption><img width="${w}" height="${h}" src="data:image/png;base64,${impl}"></figure>
-      </div></body>`,
-  );
-  await view.screenshot({ path: join(EVIDENCE_DIR, `${name}--side-by-side.png`) });
-  await view.setViewportSize({ width: w, height: h });
-  await view.setContent(
-    `<body style="margin:0;background:#000"><div style="position:relative;width:${w}px;height:${h}px">
-      <img style="position:absolute;left:0;top:-${cropTop}px" src="data:image/png;base64,${ref}">
-      <img style="position:absolute;inset:0;mix-blend-mode:difference" width="${w}" height="${h}" src="data:image/png;base64,${impl}">
-    </div></body>`,
-  );
-  await view.screenshot({ path: join(EVIDENCE_DIR, `${name}--overlay-difference.png`) });
-  await view.close();
-}
-
-const px = (value: string) => parseFloat(value);
+test.use({ locale: 'es-MX', timezoneId: 'America/Mexico_City' });
+// Greyscale text antialiasing, like the Figma renderer, so ink weight is comparable.
+test.use({ launchOptions: { args: ['--disable-lcd-text'] } });
 
 test.describe('design fidelity @fidelity', () => {
   test.beforeEach(({ page }, info) => {
@@ -103,63 +33,187 @@ test.describe('design fidelity @fidelity', () => {
     test.skip(info.project.name !== 'chromium-desktop', 'viewports are set explicitly');
   });
 
-  test('FID-WIN Windows shell geometry and tokens (Figma 390:23, content 1120x716)', async ({
-    page,
-  }) => {
-    await seed(page);
-    // The Figma frame is 1120x760 including a 44 px native window chrome; the page owns the rest.
-    await page.setViewportSize({ width: 1120, height: 716 });
+  test('FID-WIN Windows Today (Figma 390:23, page 1120x715)', async ({ page }) => {
+    await pinClock(page);
+    await seedReference(page);
+    await page.setViewportSize(VIEWPORTS.windows);
     await page.goto('/');
     await settle(page);
+    const rows: Row[] = [];
+    const types: TypeRow[] = [];
     const sidebar = page.getByTestId('app-sidebar');
     const primary = sidebar.getByRole('navigation', { name: 'Primary navigation' });
+    const projects = sidebar.getByRole('navigation', { name: 'Project navigation' });
+    const m = (
+      name: string,
+      loc: Parameters<typeof measure>[2],
+      e: Parameters<typeof measure>[3],
+    ) => measure(rows, name, loc, e);
 
-    const box = await sidebar.boundingBox();
-    expect(box?.width, 'sidebar width').toBe(224);
-
-    const today = primary.getByRole('link', { name: /^Today/ });
-    const inbox = primary.getByRole('link', { name: /^Inbox/ });
-    const todayStyle = await today.evaluate((el) => {
-      const s = getComputedStyle(el);
-      const r = el.getBoundingClientRect();
-      return {
-        height: r.height,
-        radius: s.borderTopLeftRadius,
-        bg: s.backgroundColor,
-        color: s.color,
-      };
+    // Sidebar 390:30: 224 px, padding 22/14/20, 7 px rhythm, 196 px items.
+    await m('sidebar', sidebar, { x: 0, y: 0, w: 224, h: 684 });
+    await m('FORGE mark', sidebar.locator('a[href="/"] > span').first(), {
+      x: 14,
+      y: 23,
+      w: 32,
+      h: 32,
     });
-    expect(todayStyle.height, 'item height').toBe(37);
-    expect(px(todayStyle.radius), 'item radius').toBe(6);
-    // Subtle copper tint, not a saturated fill: #30261e, label copper #d8874d.
-    expect(todayStyle.bg).toBe('rgb(48, 38, 30)');
-    expect(todayStyle.color).toBe('rgb(216, 135, 77)');
-    // Inactive labels are the primary text colour in the frame (#f5f3ee).
-    const inboxColor = await inbox.evaluate((el) => getComputedStyle(el).color);
-    expect(inboxColor, 'inactive label').toBe('rgb(245, 243, 238)');
+    const labels = ['Today', 'Inbox', 'Upcoming', 'Projects', 'Review', 'Insights'];
+    for (const [i, label] of labels.entries()) {
+      await m(`nav ${label}`, primary.getByRole('link', { name: new RegExp(`^${label}`) }), {
+        x: 14,
+        y: 90 + 44 * i,
+        w: 196,
+        h: 37,
+      });
+      await m(
+        `nav ${label} icon`,
+        primary
+          .getByRole('link', { name: new RegExp(`^${label}`) })
+          .locator('svg')
+          .first(),
+        {
+          x: 24,
+          y: 100 + 44 * i,
+          w: 16,
+          h: 16,
+        },
+      );
+    }
+    for (const [i, label] of ['FormiAI', 'AutoFund', 'CoreFoundry', 'Forge'].entries()) {
+      // Names sort by the API; the frame lists three projects in creation order (register).
+      void label;
+      void i;
+    }
+    const projectLinks = projects.getByRole('link');
+    expect(await projectLinks.count()).toBe(4);
+    for (let i = 0; i < 4; i += 1) {
+      await m(`project ${i + 1}`, projectLinks.nth(i), { x: 14, y: 391 + 39 * i, w: 196, h: 32 });
+      await m(`project ${i + 1} icon`, projectLinks.nth(i).locator('svg').first(), {
+        x: 24,
+        y: 400 + 39 * i,
+        w: 14,
+        h: 14,
+      });
+    }
+    await m('Settings', sidebar.getByRole('link', { name: 'Settings' }), {
+      x: 14,
+      y: 627,
+      w: 196,
+      h: 37,
+    });
+    await m(
+      'Settings icon',
+      sidebar.getByRole('link', { name: 'Settings' }).locator('svg').first(),
+      {
+        x: 24,
+        y: 637,
+        w: 16,
+        h: 16,
+      },
+    );
 
-    // WORKSPACE and PROJECTS stay separate groups; the workspace switcher is not under the wordmark.
-    await expect(primary.getByRole('heading', { name: 'Workspace' })).toBeVisible();
-    await expect(sidebar.getByRole('navigation', { name: 'Project navigation' })).toBeVisible();
-    await expect(sidebar.getByRole('button', { name: /^Workspace:/ })).toHaveCount(0);
-    // Header context and the real storage status.
+    // Top tools 390:115 and the title block.
     const topbar = page.getByTestId('app-topbar');
-    await expect(topbar.getByRole('button', { name: /^Workspace:/ })).toBeVisible();
-    await expect(topbar.getByRole('button', { name: /^Search/ })).toContainText('Ctrl K');
-    await expect(topbar.getByRole('combobox')).toHaveCount(0);
-    await expect(
-      page.getByTestId('status-bar').getByRole('button', { name: /Storage providers: / }),
-    ).toBeVisible();
-    // The page background of the content is the frame's #111315.
-    const shellColors = await page.evaluate(() => ({
-      body: getComputedStyle(document.body).backgroundColor,
-      shell: document.querySelector<HTMLElement>('[data-testid="application-shell"]')!.dataset
-        .theme,
-    }));
-    expect(shellColors.shell).toBe('dark');
+    await m('top tools', topbar, { x: 225, y: 20, w: 895, h: 32 });
+    await m('search icon', topbar.getByRole('button', { name: /^Search/ }).locator('svg'), {
+      y: 28,
+      w: 17,
+      h: 17,
+    });
+    const main = page.getByRole('main');
+    const h1 = main.getByRole('heading', { level: 1 });
+    await m('title', h1, { x: 273, y: 70 });
+    const capture = main.getByRole('form', { name: 'Quick capture' });
+    await m('capture', capture, { x: 273, y: 146, w: 799, h: 46 });
+    await m('capture plus', capture.locator('svg').first(), { x: 289, y: 160, w: 18, h: 18 });
+    const sections = main.locator('[data-section]');
+    expect(await sections.count()).toBe(2);
+    await m('section 1', sections.nth(0), { x: 273, y: 210, w: 799, h: 148 });
+    // The box of section 2 includes the divider above it and the 18 px after (Figma 390:149).
+    await m('section 2', sections.nth(1), { x: 273, y: 376, w: 799, h: 167 });
+    const rowsLoc = main.locator('[data-section] li');
+    for (const [i, y] of [236, 298, 421, 483].entries()) {
+      await m(`row ${i + 1}`, rowsLoc.nth(i), { x: 273, y, w: 799, h: 60 });
+      await m(
+        `row ${i + 1} circle`,
+        rowsLoc.nth(i).locator('input[type="checkbox"] + span').first(),
+        {
+          x: 275,
+          y: y + 20,
+          w: 20,
+          h: 20,
+        },
+      );
+      await m(`row ${i + 1} title`, rowsLoc.nth(i).getByRole('link'), { x: 309 });
+    }
+    // The box includes the divider (390:166) and 18 px, then the 22 px row.
+    await m('progress', main.getByTestId('daily-progress'), { x: 273, y: 561, w: 799, h: 41 });
+    await m('progress icon', main.getByTestId('daily-progress').locator('svg').first(), {
+      x: 273,
+      y: 584,
+      w: 14,
+      h: 14,
+    });
+    const status = page.getByTestId('status-bar');
+    await m('status bar', status, { x: 0, y: 684, w: 1120, h: 31 });
 
-    await capture(page, 'chromium-windows-today-1120x716');
-    await compare(page, 'windows', 'chromium-windows-today-1120x716', 1120, 716, 44);
+    // Typography (family, size, weight, line-height, letter-spacing).
+    await typography(types, 'nav label', primary.getByRole('link', { name: /^Inbox/ }), 13, 500);
+    await typography(
+      types,
+      'WORKSPACE',
+      primary.getByRole('heading', { name: 'Workspace' }),
+      10,
+      600,
+    );
+    await typography(
+      types,
+      'PROJECTS',
+      sidebar.getByRole('heading', { name: 'Projects' }),
+      10,
+      600,
+    );
+    await typography(types, 'project name', projectLinks.first(), 12, 500);
+    await typography(types, 'title', h1, 30, 600);
+    await typography(types, 'task title', rowsLoc.first().getByRole('link'), 14, 500);
+    await typography(types, 'section heading', sections.first().getByRole('heading'), 11, 600);
+    await typography(
+      types,
+      'task project',
+      rowsLoc.first().locator('span[class*=secondary]'),
+      11,
+      400,
+    );
+    await typography(types, 'progress text', main.getByTestId('daily-progress'), 12, 400);
+    await typography(types, 'status text', status.getByRole('button'), 11, 400);
+
+    const fonts = await loadedFonts(page);
+    await shoot(page, 'windows-today');
+    await compare(page, 'windows', 'windows-today');
+    writeReport(
+      'measurements-windows-today',
+      'Windows Today (390:23) measured against the frame',
+      rows,
+      types,
+      `Fonts loaded (document.fonts): ${fonts.faces.join('; ')}\n\nFamilies and weights used by rendered text: ${fonts.used.join('; ')}\n`,
+    );
+    expect(
+      rows.filter((r) => !r.ok),
+      JSON.stringify(
+        rows.filter((r) => !r.ok),
+        null,
+        1,
+      ),
+    ).toEqual([]);
+    expect(
+      types.filter((t) => !t.ok),
+      JSON.stringify(
+        types.filter((t) => !t.ok),
+        null,
+        1,
+      ),
+    ).toEqual([]);
 
     await sidebar.getByTestId('sidebar-toggle').click();
     await expect(page.getByTestId('app-shell-grid')).toHaveAttribute(
@@ -167,76 +221,193 @@ test.describe('design fidelity @fidelity', () => {
       'true',
     );
     expect((await sidebar.boundingBox())?.width).toBe(72);
-    await capture(page, 'chromium-windows-today-collapsed');
+    await shoot(page, 'windows-today-collapsed');
   });
 
-  test('FID-ANDROID Android shell and More geometry (Figma 390:180, 395:2048, 390x844)', async ({
+  test('FID-ANDROID Android Today and More (Figma 390:180, 395:2048, page 390x794)', async ({
     page,
   }) => {
-    await seed(page);
-    await page.setViewportSize({ width: 390, height: 844 });
+    await pinClock(page);
+    await seedReference(page, 'Workspace Android');
+    await page.setViewportSize(VIEWPORTS.android);
     await page.goto('/');
     await settle(page);
-    const header = page.getByRole('banner', { name: 'Workspace controls' });
-    await expect(header.getByRole('link', { name: /FORGE/ })).toContainText('FORGE');
-    await expect(header.getByRole('button', { name: /^Workspace:/ })).toBeVisible();
-    const bar = page.getByTestId('bottom-navigation');
-    await expect(bar).toHaveAttribute('data-destinations', '5');
-    const items = await bar.evaluate((nav) =>
-      Array.from(nav.children).map((el) => {
-        const r = el.getBoundingClientRect();
-        const s = getComputedStyle(el);
-        return {
-          w: r.width,
-          h: r.height,
-          bg: s.backgroundColor,
-          color: s.color,
-          radius: s.borderTopLeftRadius,
-        };
-      }),
-    );
-    for (const item of items) {
-      expect(item.h, 'bottom item height').toBe(56);
-      expect(item.w, 'bottom item width').toBeCloseTo(70, 0);
-    }
-    expect(items[0].bg, 'active cell is the subtle copper tint').toBe('rgb(48, 38, 30)');
-    for (const item of items.slice(1))
-      expect(item.color, 'inactive cell is muted').toBe('rgb(158, 165, 173)');
-    await capture(page, 'chromium-android-today-390x844');
-    await compare(page, 'android', 'chromium-android-today-390x844', 390, 844);
+    const rows: Row[] = [];
+    const types: TypeRow[] = [];
+    const m = (
+      name: string,
+      loc: Parameters<typeof measure>[2],
+      e: Parameters<typeof measure>[3],
+    ) => measure(rows, name, loc, e);
 
+    const header = page.getByRole('banner', { name: 'Workspace controls' });
+    await m('header', header, { x: 0, y: 0, w: 390, h: 59 });
+    await m('FORGE mark', header.locator('a[href="/"] > span').first(), {
+      x: 24,
+      y: 13,
+      w: 32,
+      h: 32,
+    });
+    const circle = header
+      .getByRole('button', { name: /^Workspace:/ })
+      .locator('span')
+      .first();
+    await m('workspace circle', circle, { x: 336, y: 14, w: 30, h: 30 });
+    const main = page.getByRole('main');
+    const h1 = main.getByRole('heading', { level: 1 });
+    await m('title', h1, { x: 24, y: 81 });
+    const capture = main.getByRole('form', { name: 'Quick capture' });
+    await m('capture', capture, { x: 24, y: 152, w: 342, h: 48 });
+    await m('capture plus', capture.locator('svg').first(), { x: 40, y: 167, w: 18, h: 18 });
+    const sections = main.locator('[data-section]');
+    await m('section 1', sections.nth(0), { x: 24, y: 216, w: 342, h: 152 });
+    await m('section 2', sections.nth(1), { x: 24, y: 384, w: 342, h: 169 });
+    const rowsLoc = main.locator('[data-section] li');
+    for (const [i, y] of [242, 306, 427, 491].entries()) {
+      await m(`row ${i + 1}`, rowsLoc.nth(i), { x: 24, y, w: 342, h: 62 });
+      await m(
+        `row ${i + 1} touch target`,
+        rowsLoc.nth(i).locator('input[type="checkbox"]').first(),
+        { x: 24, y: y + 9, w: 44, h: 44 },
+      );
+      await m(
+        `row ${i + 1} circle`,
+        rowsLoc.nth(i).locator('input[type="checkbox"] + span').first(),
+        { x: 36, y: y + 21, w: 20, h: 20 },
+      );
+      await m(`row ${i + 1} title`, rowsLoc.nth(i).getByRole('link'), { x: 80 });
+    }
+    await m('progress', main.getByTestId('daily-progress'), { x: 24, y: 569, w: 342, h: 37 });
+    const fab = page.getByRole('button', { name: 'New task' });
+    await m('FAB', fab, { x: 318, y: 661, w: 48, h: 48 });
+    await m('FAB plus', fab.locator('svg'), { x: 331, y: 674, w: 22, h: 22 });
+    const bar = page.getByTestId('bottom-navigation');
+    await m('bottom bar', bar, { x: 0, y: 723, w: 390, h: 71 });
+    const cells = bar.getByRole('link');
+    for (const [i, name] of ['Today', 'Inbox', 'Upcoming', 'Projects', 'More'].entries()) {
+      await m(`bar ${name}`, cells.nth(i), { x: 20 + 70 * i, y: 731, w: 70, h: 56 });
+      await m(`bar ${name} icon`, cells.nth(i).locator('svg').first(), {
+        x: 45 + 70 * i,
+        y: 740,
+        w: 20,
+        h: 20,
+      });
+    }
+    await typography(types, 'title', h1, 28, 600);
+    await typography(types, 'task title', rowsLoc.first().getByRole('link'), 14, 500);
+    await typography(types, 'bar label', cells.nth(1), 10, 500);
+    await typography(types, 'progress text', main.getByTestId('daily-progress'), 11, 400);
+    const fonts = await loadedFonts(page);
+    await shoot(page, 'android-today');
+    await compare(page, 'android', 'android-today');
+    writeReport(
+      'measurements-android-today',
+      'Android Today (390:180) measured against the frame',
+      rows,
+      types,
+      `Fonts loaded (document.fonts): ${fonts.faces.join('; ')}\n`,
+    );
+    expect(
+      rows.filter((r) => !r.ok),
+      JSON.stringify(
+        rows.filter((r) => !r.ok),
+        null,
+        1,
+      ),
+    ).toEqual([]);
+    expect(
+      types.filter((t) => !t.ok),
+      JSON.stringify(
+        types.filter((t) => !t.ok),
+        null,
+        1,
+      ),
+    ).toEqual([]);
+
+    // More (395:2048).
     await bar.getByRole('link', { name: 'More' }).click();
     const more = page.getByTestId('more-view');
     await expect(more).toBeVisible();
     await settle(page);
-    const row = more.getByRole('link', { name: /^Review/ });
+    const mrows: Row[] = [];
+    const mtypes: TypeRow[] = [];
+    const mm = (
+      name: string,
+      loc: Parameters<typeof measure>[2],
+      e: Parameters<typeof measure>[3],
+    ) => measure(mrows, name, loc, e);
+    await mm('title', more.getByRole('heading', { level: 1 }), { x: 24, y: 79 });
+    await mm('WORKSPACE label', more.getByRole('heading', { name: 'Workspace' }), {
+      x: 24,
+      y: 146,
+      w: 342,
+      h: 24,
+    });
+    const items = more.locator('ul > li');
+    for (const [i, y] of [182, 247, 312].entries()) {
+      await mm(`row ${i + 1}`, items.nth(i), { x: 24, y, w: 342, h: 53 });
+    }
+    for (const i of [0, 2]) {
+      await mm(`row ${i + 1} chevron`, items.nth(i).locator('svg'), {
+        x: 350,
+        y: [182, 247, 312][i] + 18.5,
+        w: 16,
+        h: 16,
+      });
+    }
+    await mm('STORAGE label', more.getByRole('heading', { name: 'Storage' }), {
+      x: 24,
+      y: 390,
+      w: 342,
+      h: 24,
+    });
+    await mm('provider row', more.getByTestId('more-storage'), { x: 24, y: 426, w: 342, h: 40 });
+    await mm('provider icon', more.getByTestId('more-storage').locator('svg'), {
+      x: 24,
+      y: 437,
+      w: 18,
+      h: 18,
+    });
+    await mm('tag', more.getByTestId('more-storage').locator('span[class*=tag]'), {
+      y: 434,
+      h: 24,
+    });
+    await typography(mtypes, 'title', more.getByRole('heading', { level: 1 }), 28, 600);
+    await typography(mtypes, 'row title', items.first().locator('[class*=title]'), 13, 500);
+    await typography(mtypes, 'row detail', items.first().locator('[class*=secondary]'), 11, 400);
+    await typography(mtypes, 'provider', more.getByTestId('more-storage'), 13, 500);
+    await shoot(page, 'android-more');
+    await compare(page, 'more', 'android-more');
+    writeReport(
+      'measurements-android-more',
+      'Android More (395:2048) measured against the frame',
+      mrows,
+      mtypes,
+    );
     expect(
-      await row.evaluate((el) => el.closest('li')!.getBoundingClientRect().height),
-    ).toBeLessThanOrEqual(66);
-    await capture(page, 'chromium-android-more-390x844');
-    await compare(page, 'more', 'chromium-android-more-390x844', 390, 844);
+      mrows.filter((r) => !r.ok),
+      JSON.stringify(
+        mrows.filter((r) => !r.ok),
+        null,
+        1,
+      ),
+    ).toEqual([]);
+    expect(
+      mtypes.filter((t) => !t.ok),
+      JSON.stringify(
+        mtypes.filter((t) => !t.ok),
+        null,
+        1,
+      ),
+    ).toEqual([]);
   });
 
-  test('FID-A11Y reduced navigation at 320 px with enlarged text, Light and High contrast', async ({
+  test('FID-THEMES Dark, Light and High contrast: effective theme and real contrast', async ({
     page,
   }) => {
-    await seed(page);
-    await page.setViewportSize({ width: 320, height: 740 });
-    await page.goto('/');
-    await settle(page);
-    await page.evaluate(() => {
-      const els = Array.from(document.querySelectorAll<HTMLElement>('body *'));
-      const sizes = els.map((el) => parseFloat(getComputedStyle(el).fontSize));
-      els.forEach((el, i) => el.style.setProperty('font-size', `${sizes[i] * 2}px`, 'important'));
-      window.dispatchEvent(new Event('resize'));
-    });
-    const bar = page.getByTestId('bottom-navigation');
-    await expect(bar).toHaveAttribute('data-destinations', '3');
-    await capture(page, 'chromium-android-320-text-2x-three-destinations');
-
-    // Themes are selected through the real mechanism (Settings > Theme), then verified by the
-    // effective theme attribute and the computed colours before anything is captured.
-    await page.setViewportSize({ width: 1120, height: 716 });
+    await pinClock(page);
+    await seedReference(page, 'Workspace Themes');
+    await page.setViewportSize(VIEWPORTS.windows);
     await page.goto('/settings');
     await settle(page);
     const luminance = (rgb: string) => {
@@ -248,50 +419,86 @@ test.describe('design fidelity @fidelity', () => {
         const shell = document.querySelector<HTMLElement>('[data-testid="application-shell"]')!;
         const sidebar = document.querySelector<HTMLElement>('[data-testid="app-sidebar"]')!;
         return {
-          theme: shell.dataset.theme,
+          v1Theme: shell.dataset.theme,
           cfMode: document.documentElement.dataset.cfThemeMode,
           v2Surface: getComputedStyle(shell).getPropertyValue('--cf-v2-surface').trim(),
-          v2OnSurface: getComputedStyle(shell).getPropertyValue('--cf-v2-on-surface').trim(),
-          shellBg: getComputedStyle(shell).backgroundColor,
           sidebarBg: getComputedStyle(sidebar).backgroundColor,
-          text: getComputedStyle(sidebar).color,
+          sidebarText: getComputedStyle(sidebar).color,
         };
       });
-    const registry: Record<string, unknown> = {};
-    for (const mode of ['light', 'high-contrast', 'dark'] as const) {
-      await page.getByRole('combobox', { name: 'Theme' }).selectOption(mode);
-      const state = await effective();
-      registry[mode] = state;
-      // V1 tokens follow the dark family in high contrast; the V2 engine carries the real mode.
-      expect(state.cfMode, `${mode}: effective CoreFoundry mode`).toBe(mode);
-      expect(state.theme, `${mode}: effective V1 theme`).toBe(mode === 'light' ? 'light' : 'dark');
-      expect(state.v2Surface, `${mode}: V2 surface role resolved`).not.toBe('');
-      if (mode === 'light') {
-        expect(luminance(state.sidebarBg), 'light sidebar is light').toBeGreaterThan(0.8);
-        expect(luminance(state.text), 'light text is dark').toBeLessThan(0.3);
-      } else {
-        expect(luminance(state.sidebarBg), `${mode} sidebar is dark`).toBeLessThan(0.15);
-      }
-      // Client-side navigation keeps the selected theme; the test never reloads over it.
-      await page
-        .getByTestId('app-sidebar')
-        .getByRole('link', { name: /^Today/ })
-        .click();
-      await settle(page);
-      expect((await effective()).cfMode).toBe(mode);
-      await capture(page, `chromium-windows-today-${mode}`);
-      await page.setViewportSize({ width: 390, height: 844 });
-      await settle(page);
-      await capture(page, `chromium-android-today-${mode}`);
-      await page.getByTestId('bottom-navigation').getByRole('link', { name: 'More' }).click();
-      await settle(page);
-      await capture(page, `chromium-android-more-${mode}`);
-      await page.setViewportSize({ width: 1120, height: 716 });
+    const lines = [
+      '# Theme evidence: effective mode and contrast of the slice',
+      '',
+      'Themes are chosen in Settings (the real mechanism); the effective CoreFoundry mode and computed colours are read before each capture. Text must reach 4.5:1 (Dark, Light) and 7:1 (High contrast); High contrast control outlines must reach 3:1. Dark and Light outlines follow the frame #30363d border token and are listed, not asserted (see the register).',
+      '',
+    ];
+    const failures: string[] = [];
+    for (const mode of ['dark', 'light', 'high-contrast'] as const) {
+      await page.setViewportSize(VIEWPORTS.windows);
       await page.goto('/settings');
       await settle(page);
+      await page.getByRole('combobox', { name: 'Theme' }).selectOption(mode);
+      const state = await effective();
+      expect(state.cfMode, `${mode}: effective CoreFoundry mode`).toBe(mode);
+      expect(state.v1Theme).toBe(mode === 'light' ? 'light' : 'dark');
+      if (mode === 'light') expect(luminance(state.sidebarBg)).toBeGreaterThan(0.8);
+      if (mode === 'high-contrast') expect(state.v2Surface).toBe('#000000');
+      lines.push(`## ${mode}`, '', `Effective: ${JSON.stringify(state)}`, '');
+      const views: Array<[string, () => Promise<void>]> = [
+        [
+          'windows-today',
+          async () => {
+            await page
+              .getByTestId('app-sidebar')
+              .getByRole('link', { name: /^Today/ })
+              .click();
+          },
+        ],
+        [
+          'android-today',
+          async () => {
+            await page.setViewportSize(VIEWPORTS.android);
+          },
+        ],
+        [
+          'android-more',
+          async () => {
+            await page.getByTestId('bottom-navigation').getByRole('link', { name: 'More' }).click();
+            await expect(page.getByTestId('more-view')).toBeVisible();
+          },
+        ],
+      ];
+      for (const [view, go] of views) {
+        await go();
+        await settle(page);
+        // Let colour transitions finish so the audit never samples a mid-blend state.
+        await page.waitForTimeout(400);
+        expect((await effective()).cfMode).toBe(mode);
+        await shoot(page, `${view}-${mode}`);
+        const rows = await contrastAudit(page, '[data-testid="application-shell"]');
+        const textMin = mode === 'high-contrast' ? 7 : 4.5;
+        const bad = rows.filter((r) =>
+          r.element === 'outline' ? mode === 'high-contrast' && r.ratio < 3 : r.ratio < textMin,
+        );
+        const outlines = rows
+          .filter((r) => r.element === 'outline')
+          .map((r) => `${r.text} ${r.ratio}:1`);
+        lines.push(
+          `### ${view}`,
+          '',
+          `Text elements audited: ${rows.filter((r) => r.element !== 'outline').length}; lowest text ratio ${Math.min(...rows.filter((r) => r.element !== 'outline').map((r) => r.ratio))}:1. Outlines: ${outlines.join('; ') || 'none'}.`,
+          '',
+        );
+        for (const r of bad)
+          failures.push(
+            `${mode} ${view}: ${r.element} "${r.text}" ${r.fg} on ${r.bg} = ${r.ratio}:1`,
+          );
+      }
     }
-    test
-      .info()
-      .annotations.push({ type: 'effective-themes', description: JSON.stringify(registry) });
+    if (EVIDENCE_DIR) {
+      mkdirSync(EVIDENCE_DIR, { recursive: true });
+      writeFileSync(join(EVIDENCE_DIR, 'themes-contrast.md'), lines.join('\n'));
+    }
+    expect(failures, failures.join('\n')).toEqual([]);
   });
 });

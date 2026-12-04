@@ -13,7 +13,6 @@
   overflow-x: hidden;
   overflow-y: auto;
   background: var(--forge-surface-sidebar);
-  border-inline-end: 1px solid var(--forge-border);
 }
 .header {
   display: flex;
@@ -82,11 +81,11 @@
 }
 .sectionTitle {
   margin: 0;
-  padding: 0 10px;
+  padding: 0;
   color: var(--forge-text-muted);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  line-height: normal;
   text-transform: uppercase;
 }
 .sectionRow {
@@ -98,6 +97,7 @@
 .sectionRow .sectionButton {
   width: 22px;
   height: 22px;
+  margin-inline-end: -4px;
 }
 .item {
   min-width: 0;
@@ -124,7 +124,7 @@
 .sidebar .item[aria-disabled='true'] {
   color: var(--forge-text-muted);
 }
-.projectItem {
+.sidebar .projectItem {
   --cf-v2-navigation-item-height-horizontal: 32px;
   --cf-v2-navigation-item-gap: 10px;
   --cf-v2-navigation-item-icon-size: 14px;
@@ -134,6 +134,10 @@
   color: var(--forge-text-muted);
   font-size: 11px;
   font-weight: 400;
+}
+:global([data-theme='light']) .sidebar .item[data-active] .count {
+  /* On the light selected tint the muted count is 3.9:1; it follows the item colour there. Dark keeps the frame's muted count. */
+  color: inherit;
 }
 .empty,
 .error {

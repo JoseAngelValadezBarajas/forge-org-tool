@@ -38,7 +38,8 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
     const paletteBox = await openPalette.boundingBox();
     expect(workspaceBox).not.toBeNull();
     expect(paletteBox).not.toBeNull();
-    expect(workspaceBox!.x + workspaceBox!.width).toBeLessThanOrEqual(paletteBox!.x);
+    // Figma 390:180: the brand, then Search, then the workspace circle at the trailing edge.
+    expect(paletteBox!.x + paletteBox!.width).toBeLessThanOrEqual(workspaceBox!.x);
   }
   await openPalette.focus();
   await page.keyboard.press('Enter');

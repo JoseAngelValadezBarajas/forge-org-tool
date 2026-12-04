@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { AlertV2, TooltipV2 } from '@corefoundry-labs/forge-ui';
-import { Folder, PanelLeft, PanelRight, Plus, Settings } from '@corefoundry-labs/forge-icons';
+import { PanelLeft, PanelRight } from '@corefoundry-labs/forge-icons';
+import { FigmaIcon } from '../../../../design/figmaIcons';
 import { useTodayCounts } from '../../../../features/today';
 import { DESTINATIONS, SIDEBAR_DESTINATIONS, type DestinationId } from '../../destinations';
 import { destinationIcons } from '../../destinationIcons';
@@ -36,6 +37,7 @@ export function AppSidebar({ shell }: { shell: ApplicationShell }) {
         id="app-sidebar"
         className={styles.sidebar}
         data-testid="app-sidebar"
+        data-hc-bridge=""
         data-collapsed={String(sidebarCollapsed)}
         data-node-id="390:30"
       >
@@ -113,7 +115,7 @@ export function AppSidebar({ shell }: { shell: ApplicationShell }) {
                   aria-label="New project"
                   onClick={() => go('/overview?new=project')}
                 >
-                  <Plus aria-hidden="true" size={14} />
+                  <FigmaIcon name="Plus" size={14} />
                 </button>
               </div>
               {projectWorkspaceId !== navigationWorkspaceId ? (
@@ -126,7 +128,7 @@ export function AppSidebar({ shell }: { shell: ApplicationShell }) {
                     key={project.id}
                     to={`/projects/${navigationWorkspaceId}/${project.id}`}
                     label={project.name}
-                    icon={<Folder aria-hidden="true" size={14} />}
+                    icon={<FigmaIcon name="Folder" size={14} />}
                     active={context?.projectId === project.id}
                     title={project.name}
                     className={`${styles.item} ${styles.projectItem}`}
@@ -140,7 +142,7 @@ export function AppSidebar({ shell }: { shell: ApplicationShell }) {
           <NavigationItem
             to={settingsPath}
             label="Settings"
-            icon={<Settings aria-hidden="true" size={16} />}
+            icon={<FigmaIcon name="Settings" size={16} />}
             active={activeDest === 'settings'}
             className={styles.item}
           />

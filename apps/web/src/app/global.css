@@ -23,6 +23,22 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+/* High contrast is a CoreFoundry V2 mode: only the V2 roles change. The compositions of the Forge 0.2.0
+   slice (marked data-hc-bridge) were drawn with V1 tokens, so in high contrast they read the V2 roles
+   instead of keeping the dark Forge surfaces. Other pages are untouched. */
+[data-cf-mode='high-contrast'] [data-hc-bridge] {
+  --forge-bg: var(--cf-v2-surface);
+  --forge-surface-sidebar: var(--cf-v2-surface);
+  --forge-surface-raised: var(--cf-v2-surface-container);
+  --forge-surface-hover: var(--cf-v2-surface-container);
+  --forge-text: var(--cf-v2-on-surface);
+  --forge-text-muted: var(--cf-v2-on-surface-variant);
+  --forge-text-subtle: var(--cf-v2-on-surface-variant);
+  --forge-border: var(--cf-v2-outline);
+  --forge-border-subtle: var(--cf-v2-outline);
+  --forge-accent: var(--cf-v2-action-primary);
+}
+
 /* CardV2 wraps its children in a body element. Cards that act as flex/grid containers
    (data-layout="flow") flatten it so their children keep participating in the layout. */
 [data-layout='flow'] > div {

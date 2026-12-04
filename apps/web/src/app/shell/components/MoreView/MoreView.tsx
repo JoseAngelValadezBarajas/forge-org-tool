@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ListItemV2 } from '@corefoundry-labs/forge-ui';
-import { Folder } from '@corefoundry-labs/forge-icons';
+import { FigmaIcon } from '../../../../design/figmaIcons';
 import { useTodayCounts } from '../../../../features/today';
 import { DESTINATIONS, moreDestinations, type DestinationId } from '../../destinations';
 import styles from './MoreView.module.css';
@@ -47,8 +47,13 @@ export function MoreView({
   };
 
   return (
-    <section className={styles.more} aria-labelledby="more-title" data-testid="more-view">
-      <div>
+    <section
+      className={styles.more}
+      aria-labelledby="more-title"
+      data-testid="more-view"
+      data-hc-bridge=""
+    >
+      <div className={styles.heading}>
         <h1 id="more-title" className={styles.title}>
           More
         </h1>
@@ -70,6 +75,14 @@ export function MoreView({
                 control={destination.path ? Link : undefined}
                 controlProps={destination.path ? { to: destination.path } : undefined}
                 disabled={!destination.path}
+                chevron={false}
+                end={
+                  destination.path ? (
+                    <span className={styles.chevron}>
+                      <FigmaIcon name="ChevronRight" size={16} />
+                    </span>
+                  ) : undefined
+                }
               />
             );
           })}
@@ -79,6 +92,12 @@ export function MoreView({
             secondary="Theme, data and reminders"
             control={Link}
             controlProps={{ to: settingsPath }}
+            chevron={false}
+            end={
+              <span className={styles.chevron}>
+                <FigmaIcon name="ChevronRight" size={16} />
+              </span>
+            }
           />
         </ul>
       </section>
@@ -87,7 +106,7 @@ export function MoreView({
           Storage
         </h2>
         <Link to="/settings/storage" className={styles.provider} data-testid="more-storage">
-          <Folder aria-hidden="true" size={18} />
+          <FigmaIcon name="Folder" size={18} />
           <span className={styles.providerName}>{storageLabel}</span>
           <span className={styles.tag} data-kind={storageKind}>
             {storageKind === 'cloud' ? 'Cloud' : 'Local'}

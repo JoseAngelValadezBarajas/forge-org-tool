@@ -73,7 +73,7 @@
   gap: 10px;
   box-sizing: border-box;
   height: 46px;
-  padding: 0 8px 0 15px;
+  padding: 0 15px;
   border: 1px solid var(--forge-border);
   border-radius: 12px;
   background: transparent;
@@ -115,6 +115,9 @@
   background: transparent;
   color: var(--forge-text-muted);
   font-size: 16px;
+  line-height: normal;
+  /* The glyph keeps the frame's 15 px inset; the 44 px touch target extends past it. */
+  margin-inline-end: -14px;
   cursor: pointer;
 }
 .captureSubmit:not(:disabled) {
@@ -162,7 +165,7 @@
   color: var(--forge-text-muted);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  line-height: normal;
   text-transform: uppercase;
 }
 .section[data-section='overdue'] .sectionHeading h2 > :first-child {
@@ -191,6 +194,7 @@
 .list {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -212,8 +216,11 @@
   width: 44px;
   height: 44px;
   margin: -12px;
-  /* Figma draws an outline-only circle; the package paints the box with surface-container. */
+  /* Figma 390:3: a 20 px outline-only circle, 1.3 px muted stroke. The package paints the box with
+     surface-container and a 2 px outline, so those roles are set for the row only. */
   --cf-v2-surface-container: transparent;
+  --cf-v2-checkbox-border-width: 1.3px;
+  --cf-v2-outline: var(--forge-text-muted);
 }
 .info {
   display: flex;
@@ -250,7 +257,7 @@
   flex: none;
   width: 44px;
   height: 44px;
-  margin-inline-end: -10px;
+  margin-inline-end: -12px;
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -258,6 +265,7 @@
   color: var(--forge-text-muted);
   font-size: 19px;
   font-weight: 500;
+  line-height: normal;
   cursor: pointer;
 }
 .actionsTrigger:hover,
@@ -267,6 +275,7 @@
 }
 
 .progress {
+  box-sizing: content-box;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -303,28 +312,32 @@
   .capture {
     height: 48px;
   }
+  /* Figma 390:8: a 44 px completion target (circle at x=36), 12 px gap, title at x=80. The
+     desktop geometry (20 px control at x=2) is not reused here. */
   .row {
     gap: 12px;
     min-height: 62px;
     padding: 0;
   }
   .check {
-    width: 44px;
-    height: 44px;
-    margin-inline: -12px;
+    margin: 0;
   }
   .actionsTrigger {
-    margin-inline-end: -12px;
+    margin-inline-end: -14px;
     font-size: 18px;
   }
+  .section + .section {
+    padding-top: 16px;
+  }
   .progress {
+    padding-top: 16px;
     font-size: 11px;
     min-height: 20px;
   }
   .fab {
     position: fixed;
     inset-inline-end: 24px;
-    inset-block-end: calc(70px + 14px + env(safe-area-inset-bottom, 0px));
+    inset-block-end: calc(71px + 14px + env(safe-area-inset-bottom, 0px));
     z-index: 4;
     display: inline-grid;
     place-items: center;
