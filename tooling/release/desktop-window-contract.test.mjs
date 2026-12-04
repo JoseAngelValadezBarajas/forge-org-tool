@@ -261,7 +261,7 @@ test('installed acceptance follows the Today landing state and verifies capture 
 
   assert.match(
     smoke,
-    /Set-ForgeElementValue \$root \(\[System\.Windows\.Automation\.ControlType\]::Edit\) 'Capture a task' "\$taskName tomorrow"[\s\S]*?ControlType\]::Button\) 'Add task'[\s\S]*?ControlType\]::Text\) \$taskName[\s\S]*?Assert-ForgeSqliteRecord \$databasePath 'features' \$taskName/,
+    /Set-ForgeElementValue \$root \(\[System\.Windows\.Automation\.ControlType\]::Edit\) 'Capture a task' "\$taskName tomorrow"[\s\S]*?ControlType\]::Button\) 'Add task'[\s\S]*?ControlType\]::Hyperlink\) \$taskName[\s\S]*?Assert-ForgeSqliteRecord \$databasePath 'features' \$taskName/,
     'a task captured on Today is verified in SQLite',
   );
   assert.doesNotMatch(

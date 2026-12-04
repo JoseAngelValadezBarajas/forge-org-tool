@@ -637,7 +637,7 @@ try {
   $taskName = "Installed task smoke $([guid]::NewGuid().ToString('N').Substring(0, 10))"
   Set-ForgeElementValue $root ([System.Windows.Automation.ControlType]::Edit) 'Capture a task' "$taskName tomorrow"
   Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Button) 'Add task'
-  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Text) $taskName
+  $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $taskName
   Assert-ForgeSqliteRecord $databasePath 'features' $taskName
 
   # Exercise a real Bug attachment through the installed React UI and local sidecar.
