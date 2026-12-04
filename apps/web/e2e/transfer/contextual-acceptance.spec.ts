@@ -121,6 +121,7 @@ test('PA-TRN-003 contextual Epic, Work Item and Task transfer uses product UI de
   if (test.info().project.name === 'chromium-mobile') {
     await page.getByRole('button', { name: 'Previous column' }).click();
     await page.getByRole('link', { name: `Imported Story ${suffix}` }).click();
+    await page.getByText(/^Más detalles/).click();
     await page.getByRole('link', { name: /Export Work Items/ }).click();
   } else {
     await page.getByText('Epic actions', { exact: true }).click();
@@ -192,7 +193,8 @@ test('PA-TRN-003 contextual Epic, Work Item and Task transfer uses product UI de
     (item: { title: string }) => item.title === `Scoped Story ${suffix}`,
   );
   await page.goto(`/planning/${workspaceData.id}/${projectData.id}/features/${importedStory.id}`);
-  await expect(page.getByRole('heading', { name: 'Work item detail' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Work item', level: 1 })).toBeVisible();
+  await page.getByText(/^Más detalles/).click();
   await page.getByRole('link', { name: 'Import / export Tasks' }).click();
   const taskDocument = {
     schema_version: 'forge-project-transfer-v2',

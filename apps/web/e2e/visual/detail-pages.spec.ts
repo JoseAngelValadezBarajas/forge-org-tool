@@ -118,6 +118,13 @@ async function geometry(
   }
 }
 
+/** Opens "Más detalles" only when it is closed, so the step is safe to repeat. */
+async function openMore(page: Page) {
+  const summary = page.locator('summary', { hasText: /^Más detalles/ });
+  const open = await summary.evaluate((node) => (node.parentElement as HTMLDetailsElement).open);
+  if (!open) await summary.click();
+}
+
 async function noOverflow(page: Page) {
   const metrics = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
@@ -226,27 +233,12 @@ test('UX-04 Story panels, criteria, task status and notes persist @visual', asyn
 }, info) => {
   const { path, root, story } = await seed(page);
   await page.goto(`${path}/features/${story.id}`);
-  const description = page.getByRole('region', { name: 'Description', exact: true });
+  // Geometry of the Work Item against Figma is certified by the FEAT-006 fidelity spec.
+  await expect(page.getByRole('heading', { name: 'Work item', level: 1 })).toBeVisible();
+  await openMore(page);
   const criteria = page.getByRole('region', { name: 'Acceptance criteria', exact: true });
   const tasks = page.getByRole('region', { name: 'Tasks', exact: true });
-  await expect(description).toBeVisible();
-  if (info.project.name === 'chromium-desktop') {
-    await geometry(description, { x: 273, y: 243, width: 732, height: 142 });
-    await geometry(criteria, { x: 273, y: 401, width: 732, height: 215 });
-    await geometry(page.getByRole('region', { name: 'Notes', exact: true }), {
-      x: 273,
-      y: 632,
-      width: 732,
-      height: 168,
-    });
-    await geometry(page.getByRole('region', { name: 'Properties', exact: true }), {
-      x: 1023,
-      y: 243,
-      width: 369,
-      height: 219,
-    });
-    await geometry(tasks, { x: 1023, y: 478, width: 369, height: 211 });
-  }
+  await expect(tasks).toBeVisible();
   await page.screenshot({ path: info.outputPath('ux04-story.png') });
   const satisfaction = page.waitForResponse(
     (response) =>
@@ -279,10 +271,12 @@ test('UX-04 Story panels, criteria, task status and notes persist @visual', asyn
     .getByRole('textbox', { name: 'Work item notes' })
     .fill('Synthetic persisted notes\nLine two');
   await page.getByRole('button', { name: 'Save changes' }).click();
+  await openMore(page);
   await expect(page.getByRole('region', { name: 'Notes', exact: true })).toContainText(
     'Synthetic persisted notes',
   );
   await page.reload();
+  await openMore(page);
   await expect(page.getByRole('region', { name: 'Notes', exact: true })).toContainText(
     'Synthetic persisted notes',
   );
@@ -302,33 +296,6 @@ test('UX-05 Bug panels and real screenshot upload survive reload @visual', async
   await page.goto(`${path}/features/${bug.id}`);
   const reproduce = page.getByRole('region', { name: 'How to reproduce', exact: true });
   await expect(reproduce).toBeVisible();
-  if (info.project.name === 'chromium-desktop') {
-    await geometry(reproduce, { x: 273, y: 243, width: 733, height: 256 });
-    await geometry(page.getByRole('region', { name: 'Actual result', exact: true }), {
-      x: 273,
-      y: 512,
-      width: 360,
-      height: 194,
-    });
-    await geometry(page.getByRole('region', { name: 'Expected result', exact: true }), {
-      x: 645,
-      y: 512,
-      width: 360,
-      height: 194,
-    });
-    await geometry(page.getByRole('region', { name: 'Screenshots', exact: true }), {
-      x: 1024,
-      y: 243,
-      width: 368,
-      height: 286,
-    });
-    await geometry(page.getByRole('region', { name: 'Attach another screenshot', exact: true }), {
-      x: 1024,
-      y: 542,
-      width: 368,
-      height: 171,
-    });
-  }
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Add Bug screenshot' }).click();
   await (

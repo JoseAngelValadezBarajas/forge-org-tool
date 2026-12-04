@@ -204,7 +204,9 @@ test.skip('PA-PLAN-001 legacy work-item board contract', async ({ page }) => {
   await expect(featureStatus).toHaveValue('ready');
 
   await featureLink.click();
-  await expect(page.getByRole('heading', { name: 'Work item detail', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Work item', level: 1, exact: true }),
+  ).toBeVisible();
   const featureId = new URL(page.url()).pathname.split('/').at(-1)!;
   await page
     .locator('summary')
@@ -511,7 +513,9 @@ test('PA-PLAN-003 Epic detail edits and linked Feature navigation persist', asyn
   await featureDialog.getByLabel('Work Item title').fill(`Feature ${suffix}`);
   await featureDialog.getByRole('button', { name: 'Create Work Item', exact: true }).click();
   await expect(featureDialog).not.toBeVisible();
-  await expect(epicBoard.getByRole('link', { name: `Feature ${suffix}`, exact: true })).toBeVisible();
+  await expect(
+    epicBoard.getByRole('link', { name: `Feature ${suffix}`, exact: true }),
+  ).toBeVisible();
   await page.screenshot({ path: test.info().outputPath('epic-detail.png'), fullPage: true });
   await page.getByText('Epic actions', { exact: true }).click();
   await page.getByRole('button', { name: 'Edit Epic', exact: true }).click();
@@ -581,7 +585,9 @@ test('PA-PLAN-004 creates a structured Bug with a durable screenshot from the pr
   });
 
   await page.goto(`/planning/${workspace.id}/${project.id}/features/${bug.id}`);
-  await expect(page.getByRole('heading', { name: 'Work item detail', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Work item', level: 1, exact: true }),
+  ).toBeVisible();
   const png = Buffer.from(
     '89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000b49444154789c636000020000050001a5f645400000000049454e44ae426082',
     'hex',
@@ -699,4 +705,3 @@ test('PA-PLAN-005 Epics and Work Items persist across all five workflow columns'
     ).toBeVisible();
   }
 });
-
