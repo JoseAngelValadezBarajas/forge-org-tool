@@ -53,3 +53,12 @@ test('the smoke test isolates the profile and verifies paths and provider before
   assert.match(smoke, /Supabase/);
   assert.match(smoke, /did not refuse an isolated profile that points at the real Forge data/);
 });
+
+test('the smoke test proves that uninstalling keeps user data', () => {
+  const uninstall = smoke.indexOf("ArgumentList '/S' -Wait -PassThru");
+  assert.ok(uninstall > 0, 'the uninstaller is run silently');
+  const after = smoke.slice(uninstall);
+  assert.match(after, /did not remove the application executable/);
+  assert.match(after, /Uninstalling removed the user database/);
+  assert.match(after, /Uninstalling removed the Bug screenshot attachment/);
+});

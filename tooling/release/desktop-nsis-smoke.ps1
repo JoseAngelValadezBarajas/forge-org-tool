@@ -716,6 +716,32 @@ try {
   Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $epicName
   Invoke-ForgeElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $workItemName
   $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Image) "Bug screenshot: $bugAttachmentName"
+  # Uninstall removes the application and keeps the user's data (database and attachments).
+  if (-not $process.CloseMainWindow()) { throw 'The installed FORGE window did not accept a graceful close request before uninstall.' }
+  if (-not $process.WaitForExit(15000)) { throw 'The installed FORGE desktop did not exit before uninstall.' }
+  $uninstallSidecarDeadline = [DateTime]::UtcNow.AddSeconds(15)
+  do {
+    $stillRunning = @($ownedSidecarPids | Where-Object { Get-Process -Id $_ -ErrorAction SilentlyContinue })
+    if ($stillRunning.Count -eq 0) { break }
+    Start-Sleep -Milliseconds 250
+  } while ([DateTime]::UtcNow -lt $uninstallSidecarDeadline)
+  if ($stillRunning.Count -gt 0) { throw "Sidecar processes remained before uninstall: $($stillRunning -join ',')." }
+  $uninstaller = Join-Path $installRoot 'uninstall.exe'
+  if (-not (Test-Path -LiteralPath $uninstaller)) { throw 'The installer did not leave an uninstaller.' }
+  $uninstall = Start-Process -FilePath $uninstaller -ArgumentList '/S' -Wait -PassThru
+  if ($uninstall.ExitCode -ne 0) { throw "The uninstaller exited with code $($uninstall.ExitCode)." }
+  # NSIS uninstallers may hand off to a temporary copy, so wait for the files to disappear.
+  $uninstallDeadline = [DateTime]::UtcNow.AddSeconds(60)
+  while ((Test-Path -LiteralPath $installedApp.FullName) -and [DateTime]::UtcNow -lt $uninstallDeadline) {
+    Start-Sleep -Milliseconds 500
+  }
+  if (Test-Path -LiteralPath $installedApp.FullName) { throw 'The uninstaller did not remove the application executable.' }
+  if (-not (Test-Path -LiteralPath $databasePath -PathType Leaf)) { throw 'Uninstalling removed the user database.' }
+  Assert-ForgeSqliteRecord $databasePath 'features' $taskName
+  $attachmentFiles = @(Get-ChildItem -LiteralPath (Join-Path $isolatedProfile 'data') -Recurse -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -ne 'forge.db' -and $_.Extension -ne '.bak' -and $_.Extension -notin '.db-wal', '.db-shm', '.db-journal' })
+  if ($attachmentFiles.Count -eq 0) { throw 'Uninstalling removed the Bug screenshot attachment.' }
+  Write-Output 'PASS uninstall removed the application and kept the database and attachments'
   Write-Output "PASS installed UI -> authenticated API -> SQLite -> restart; workspace='$workspaceName' project='$projectName' task='$taskName' project='$createdProjectName' epic='$epicName' bug='$workItemName' attachment='$bugAttachmentName' window='$($window.Title)' $($window.Width)x$($window.Height) database='$databasePath' screenshot='$screenshotPath'"
 }
 catch {

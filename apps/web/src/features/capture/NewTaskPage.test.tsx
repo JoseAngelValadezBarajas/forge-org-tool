@@ -75,7 +75,8 @@ describe('New task', () => {
   it('shows the fields of the frame and starts on the title', async () => {
     renderForm();
     const title = await screen.findByRole('textbox', { name: /^Title/ });
-    expect(title).toHaveFocus();
+    // Focus is set by an effect once the form has loaded, so it can land just after the field appears.
+    await waitFor(() => expect(title).toHaveFocus());
     expect(screen.getByRole('textbox', { name: 'Notes (optional)' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Project' })).toHaveValue('');
     expect(screen.getByRole('combobox', { name: 'Date' })).toHaveValue('none');
