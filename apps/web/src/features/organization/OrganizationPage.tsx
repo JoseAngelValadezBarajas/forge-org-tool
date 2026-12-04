@@ -72,7 +72,11 @@ export function OrganizationPage() {
         <p>De una tarea a un proyecto completo.</p>
       </header>
       {error && <AlertV2 tone="error">{error}</AlertV2>}
-      {selectedWorkspace.archived_at && <AlertV2 tone="info">This Workspace is archived. Restore it in settings to create projects.</AlertV2>}
+      {selectedWorkspace.archived_at && (
+        <AlertV2 tone="info">
+          This Workspace is archived. Restore it in settings to create projects.
+        </AlertV2>
+      )}
       <div className={styles.toolbar} role="group" aria-label="Project list controls">
         <details className={styles.filters}>
           <summary aria-label="Project filters">
@@ -155,10 +159,21 @@ export function OrganizationPage() {
       </section>
       {visibleProjects.length === 0 && (
         <div>
-          <p>{search.trim() ? 'No projects match this search and archive filter.' : showArchived ? 'No archived projects.' : 'No active projects.'}</p>
-          {!showArchived && !search.trim() && !selectedWorkspace.archived_at && activeProjects === 0 && (
-            <ButtonV2 variant="secondary" onClick={() => setProjectDialogOpen(true)}>Create your first project</ButtonV2>
-          )}
+          <p>
+            {search.trim()
+              ? 'No projects match this search and archive filter.'
+              : showArchived
+                ? 'No archived projects.'
+                : 'No active projects.'}
+          </p>
+          {!showArchived &&
+            !search.trim() &&
+            !selectedWorkspace.archived_at &&
+            activeProjects === 0 && (
+              <ButtonV2 variant="secondary" onClick={() => setProjectDialogOpen(true)}>
+                Create your first project
+              </ButtonV2>
+            )}
         </div>
       )}
       {!showArchived && visibleProjects.length > 0 && (

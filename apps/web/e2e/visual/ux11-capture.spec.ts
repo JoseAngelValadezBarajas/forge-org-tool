@@ -236,8 +236,12 @@ test('captures the ten UX 1.1 targets at desktop and mobile viewports', async ({
     throw new Error('Set FORGE_UX11_CAPTURE_DIR to the intended synthetic evidence directory.');
   const output = resolve(evidenceDirectory);
   mkdirSync(output, { recursive: true });
-  const workspaceName = info.project.name === 'chromium-mobile' ? 'Personal UX 1.1 mobile' : 'Personal UX 1.1 desktop';
-  const { workspace, project, root, epic, story, bug } = await seedSyntheticProject(page, workspaceName);
+  const workspaceName =
+    info.project.name === 'chromium-mobile' ? 'Personal UX 1.1 mobile' : 'Personal UX 1.1 desktop';
+  const { workspace, project, root, epic, story, bug } = await seedSyntheticProject(
+    page,
+    workspaceName,
+  );
   const projectBoardPath = `/planning/${workspace.id}/${project.id}`;
   const epicBoardPath = `${projectBoardPath}/epics/${epic.id}`;
   const storyDetailPath = `${projectBoardPath}/features/${story.id}`;

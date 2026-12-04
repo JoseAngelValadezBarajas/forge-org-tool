@@ -58,11 +58,11 @@ the author of the change.
 
 ## Product Owner approvals recorded
 
-| Scope                                                                   | Approval                                                                                     |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| App Shell, Today, More, Inbox, New task, Upcoming (FEAT-003B, FEAT-004) | Approved by the Product Owner on the evidence recorded through `b9158f8`.                    |
-| FEAT-005 Projects, Project Overview and Board                           | Approved visually by the Product Owner on the evidence of `47e60d7` (PR #50). Recorded here. |
-| FEAT-006 Work item and Review, FEAT-007 Insights and Settings           | **Pending.** The author declares `READY_FOR_REVIEW` only; approval is the Product Owner's.   |
+| Scope                                                                                                       | Approval                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App Shell, Today, More, Inbox, New task, Upcoming (FEAT-003B, FEAT-004)                                     | Approved by the Product Owner on the evidence recorded through `b9158f8`.                                                                                                     |
+| FEAT-005 Projects, Project Overview and Board                                                               | Approved visually by the Product Owner on the evidence of `47e60d7` (PR #50). Recorded here.                                                                                  |
+| FEAT-006 Work item and Review, FEAT-007 Insights and Settings, and the acceptance criterion mark correction | Approved by the Product Owner on the evidence of `a363844` (PR #50). FEAT-001 to FEAT-007 are visually approved and the visual and functional scope of Forge 0.2.0 is frozen. |
 
 ## How to run
 

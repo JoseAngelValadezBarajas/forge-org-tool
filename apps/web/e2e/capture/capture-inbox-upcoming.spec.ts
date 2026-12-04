@@ -16,13 +16,10 @@ test('PA-CAPTURE-001 capture, organize, schedule and complete across Inbox, Toda
   const workspace = await createWorkspace(page, `Capture ${suffix}`);
   const inbox = await createProject(page, workspace.id, 'Inbox');
   const atlas = await createProject(page, workspace.id, `Atlas ${suffix}`);
-  await page.addInitScript(
-    (id) => {
-      localStorage.setItem('forge-active-workspace', id);
-      localStorage.setItem('forge-theme', 'dark');
-    },
-    workspace.id,
-  );
+  await page.addInitScript((id) => {
+    localStorage.setItem('forge-active-workspace', id);
+    localStorage.setItem('forge-theme', 'dark');
+  }, workspace.id);
   await page.setViewportSize({ width: 1120, height: 715 });
 
   // New task: a title only, saved in the Inbox, with feedback.
@@ -74,7 +71,9 @@ test('PA-CAPTURE-001 capture, organize, schedule and complete across Inbox, Toda
   await expect(agenda.getByText('Call the bank')).toHaveCount(0);
   await page.reload();
   await settle(page);
-  await expect(page.getByRole('region', { name: /Upcoming days/ }).getByText('Call the bank')).toHaveCount(0);
+  await expect(
+    page.getByRole('region', { name: /Upcoming days/ }).getByText('Call the bank'),
+  ).toHaveCount(0);
   void FIXED_DAY;
 
   // Phone: the same three screens in the bottom-bar shell.
@@ -86,7 +85,9 @@ test('PA-CAPTURE-001 capture, organize, schedule and complete across Inbox, Toda
   ] as const) {
     await page.goto(path);
     await settle(page);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
     await capture(page, name);
   }
 });
