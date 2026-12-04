@@ -15,6 +15,7 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
   // Appearance lives in Settings on every form factor (the header is context and search only).
   await page.goto('/settings');
   const appearance = page.getByRole('combobox', { name: 'Theme' });
+  await page.getByText('Apariencia', { exact: true }).first().click();
   await expect(appearance).toHaveCount(1);
   for (const theme of ['dark', 'light', 'system']) {
     await appearance.selectOption(theme);
@@ -25,6 +26,7 @@ test('PA-A11Y-01 shell themes, keyboard command navigation, focus restoration an
   }
   await appearance.selectOption('light');
   await page.reload();
+  await page.getByText('Apariencia', { exact: true }).first().click();
   await expect(appearance).toHaveValue('light');
   await page.goto(`/planning/${workspace.id}/${project.id}`);
 

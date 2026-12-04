@@ -7,6 +7,7 @@ import {
   activeBottomDestination,
   activeDestination,
   fitsFiveDestinations,
+  legacyViewRoute,
   moreDestinations,
 } from './destinations';
 
@@ -19,6 +20,9 @@ describe('activeDestination', () => {
     ['/inbox/new', '', 'inbox'],
     ['/', '?view=upcoming', 'upcoming'],
     ['/', '?view=verify', 'review'],
+    ['/review', '', 'review'],
+    ['/insights', '', 'insights'],
+    ['/settings', '', 'settings'],
     ['/overview', '', 'projects'],
     ['/projects/w/p', '', 'projects'],
     ['/planning/w/p/epics/e', '', 'projects'],
@@ -32,9 +36,11 @@ describe('activeDestination', () => {
 });
 
 describe('destinations', () => {
-  it('opens only paths that exist, and marks Insights as pending', () => {
-    expect(DESTINATIONS.insights.path).toBeUndefined();
-    for (const id of [...BOTTOM_DESTINATIONS, 'review'] as const) {
+  it('opens only paths that exist', () => {
+    expect(DESTINATIONS.review.path).toBe('/review');
+    expect(DESTINATIONS.insights.path).toBe('/insights');
+    expect(legacyViewRoute('verify')).toBe('/review');
+    for (const id of [...BOTTOM_DESTINATIONS, 'review', 'insights'] as const) {
       expect(DESTINATIONS[id].path).toMatch(/^\//);
     }
   });

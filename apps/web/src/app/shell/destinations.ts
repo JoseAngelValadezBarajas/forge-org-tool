@@ -8,8 +8,9 @@
  * - Inbox      `/inbox`                  its own page: Inbox items without an Epic (`/inbox/new` is New task).
  * - Upcoming   `/upcoming`              its own page: a month calendar and the days ahead.
  * - Projects   `/overview`               the existing organization and planning entry point.
- * - Review     `/?view=verify`           Today's Verify decision view: work waiting for verification.
- * - Insights   pending                   no page, no metrics: the entry is disabled.
+ * - Review     `/review`                 its own page: work in Verify (`/?view=verify` redirects here).
+ * - Insights   `/insights`               its own page: workflow state of the active workspace.
+ * - Settings   `/settings`               preferences, data and the application.
  * - More       `/more`                   secondary navigation (compact layouts).
  */
 export type DestinationId =
@@ -42,15 +43,20 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
   review: {
     id: 'review',
     label: 'Review',
-    path: '/?view=verify',
+    path: '/review',
     note: 'Work waiting for verification.',
   },
-  insights: { id: 'insights', label: 'Insights', note: 'Not available yet.' },
+  insights: {
+    id: 'insights',
+    label: 'Insights',
+    path: '/insights',
+    note: 'Activity and bottlenecks of this workspace.',
+  },
   more: { id: 'more', label: 'More', path: '/more' },
-  settings: { id: 'settings', label: 'Settings' },
+  settings: { id: 'settings', label: 'Settings', path: '/settings' },
 };
 
-/** Sidebar order. Insights stays visible but disabled until it exists. */
+/** Sidebar order. */
 export const SIDEBAR_DESTINATIONS: DestinationId[] = [
   'today',
   'inbox',
@@ -91,6 +97,7 @@ export function moreDestinations(visible: DestinationId[]): DestinationId[] {
 const LEGACY_VIEW_ROUTES: Record<string, string> = {
   unorganized: '/inbox',
   upcoming: '/upcoming',
+  verify: '/review',
 };
 
 export function legacyViewRoute(view: string | null): string | null {
@@ -112,6 +119,8 @@ export function activeDestination(pathname: string, search = ''): DestinationId 
   if (pathname === '/more') return 'more';
   if (pathname === '/inbox' || pathname.startsWith('/inbox/')) return 'inbox';
   if (pathname === '/upcoming') return 'upcoming';
+  if (pathname === '/review') return 'review';
+  if (pathname === '/insights') return 'insights';
   if (pathname === '/overview') return 'projects';
   if (/^\/(projects|planning|transfer)(\/|$)/.test(pathname)) return 'projects';
   if (/^\/(settings|workspaces)(\/|$)/.test(pathname)) return 'settings';

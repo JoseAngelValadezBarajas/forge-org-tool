@@ -138,7 +138,7 @@ test('PA-SHELL-04 four destinations move Upcoming into More, and More reaches ev
     'href',
     '/settings/storage',
   );
-  await expect(more.getByRole('link', { name: /Insights/ })).toHaveCount(0);
+  await expect(more.getByRole('link', { name: /Insights/ })).toHaveAttribute('href', '/insights');
   await expect(bar.getByRole('link', { name: 'More' })).toHaveAttribute('aria-current', 'page');
   await evidence(page, 'phone-emulated-more-4-destinations-text-1.5x');
 
@@ -177,7 +177,7 @@ test('PA-SHELL-05 phone shell: five destinations, deep links, Inbox and Projects
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('PA-SHELL-06 desktop shell: destinations, Ctrl+K, collapse and the disabled Insights', async ({
+test('PA-SHELL-06 desktop shell: destinations, Ctrl+K, collapse and Insights', async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'chromium-desktop', 'desktop project only');
@@ -193,15 +193,13 @@ test('PA-SHELL-06 desktop shell: destinations, Ctrl+K, collapse and the disabled
   await expect(sidebar.getByRole('link', { name: project.name })).toBeVisible();
   await evidence(page, 'chromium-desktop-today-expanded');
 
-  // Insights has no page yet: it is announced as unavailable and cannot navigate.
   const insights = primary.getByRole('link', { name: /Insights/ });
-  await expect(insights).toHaveAttribute('aria-disabled', 'true');
-  await expect(insights).not.toHaveAttribute('href');
-  await insights.click({ force: true });
-  await expect(page).toHaveURL(/\/$/);
+  await insights.click();
+  await expect(page).toHaveURL(/\/insights$/);
+  await expect(insights).toHaveAttribute('aria-current', 'page');
 
   await primary.getByRole('link', { name: 'Review' }).click();
-  await expect(page).toHaveURL(/\/\?view=verify$/);
+  await expect(page).toHaveURL(/\/review$/);
   await expect(primary.getByRole('link', { name: 'Review' })).toHaveAttribute(
     'aria-current',
     'page',

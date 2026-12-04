@@ -88,14 +88,10 @@ test('PA-TODAY-004 the Blocked and Verify views show what waits and why', async 
   await expect(blocked.getByRole('link', { name: `UI ${suffix}` })).toBeVisible();
   await expect(blocked.getByText(`Blocked by API ${suffix}`)).toBeVisible();
 
-  // A view is a link: it opens directly and survives a reload.
+  // The legacy verify link lands on the Review page, which lists the same work.
   await page.goto('/?view=verify');
-  await expect(
-    page
-      .getByRole('region', { name: /Review/ })
-      .getByRole('link', { name: `Copy review ${suffix}` }),
-  ).toBeVisible();
+  await expect(page).toHaveURL(/\/review$/);
+  await expect(page.getByRole('article', { name: `Copy review ${suffix}` })).toBeVisible();
   await page.reload();
-  await views.click();
-  await expect(page.getByRole('menuitem', { name: /Review.*\(current\)/ })).toBeVisible();
+  await expect(page.getByRole('article', { name: `Copy review ${suffix}` })).toBeVisible();
 });

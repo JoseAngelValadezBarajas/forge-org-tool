@@ -13,6 +13,8 @@ import { EpicDetailPage, FeatureDetailPage, PlanningPage } from '../features/pla
 import { NewTaskPage } from '../features/capture';
 import { InboxPage } from '../features/inbox';
 import { TodayDataProvider } from '../features/today';
+import { InsightsPage } from '../features/insights';
+import { ReviewPage } from '../features/review';
 import { UpcomingPage } from '../features/upcoming';
 import { TransferPage } from '../features/transfer';
 import {
@@ -67,6 +69,7 @@ function ApplicationShell() {
     isMobileEpicBoard,
     isBoard,
     isProjectOverview,
+    isWorkItemPage,
     projectsHeader,
     activeProject,
     activeEpic,
@@ -79,7 +82,7 @@ function ApplicationShell() {
     barDestinations,
     setBarDestinations,
     settingsPath,
-    workspaceSettingsPath,
+    mobileWorkspaceId,
     pageLabel,
     projects,
     projectWorkspaceId,
@@ -183,12 +186,16 @@ function ApplicationShell() {
                   currentName={activeWorkspace?.name ?? workspaceFallbackName}
                 />
                 <span aria-hidden="true">/</span>
-                {isBoard || isProjectOverview ? (
+                {isBoard || isProjectOverview || isWorkItemPage ? (
                   <>
                     <Link to="/overview">Projects</Link>
                     <span aria-hidden="true">/</span>
                     <span aria-current="page">
-                      {isBoard ? 'Board' : (activeProject?.name ?? 'Project')}
+                      {isWorkItemPage
+                        ? 'Work item'
+                        : isBoard
+                          ? 'Board'
+                          : (activeProject?.name ?? 'Project')}
                     </span>
                   </>
                 ) : context ? (
@@ -269,6 +276,8 @@ function ApplicationShell() {
                 <Route path="/inbox" element={<InboxPage />} />
                 <Route path="/inbox/new" element={<NewTaskPage />} />
                 <Route path="/upcoming" element={<UpcomingPage />} />
+                <Route path="/review" element={<ReviewPage />} />
+                <Route path="/insights" element={<InsightsPage />} />
                 <Route path="/overview" element={<OrganizationPage />} />
                 <Route
                   path="/more"
@@ -288,10 +297,11 @@ function ApplicationShell() {
                     <SettingsView
                       theme={theme}
                       onThemeChange={setTheme}
-                      workspaceName={activeWorkspace?.name ?? workspaceFallbackName}
-                      workspaceSettingsPath={workspaceSettingsPath}
+                      storageKind={storageSnapshot.provider === 'supabase' ? 'cloud' : 'local'}
                       storageLabel={storageLabel}
-                      storageDetail={storageDetail}
+                      transferPath={
+                        mobileWorkspaceId ? `/transfer/workspaces/${mobileWorkspaceId}` : undefined
+                      }
                     />
                   }
                 />

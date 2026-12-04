@@ -42,7 +42,7 @@ export function MoreView({
         : 'Inbox items without an Epic';
     }
     if (id === 'upcoming') return 'Work due in the next two weeks';
-    if (id === 'insights') return 'Activity and bottlenecks · not available yet';
+    if (id === 'insights') return 'Activity and bottlenecks of this workspace';
     return DESTINATIONS[id].note ?? '';
   };
 

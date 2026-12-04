@@ -283,7 +283,8 @@ export function useApplicationShell() {
   const isBoard =
     isMobileEpicBoard || /^\/planning\/[^/]+\/[^/]+\/board\/?$/.test(location.pathname);
   const isProjectOverview = Boolean(context) && location.pathname.startsWith('/projects/');
-  const projectsHeader = isProjectOverview || isBoard;
+  const isWorkItemPage = /^\/planning\/[^/]+\/[^/]+\/features\/[^/]+\/?$/.test(location.pathname);
+  const projectsHeader = isProjectOverview || isBoard || isWorkItemPage;
   const activeProject = context
     ? projects.find((project) => project.id === context.projectId)
     : null;
@@ -320,9 +321,6 @@ export function useApplicationShell() {
         : DESTINATIONS[activeDestination(location.pathname, location.search)].label;
   const isNewTask = location.pathname === '/inbox/new';
   const settingsPath = '/settings';
-  const workspaceSettingsPath = mobileWorkspaceId
-    ? `/workspaces/${mobileWorkspaceId}/settings`
-    : undefined;
   const storageDetail =
     storageSnapshot.provider === 'local'
       ? 'Local SQLite on this device'
@@ -365,6 +363,7 @@ export function useApplicationShell() {
     workspaceFallbackName,
     isMobileEpicBoard,
     isBoard,
+    isWorkItemPage,
     isProjectOverview,
     projectsHeader,
     activeProject,
@@ -381,7 +380,6 @@ export function useApplicationShell() {
     barDestinations,
     setBarDestinations,
     settingsPath,
-    workspaceSettingsPath,
     pageLabel,
     storageDetail,
     storageLabel,

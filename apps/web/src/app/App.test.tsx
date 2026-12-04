@@ -686,18 +686,16 @@ describe('M1 application shell', () => {
     }
   });
 
-  it('opens More with secondary destinations, an unavailable Insights and storage', () => {
+  it('opens More with secondary destinations, Review, Insights and storage', () => {
     renderRoute('/more');
     const more = screen.getByTestId('more-view');
-    expect(within(more).getByRole('link', { name: /^Review/ })).toHaveAttribute(
+    expect(within(more).getByRole('link', { name: /^Review/ })).toHaveAttribute('href', '/review');
+    expect(within(more).getByRole('link', { name: /^Insights/ })).toHaveAttribute(
       'href',
-      '/?view=verify',
+      '/insights',
     );
-    // Insights has no page yet: a static row that says so, never a broken link.
-    expect(within(more).getByText('Insights')).toBeInTheDocument();
-    expect(within(more).queryByRole('link', { name: /Insights/ })).toBeNull();
     expect(
-      within(more).getByText('Activity and bottlenecks · not available yet'),
+      within(more).getByText('Activity and bottlenecks of this workspace'),
     ).toBeInTheDocument();
     expect(within(more).getByTestId('more-storage')).toHaveAttribute('href', '/settings/storage');
     expect(within(more).getByRole('link', { name: /^Settings/ })).toHaveAttribute(
@@ -708,7 +706,7 @@ describe('M1 application shell', () => {
     expect(within(more).queryByLabelText('Theme')).toBeNull();
   });
 
-  it('lists every sidebar destination, keeps Insights disabled and tracks the decision views', () => {
+  it('lists every sidebar destination and tracks the decision views', () => {
     renderRoute('/?view=verify');
     const primary = within(screen.getByTestId('app-sidebar')).getByRole('navigation', {
       name: 'Primary navigation',
@@ -723,17 +721,22 @@ describe('M1 application shell', () => {
       'page',
     );
     const insights = within(primary).getByRole('link', { name: /Insights/ });
-    expect(insights).toHaveAttribute('aria-disabled', 'true');
-    expect(insights).not.toHaveAttribute('href');
+    expect(insights).toHaveAttribute('href', '/insights');
+    expect(insights).not.toHaveAttribute('aria-disabled');
   });
 
   it('opens the command palette with Ctrl+K and offers the primary destinations', () => {
     renderRoute('/');
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
-    for (const name of ['Go to Inbox', 'Go to Upcoming', 'Go to Review', 'Go to More']) {
+    for (const name of [
+      'Go to Inbox',
+      'Go to Upcoming',
+      'Go to Review',
+      'Go to Insights',
+      'Go to More',
+    ]) {
       expect(screen.getByRole('button', { name })).toBeInTheDocument();
     }
-    expect(screen.queryByRole('button', { name: 'Go to Insights' })).toBeNull();
   });
 
   it('keeps the active Workspace and its Projects in the persistent shell navigation', async () => {
@@ -1085,7 +1088,13 @@ describe('M1 application shell', () => {
     expect(
       within(screen.getByTestId('app-topbar')).queryByRole('combobox', { name: 'Appearance' }),
     ).toBeNull();
-    const appearance = within(screen.getByTestId('settings-view')).getByLabelText('Theme');
+    // The row names its real value and opens the choice in its own view.
+    const settingsView = screen.getByTestId('settings-view');
+    expect(within(settingsView).getByRole('button', { name: /Apariencia/ })).toHaveTextContent(
+      'Dark · Acento Forge',
+    );
+    fireEvent.click(within(settingsView).getByRole('button', { name: /Apariencia/ }));
+    const appearance = screen.getByLabelText('Theme');
     expect(appearance).toHaveValue('dark');
     expect(screen.getByTestId('application-shell')).toHaveAttribute('data-theme', 'dark');
     fireEvent.change(appearance, { target: { value: 'light' } });
@@ -1094,6 +1103,27 @@ describe('M1 application shell', () => {
     fireEvent.change(appearance, { target: { value: 'system' } });
     expect(appearance).toHaveValue('system');
     expect(localStorage.getItem('forge-theme')).toBe('system');
+  });
+
+  it('lists preferences and data rows with real values, and says what is fixed', () => {
+    renderRoute('/settings');
+    const settingsView = screen.getByTestId('settings-view');
+    expect(within(settingsView).getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
+    for (const title of ['Preferencias', 'Datos y aplicación']) {
+      expect(within(settingsView).getByRole('heading', { name: title })).toBeInTheDocument();
+    }
+    // Density has no persisted preference: shown as fixed, never as a control.
+    expect(within(settingsView).queryByRole('button', { name: /Densidad/ })).toBeNull();
+    expect(
+      within(settingsView).getByText('Comfortable · fija en esta versión'),
+    ).toBeInTheDocument();
+    expect(within(settingsView).getByRole('link', { name: /Almacenamiento/ })).toHaveAttribute(
+      'href',
+      '/settings/storage',
+    );
+    fireEvent.click(within(settingsView).getByRole('button', { name: /Acerca de Forge/ }));
+    expect(screen.getByTestId('about-version')).toHaveTextContent(/^\d+\.\d+\.\d+/);
+    expect(screen.getByTestId('about-version')).not.toHaveTextContent('ejemplo');
   });
 
   it('provides searchable catalog sections and clearly labels review status', async () => {

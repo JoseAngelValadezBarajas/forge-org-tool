@@ -1,0 +1,200 @@
+/* Insights, from Figma 395:1469 (Windows) and 395:1649 (Android). Sizes are the frame's; colours
+   are Forge tokens. Windows rows are 15 px apart, a phone's 12 px. */
+.page {
+  margin-top: -2px;
+  --bar-max: 126px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  min-width: 0;
+}
+.status {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+}
+.range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+}
+.scope {
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+/* Four 192 x 82 cards on Windows, gap 10. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+/* Figma 395:1466: value 28/600 above the 11 px label, padding 10, radius 8, 1 px border. */
+.stat[class] {
+  --cf-v2-statistic-gap: 6px;
+  --cf-v2-statistic-card-padding: 10px;
+  --cf-v2-statistic-card-border-width: 1px;
+  --cf-v2-statistic-card-radius: 8px;
+  --cf-v2-statistic-label-font-size: 11px;
+  --cf-v2-statistic-label-font-weight: 400;
+  --cf-v2-statistic-value-font-size: 28px;
+  --cf-v2-statistic-value-font-weight: 600;
+  --cf-v2-outline-variant: var(--forge-border);
+  --cf-v2-surface-container: transparent;
+  --cf-v2-on-surface: var(--forge-text);
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-height: 82px;
+  min-width: 0;
+}
+.stat dt {
+  color: var(--forge-text-muted);
+}
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sectionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+}
+.sectionRow h2 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 160px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 62px;
+  height: 160px;
+}
+.barArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 138px;
+}
+.bar {
+  display: block;
+  width: 54px;
+  height: max(2px, calc(var(--bar-ratio, 0) * var(--bar-max)));
+  border-radius: 3px;
+  background: var(--forge-surface-raised);
+}
+.bar[data-current='true'] {
+  background: var(--forge-accent);
+}
+.dayLabel {
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  line-height: normal;
+  white-space: nowrap;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--forge-border);
+}
+.attention {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.signals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.signal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  color: var(--forge-text);
+  font-size: 13px;
+}
+.signal + .signal {
+  border-top: 1px solid var(--forge-border);
+}
+.signal a {
+  position: relative;
+  color: var(--forge-accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+/* The link keeps the frame's size; its touch target is 44 px. */
+.signal a::after {
+  position: absolute;
+  inset: -14px -8px;
+  content: '';
+}
+.note {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    --bar-max: 91px;
+    gap: 12px;
+  }
+  .scope {
+    display: none;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat[data-mobile='false'] {
+    display: none;
+  }
+  .bars {
+    height: 126px;
+  }
+  .day {
+    width: 36px;
+    height: 126px;
+  }
+  .barArea {
+    height: 104px;
+  }
+  .bar {
+    width: 28px;
+  }
+}
