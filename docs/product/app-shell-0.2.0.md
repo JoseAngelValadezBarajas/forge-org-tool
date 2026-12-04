@@ -16,13 +16,14 @@ migrated in bulk; only the shell moved.
 
 | Space              | Navigation                                                                               |
 | ------------------ | ---------------------------------------------------------------------------------------- |
-| Wider than 720 px  | Sidebar (244 px, collapsible to a 72 px icon rail), topbar with context and Ctrl+K       |
+| Wider than 720 px  | Sidebar (224 px, collapsible to a 72 px icon rail), topbar with context and Ctrl+K       |
 | 720 px or narrower | Bottom bar with `NavigationItemV2` vertical, workspace switcher and search in the header |
 
 The bottom bar shows five destinations (Today, Inbox, Upcoming, Projects, More). It measures the
 rendered longest word of each label in the item's own font (`useFiveDestinationsFit`), so system
 text scaling, a narrow window and long labels all count. When five would be cramped it shows
-four and moves Upcoming to More. Text scaling is never disabled or limited. The bar hides while the
+four and moves Upcoming to More; when four would still break a word (320 px with 200 % text) it
+shows three (Today, Projects, More) and More lists Inbox and Upcoming as well. Text scaling is never disabled or limited. The bar hides while the
 on-screen keyboard covers the viewport and a field has focus, and it pads for
 `safe-area-inset-*`. Android's back button is the browser history: every destination is a
 route, nothing replaces history.
@@ -47,18 +48,13 @@ export routes, and every existing deep link.
 
 ## Differences from the design
 
-- **No counts** next to Today and Inbox (Figma shows 4 and 2). The counts are not available
-  to the shell without an extra query; none is invented.
-- **Active item colour** is the CoreFoundry `primaryContainer` role, which is stronger than the
-  Figma copper tint. No role was added and CoreFoundry was not modified.
-- **Phone header** shows the mark, workspace switcher and search, not the wordmark or the avatar.
-  The wordmark gives its room to the workspace name at larger text sizes; there is no user profile
-  to show an avatar for.
-- **No floating action button** on the phone Today: quick capture stays inline on the page.
-- **No simulated window controls**: Tauri provides them. The desktop status bar of the mock is the
-  sidebar footer's storage control (it also switches the provider).
-- **Insights, Inbox and Review** are not separate pages yet (see the inventory).
-- The sidebar has no "add project" button; projects are created from Projects.
+The register of justified differences, the geometry pinned by tests and the CoreFoundry theming
+limitation are in [`docs/quality/design-fidelity-gate.md`](../quality/design-fidelity-gate.md).
+Summary: no counts, no window title bar or footer status bar (the storage control is the sidebar
+footer), a workspace selector under the brand, a workspace-initial circle instead of the mock's
+avatar on the phone header, no floating capture button, no separate Inbox/Review/Insights pages yet.
+The active item colour is the Figma copper tint through a scoped navigation theme, not the stronger
+default role.
 
 ## Validation
 
@@ -73,16 +69,16 @@ device.
 | Bottom bar at 320, 360, 375, 390 px with text x1, x1.5 and x2 (emulated by scaling computed font sizes): no horizontal overflow, targets at least 44 px, items inside the bar, no word broken mid-word | pass, one documented exception below                                                                              |
 | Light, Dark, High contrast renders of the desktop sidebar and More                                                                                                                                     | rendered (evidence); no automated colour-contrast assertion of the new shell beyond the CoreFoundry certification |
 
-**Known limit.** At 320 px with 2x text, "Projects" breaks mid-word even with four destinations. Nothing
+At 320 px with 2x text the bar shows three destinations, so no word breaks mid-word. Nothing
 overflows and targets stay 44 px. Text scaling is not limited.
 
 **Native (Windows WebView2).** The debug Tauri host (`forge-org-desktop.exe`, WebView2 158, origin
-`tauri.localhost`, isolated profile and data) was driven over the WebView2 debug port. 13 checks pass:
+`tauri.localhost`, isolated profile and data) was driven over the WebView2 debug port. 15 checks pass (re-run after DESIGN-FIDELITY-001, including the 224 px sidebar and the copper active tint):
 first-run Personal workspace and Inbox project, the six sidebar destinations in order, Today current,
 Insights disabled and not a link, the real storage provider, Upcoming navigation, Ctrl+K, sidebar
 collapse with accessible names kept, Tab order, the More route and no horizontal overflow. The window
 cannot be narrower than 960 px (`minWidth`), so the bottom bar is not reachable there. Report and
-screenshots: `docs/evidence/forge-0.2.0/native-webview2-*`.
+screenshots: `docs/evidence/design-fidelity-001/native-webview2-*`.
 
 **Not run.** Android: no device or emulator was available, so the bottom bar, safe areas, the on-screen
 keyboard, the hardware back button, touch targets on a real screen and system font scaling are verified

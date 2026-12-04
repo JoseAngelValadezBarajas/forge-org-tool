@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   BOTTOM_DESTINATIONS,
   BOTTOM_DESTINATIONS_COMPACT,
+  BOTTOM_DESTINATIONS_MINIMAL,
   DESTINATIONS,
   activeBottomDestination,
   activeDestination,
@@ -38,8 +39,18 @@ describe('destinations', () => {
 
   it('moves Upcoming into More when the bar shows four destinations', () => {
     expect(BOTTOM_DESTINATIONS_COMPACT).not.toContain('upcoming');
-    expect(moreDestinations(true)).toContain('upcoming');
-    expect(moreDestinations(false)).not.toContain('upcoming');
+    expect(moreDestinations(BOTTOM_DESTINATIONS_COMPACT)).toContain('upcoming');
+    expect(moreDestinations(BOTTOM_DESTINATIONS)).not.toContain('upcoming');
+  });
+
+  it('moves Inbox and Upcoming into More at the smallest level, so nothing is unreachable', () => {
+    expect(moreDestinations(BOTTOM_DESTINATIONS_MINIMAL)).toEqual([
+      'inbox',
+      'upcoming',
+      'review',
+      'insights',
+    ]);
+    expect(activeBottomDestination('inbox', BOTTOM_DESTINATIONS_MINIMAL)).toBe('more');
   });
 
   it('keeps More current for destinations the bar does not show', () => {

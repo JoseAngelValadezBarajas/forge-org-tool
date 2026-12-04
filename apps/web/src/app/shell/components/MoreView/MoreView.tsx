@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ListItemV2, SelectV2 } from '@corefoundry-labs/forge-ui';
-import { DESTINATIONS, moreDestinations } from '../../destinations';
+import { DESTINATIONS, moreDestinations, type DestinationId } from '../../destinations';
 import styles from './MoreView.module.css';
 
 type ThemeChoice = 'dark' | 'light' | 'system' | 'high-contrast';
 
 export interface MoreViewProps {
-  /** The bottom bar shows four destinations, so Upcoming is listed here. */
-  compactBar: boolean;
+  /** What the bottom bar shows; the rest of the secondary destinations are listed here. */
+  visibleInBar: DestinationId[];
   workspaceName: string;
   /** Workspace settings route, absent while no workspace exists. */
   settingsPath?: string;
@@ -19,7 +19,7 @@ export interface MoreViewProps {
 
 /** Secondary navigation: the destinations the bottom bar leaves out, settings and storage. */
 export function MoreView({
-  compactBar,
+  visibleInBar,
   workspaceName,
   settingsPath,
   storageLabel,
@@ -40,7 +40,7 @@ export function MoreView({
           Workspace
         </h2>
         <ul className={styles.list}>
-          {moreDestinations(compactBar).map((id) => {
+          {moreDestinations(visibleInBar).map((id) => {
             const destination = DESTINATIONS[id];
             return (
               <ListItemV2

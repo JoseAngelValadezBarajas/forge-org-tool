@@ -611,11 +611,11 @@ describe('M1 application shell', () => {
       .mockImplementation(function (this: HTMLElement) {
         return this.dataset.testid === 'bottom-navigation' ? 320 : 0;
       });
-    // 12 px per character: the longest word, "Upcoming", needs 96 px in a 64 px cell.
+    // 10 px per character: "Upcoming" needs 80 px in a 64 px cell, "Projects" fits an 80 px cell.
     const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: Element,
     ) {
-      return { width: (this.textContent?.length ?? 0) * 12 } as DOMRect;
+      return { width: (this.textContent?.length ?? 0) * 10 } as DOMRect;
     });
     try {
       renderRoute('/?view=upcoming');
@@ -631,6 +631,39 @@ describe('M1 application shell', () => {
       expect(
         within(screen.getByTestId('more-view')).getByRole('link', { name: /^Upcoming/ }),
       ).toHaveAttribute('href', '/?view=upcoming');
+    } finally {
+      width.mockRestore();
+      rect.mockRestore();
+    }
+  });
+
+  it('drops to three destinations when even four would break a word, and More lists the rest', () => {
+    const width = vi
+      .spyOn(HTMLElement.prototype, 'clientWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.dataset.testid === 'bottom-navigation' ? 320 : 0;
+      });
+    // 12 px per character: "Projects" needs 96 px, more than an 80 px cell, less than a 106 px one.
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      return { width: (this.textContent?.length ?? 0) * 12 } as DOMRect;
+    });
+    try {
+      renderRoute('/more');
+      const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+      expect(navigation).toHaveAttribute('data-destinations', '3');
+      expect(
+        within(navigation)
+          .getAllByRole('link')
+          .map((link) => link.textContent),
+      ).toEqual(['Today', 'Projects', 'More']);
+      const more = within(screen.getByTestId('more-view'));
+      expect(more.getByRole('link', { name: /^Inbox/ })).toHaveAttribute(
+        'href',
+        '/?view=unorganized',
+      );
+      expect(more.getByRole('link', { name: /^Upcoming/ })).toBeInTheDocument();
     } finally {
       width.mockRestore();
       rect.mockRestore();

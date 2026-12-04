@@ -67,7 +67,7 @@ test('PA-SHELL-03 bottom navigation fits phone widths and text scaling without o
       const bar = page.getByTestId('bottom-navigation');
       await expect(bar).toBeVisible();
       await scaleText(page, scale);
-      await expect(bar).toHaveAttribute('data-destinations', /^[45]$/);
+      await expect(bar).toHaveAttribute('data-destinations', /^[345]$/);
 
       const result = await page.evaluate(() => {
         const nav = document.querySelector<HTMLElement>('[data-testid="bottom-navigation"]')!;
@@ -105,16 +105,13 @@ test('PA-SHELL-03 bottom navigation fits phone widths and text scaling without o
         expect(item.width, `${where}: ${item.text} touch width`).toBeGreaterThanOrEqual(44);
       }
       const broken = result.items.filter((item) => item.brokenWord).map((item) => item.text);
-      // Known limit: at 320 px with 2x text even four cells are about 80 px, so "Projects" breaks.
-      // Nothing overflows and every target stays 44 px; text scaling is never limited.
-      if (width === 320 && scale === 2) expect(broken, where).toEqual(['Projects']);
-      else expect(broken, `${where}: words broken mid-word`).toEqual([]);
+      expect(broken, `${where}: words broken mid-word`).toEqual([]);
       report.push(`${where}: ${result.count} destinations`);
     }
   }
-  // At the default text size a 390 px phone shows all five; at 2x text it shows four.
+  // At the default text size a 390 px phone shows all five; scaled text shows fewer, never a broken word.
   expect(report).toContain('390px x1: 5 destinations');
-  expect(report).toContain('390px x2: 4 destinations');
+  expect(report).toContain('320px x2: 3 destinations');
   test.info().annotations.push({ type: 'destinations', description: report.join('; ') });
 });
 
@@ -125,11 +122,11 @@ test('PA-SHELL-04 four destinations move Upcoming into More, and More reaches ev
   await seed(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await scaleText(page, 2);
+  await scaleText(page, 1.5);
   const bar = page.getByTestId('bottom-navigation');
   await expect(bar).toHaveAttribute('data-destinations', '4');
   await expect(bar.getByRole('link', { name: 'Upcoming' })).toHaveCount(0);
-  await evidence(page, 'phone-emulated-today-4-destinations-text-2x');
+  await evidence(page, 'phone-emulated-today-4-destinations-text-1.5x');
 
   await bar.getByRole('link', { name: 'More' }).click();
   await expect(page).toHaveURL(/\/more$/);
@@ -143,7 +140,7 @@ test('PA-SHELL-04 four destinations move Upcoming into More, and More reaches ev
   );
   await expect(more.getByRole('link', { name: /Insights/ })).toHaveCount(0);
   await expect(bar.getByRole('link', { name: 'More' })).toHaveAttribute('aria-current', 'page');
-  await evidence(page, 'phone-emulated-more-4-destinations-text-2x');
+  await evidence(page, 'phone-emulated-more-4-destinations-text-1.5x');
 
   await more.getByRole('link', { name: /^Upcoming/ }).click();
   await expect(page).toHaveURL(/\/\?view=upcoming$/);

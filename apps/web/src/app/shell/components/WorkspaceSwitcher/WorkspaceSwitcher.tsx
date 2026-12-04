@@ -17,6 +17,8 @@ export interface WorkspaceSwitcherProps {
   compact?: boolean;
   /** Keeps the "Workspace" caption for assistive technology only. */
   hideLabel?: boolean;
+  /** Phone header: the control is a circle with the workspace's initial; the name stays its accessible name. */
+  initialOnly?: boolean;
 }
 
 export function WorkspaceSwitcher({
@@ -28,6 +30,7 @@ export function WorkspaceSwitcher({
   dataNodeId,
   compact = false,
   hideLabel = false,
+  initialOnly = false,
 }: WorkspaceSwitcherProps) {
   const selectedName = workspaces.find((workspace) => workspace.id === value)?.name ?? currentName;
 
@@ -55,11 +58,19 @@ export function WorkspaceSwitcher({
 
     return (
       <div
-        className={[styles.field, compact && styles.compactField].filter(Boolean).join(' ')}
+        className={[
+          styles.field,
+          compact && styles.compactField,
+          initialOnly && styles.initialField,
+        ]
+          .filter(Boolean)
+          .join(' ')}
         data-node-id={dataNodeId}
         data-testid={compact ? 'workspace-compact-control' : undefined}
       >
-        <span className={compact || hideLabel ? styles.compactLabel : undefined}>Workspace</span>
+        <span className={compact || hideLabel || initialOnly ? styles.compactLabel : undefined}>
+          Workspace
+        </span>
         <div className={styles.selector}>
           <DropdownMenuV2
             aria-label="Workspaces"
@@ -68,14 +79,25 @@ export function WorkspaceSwitcher({
             trigger={
               <button
                 type="button"
-                className={[styles.trigger, compact && styles.compactTrigger]
+                className={[
+                  styles.trigger,
+                  compact && styles.compactTrigger,
+                  initialOnly && styles.initialTrigger,
+                ]
                   .filter(Boolean)
                   .join(' ')}
                 aria-label={`Workspace: ${selectedName}`}
               >
                 {compact && <Folder className={styles.compactIcon} aria-hidden="true" size={20} />}
+                {initialOnly && (
+                  <span className={styles.initial} aria-hidden="true">
+                    {selectedName.trim().charAt(0).toUpperCase() || 'W'}
+                  </span>
+                )}
                 <span className={styles.selectedName}>{selectedName}</span>
-                <ChevronDown aria-hidden="true" size={14} className={styles.chevron} />
+                {!initialOnly && (
+                  <ChevronDown aria-hidden="true" size={14} className={styles.chevron} />
+                )}
               </button>
             }
           />

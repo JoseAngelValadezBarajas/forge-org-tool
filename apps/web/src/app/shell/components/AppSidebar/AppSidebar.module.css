@@ -1,12 +1,12 @@
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 7px;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   height: 100vh;
-  padding: 16px 12px;
+  padding: 22px 14px 14px;
   overflow-x: hidden;
   overflow-y: auto;
   background: var(--forge-surface-sidebar);
@@ -16,7 +16,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-inline: 4px;
+  padding: 0 4px 10px;
 }
 .brand {
   display: inline-flex;
@@ -24,7 +24,7 @@
   gap: 10px;
   min-width: 0;
   color: var(--forge-text);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -37,10 +37,11 @@
   border-radius: 8px;
   background: var(--forge-accent);
   color: var(--forge-bg);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
 }
 .brandName {
+  letter-spacing: 0.02em;
   color: var(--forge-text);
 }
 .toggle,
@@ -69,18 +70,23 @@
 }
 .nav {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
   padding-top: 8px;
+}
+/* Projects is a second group: a hairline separates it from WORKSPACE. */
+.nav + .nav {
+  margin-top: 6px;
+  padding-top: 14px;
   border-top: 1px solid var(--forge-border-subtle);
 }
 .sectionTitle {
   margin: 0;
-  padding: 4px 8px;
+  padding: 4px 10px;
   color: var(--forge-text-subtle);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .sectionRow {
@@ -91,15 +97,28 @@
 .item {
   min-width: 0;
 }
-/* Inactive destinations recede; the active one keeps the CoreFoundry primary container. */
+/* Geometry of Figma 390:23 over the NavigationItemV2 geometry tokens (internal to CoreFoundry 1.3.0,
+   so they are set in this one place and checked by the fidelity geometry test). Selection colour
+   comes from the scoped navigation theme, not from here. */
 .sidebar .item {
-  font-weight: 500;
+  --cf-v2-navigation-item-height-horizontal: 37px;
+  --cf-v2-navigation-item-radius: 6px;
+  --cf-v2-navigation-item-padding-inline: 10px;
+  --cf-v2-navigation-item-gap: 8px;
+  --cf-v2-navigation-item-icon-size: 16px;
+  --cf-v2-navigation-item-label-font-size: 13px;
+  --cf-v2-navigation-item-font-weight: 500;
 }
 .sidebar .item:not([data-active]) {
-  color: var(--cf-v2-on-surface-variant);
+  color: var(--forge-text-muted);
 }
 .sidebar .item:not([data-active]):hover {
-  color: var(--cf-v2-on-surface);
+  color: var(--forge-text);
+}
+.projectList .item {
+  --cf-v2-navigation-item-height-horizontal: 32px;
+  --cf-v2-navigation-item-icon-size: 14px;
+  --cf-v2-navigation-item-label-font-size: 12px;
 }
 .projectList {
   display: grid;
@@ -126,7 +145,6 @@
   gap: 4px;
   margin-top: auto;
   padding-top: 8px;
-  border-top: 1px solid var(--forge-border-subtle);
 }
 .storage {
   display: flex;
@@ -134,14 +152,15 @@
   gap: 8px;
   box-sizing: border-box;
   width: 100%;
-  min-height: 32px;
-  padding: 6px 8px;
+  min-height: 30px;
+  padding: 6px 10px;
   border: 0;
-  border-radius: 6px;
+  border-top: 1px solid var(--forge-border-subtle);
+  border-radius: 0 0 6px 6px;
   background: transparent;
   color: var(--forge-text-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   text-align: start;
   cursor: pointer;
 }
@@ -152,8 +171,8 @@
 }
 .statusDot {
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--forge-success, currentColor);
 }

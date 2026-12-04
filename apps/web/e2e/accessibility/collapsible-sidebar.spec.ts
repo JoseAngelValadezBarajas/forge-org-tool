@@ -26,7 +26,7 @@ test('PA-SHELL-02 collapsible sidebar preserves navigation and viewport geometry
   await expect(projectLink).toHaveAttribute('aria-current', 'page');
   const expandedBox = await sidebar.boundingBox();
   expect(expandedBox).not.toBeNull();
-  expect(expandedBox!.width).toBe(244);
+  expect(expandedBox!.width).toBe(224);
 
   await toggle.click();
 

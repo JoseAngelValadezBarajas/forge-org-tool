@@ -8,21 +8,36 @@
     position: fixed;
     inset: auto 0 0;
     z-index: 8;
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: repeat(var(--bottom-nav-count, 5), minmax(0, 1fr));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
-    border-top: 1px solid var(--cf-v2-outline-variant);
-    background: var(--cf-v2-surface);
+    gap: 0;
+    padding-block: 7px;
+    padding-top: 7px;
+    padding-bottom: calc(7px + env(safe-area-inset-bottom, 0px));
+    padding-inline: max(20px, env(safe-area-inset-left, 0px))
+      max(20px, env(safe-area-inset-right, 0px));
+    border-top: 1px solid var(--forge-border-subtle);
+    background: var(--forge-surface-sidebar);
   }
   .bar[data-keyboard-open='true'] {
     display: none;
   }
+  /* Geometry of Figma 390:180 over the NavigationItemV2 vertical tokens (internal to CoreFoundry
+     1.3.0; set here once and pinned by the fidelity geometry test). Selection colour comes from
+     the scoped navigation theme. */
   .bar > * {
-    min-height: 56px;
-    font-weight: 500;
+    --cf-v2-navigation-item-min-height-vertical: 56px;
+    --cf-v2-navigation-item-radius: 10px;
+    --cf-v2-navigation-item-icon-size: 20px;
+    --cf-v2-navigation-item-gap-vertical: 4px;
+    --cf-v2-navigation-item-padding-block-vertical: 6px;
+    --cf-v2-navigation-item-padding-inline-vertical: 4px;
+    --cf-v2-navigation-item-label-font-size-vertical: 10px;
+    --cf-v2-navigation-item-font-weight: 500;
+    min-width: 0;
   }
   .bar > :not([data-active]) {
-    color: var(--cf-v2-on-surface-variant);
+    color: var(--forge-text-muted);
   }
 }

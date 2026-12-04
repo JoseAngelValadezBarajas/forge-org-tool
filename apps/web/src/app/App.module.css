@@ -7,7 +7,7 @@
 .shellGrid {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
+  grid-template-columns: 224px minmax(0, 1fr);
 }
 .shellGrid[data-sidebar-collapsed='true'] {
   grid-template-columns: 72px minmax(0, 1fr);
@@ -164,7 +164,7 @@
     height: calc(100dvh - 131px);
     min-height: calc(100dvh - 131px);
   }
-  .shellGrid > aside {
+  .shellGrid [data-testid='app-sidebar'] {
     display: none;
   }
   .contentColumn > .topbar {
@@ -175,9 +175,9 @@
     top: 0;
     z-index: 5;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) 44px;
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
     align-items: center;
-    gap: var(--forge-space-2);
+    gap: var(--forge-space-1);
     min-height: 56px;
     padding: var(--forge-space-2) var(--forge-space-3);
     border-bottom: 1px solid var(--forge-border);
@@ -239,10 +239,17 @@
   }
 }
 
-/* On a phone the wordmark gives way to the workspace name, which needs the room at larger text
-   sizes. The mark still names the app; the link keeps its accessible name. */
+/* Phone header: mark, FORGE wordmark, workspace circle and search (Figma 390:180). */
 @media (max-width: 720px) {
-  .mobileHeader:not(.mobileEpicHeader) .brandText {
-    display: none;
+  .mobileHeader:not(.mobileEpicHeader) {
+    padding-inline: 20px 12px;
+  }
+  .mobileHeader:not(.mobileEpicHeader) .brand {
+    min-width: 0;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .mobileHeader:not(.mobileEpicHeader) .mobileWorkspace {
+    justify-self: end;
   }
 }

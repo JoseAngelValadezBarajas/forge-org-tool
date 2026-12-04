@@ -59,8 +59,8 @@ function ApplicationShell() {
     isEpicContext,
     currentContextLabel,
     activeDest,
-    compactBar,
-    setCompactBar,
+    barDestinations,
+    setBarDestinations,
     settingsPath,
     storageLabel,
     storageDetail,
@@ -84,7 +84,7 @@ function ApplicationShell() {
         aria-label="Workspace controls"
         data-node-id={isMobileEpicBoard ? '348:211' : undefined}
       >
-        <Link to="/" className={styles.brand} aria-label="FORGE home">
+        <Link to="/" className={styles.brand}>
           <span className={styles.mark} aria-hidden="true">
             F
           </span>
@@ -104,6 +104,7 @@ function ApplicationShell() {
             onChange={selectWorkspace}
             onManage={() => go('/workspaces/manage')}
             currentName={activeWorkspace?.name ?? workspaceFallbackName}
+            initialOnly
           />
         </div>
         <ButtonV2 variant="ghost" onClick={() => setPaletteOpen(true)} aria-label="Search">
@@ -210,7 +211,7 @@ function ApplicationShell() {
                 path="/more"
                 element={
                   <MoreView
-                    compactBar={compactBar}
+                    visibleInBar={barDestinations}
                     workspaceName={activeWorkspace?.name ?? workspaceFallbackName}
                     settingsPath={settingsPath}
                     storageLabel={storageLabel}
@@ -270,7 +271,11 @@ function ApplicationShell() {
           </main>
         </div>
       </div>
-      <BottomNavigation active={activeDest} icons={bottomIcons} onCompactChange={setCompactBar} />
+      <BottomNavigation
+        active={activeDest}
+        icons={bottomIcons}
+        onVisibleChange={setBarDestinations}
+      />
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}

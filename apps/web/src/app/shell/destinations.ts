@@ -60,7 +60,11 @@ export const SIDEBAR_DESTINATIONS: DestinationId[] = [
   'insights',
 ];
 
-/** Bottom navigation with room for five labels, and with four when it is cramped. */
+/**
+ * Bottom navigation levels. Five labels when they fit their cells, four when five would be
+ * cramped, three when even four would break a word (320 px with 200 % text). What a level leaves
+ * out is listed in More, so nothing becomes unreachable and no text scaling is limited.
+ */
 export const BOTTOM_DESTINATIONS: DestinationId[] = [
   'today',
   'inbox',
@@ -69,10 +73,18 @@ export const BOTTOM_DESTINATIONS: DestinationId[] = [
   'more',
 ];
 export const BOTTOM_DESTINATIONS_COMPACT: DestinationId[] = ['today', 'inbox', 'projects', 'more'];
+export const BOTTOM_DESTINATIONS_MINIMAL: DestinationId[] = ['today', 'projects', 'more'];
+export const BOTTOM_LEVELS: DestinationId[][] = [
+  BOTTOM_DESTINATIONS,
+  BOTTOM_DESTINATIONS_COMPACT,
+  BOTTOM_DESTINATIONS_MINIMAL,
+];
 
-/** Destinations that live in More, in the order More lists them. */
-export function moreDestinations(compact: boolean): DestinationId[] {
-  return compact ? ['upcoming', 'review', 'insights'] : ['review', 'insights'];
+/** Destinations that live in More: every secondary destination the bar does not show. */
+export function moreDestinations(visible: DestinationId[]): DestinationId[] {
+  return (['inbox', 'upcoming', 'review', 'insights'] as DestinationId[]).filter(
+    (id) => !visible.includes(id),
+  );
 }
 
 const DECISION_VIEW_DESTINATION: Record<string, DestinationId> = {

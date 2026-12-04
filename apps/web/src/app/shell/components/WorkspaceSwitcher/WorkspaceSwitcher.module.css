@@ -123,3 +123,39 @@
     width: 40px;
   }
 }
+
+/* Phone header: a 30 px circle with the workspace initial inside a 44 px touch target. */
+.initialField {
+  width: 44px;
+}
+.initialField .selector,
+.initialTrigger {
+  width: 44px;
+  height: 44px;
+}
+.initialTrigger {
+  justify-content: center;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.initial {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--forge-border);
+  border-radius: 50%;
+  background: var(--forge-surface-interactive);
+  color: var(--forge-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.initialTrigger .selectedName {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
