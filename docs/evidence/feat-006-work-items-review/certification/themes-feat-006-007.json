@@ -28,7 +28,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#d8874d",
         "bg": "#1e2226",
         "ratio": 5.71
@@ -365,7 +365,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#9ea5ad",
         "bg": "#171a1d",
         "ratio": 7.02
@@ -393,7 +393,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#9ea5ad",
         "bg": "#171a1d",
         "ratio": 7.02
@@ -457,24 +457,10 @@
       },
       {
         "element": "span",
-        "text": "×",
-        "fg": "#000000",
-        "bg": "#ffb4aa",
-        "ratio": 12.36
-      },
-      {
-        "element": "div",
-        "text": "Failed to fetch Retry",
-        "fg": "#090a0a",
-        "bg": "#2e3134",
-        "ratio": 1.52
-      },
-      {
-        "element": "span",
-        "text": "Retry",
-        "fg": "#ffffff",
-        "bg": "#2e3134",
-        "ratio": 13.08
+        "text": "Wgn8",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
       },
       {
         "element": "dt",
@@ -485,7 +471,7 @@
       },
       {
         "element": "span",
-        "text": "0",
+        "text": "24",
         "fg": "#f5f3ee",
         "bg": "#111315",
         "ratio": 16.79
@@ -498,6 +484,13 @@
         "ratio": 7.48
       },
       {
+        "element": "span",
+        "text": "3",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
         "element": "dt",
         "text": "En progreso",
         "fg": "#9ea5ad",
@@ -505,11 +498,25 @@
         "ratio": 7.48
       },
       {
+        "element": "span",
+        "text": "7",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
         "element": "dt",
         "text": "En Verify",
         "fg": "#9ea5ad",
         "bg": "#111315",
         "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
       },
       {
         "element": "h2",
@@ -520,7 +527,7 @@
       },
       {
         "element": "span",
-        "text": "0 completadas",
+        "text": "24 completadas",
         "fg": "#9ea5ad",
         "bg": "#111315",
         "ratio": 7.48
@@ -590,7 +597,7 @@
       },
       {
         "element": "span",
-        "text": "viernes 4 dic: 0 completadas",
+        "text": "viernes 4 dic: 24 completada",
         "fg": "#f5f3ee",
         "bg": "#111315",
         "ratio": 16.79
@@ -632,17 +639,31 @@
       },
       {
         "element": "span",
-        "text": "Ningún elemento bloqueado",
+        "text": "3 elementos bloqueados",
         "fg": "#f5f3ee",
         "bg": "#111315",
         "ratio": 16.79
       },
       {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
         "element": "span",
-        "text": "Nada en Verify",
+        "text": "2 elementos en Verify",
         "fg": "#f5f3ee",
         "bg": "#111315",
         "ratio": 16.79
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
       },
       {
         "element": "p",
@@ -809,7 +830,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#d8874d",
         "bg": "#1e2226",
         "ratio": 5.71
@@ -1118,7 +1139,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#9ea5ad",
         "bg": "#171a1d",
         "ratio": 7.02
@@ -1146,7 +1167,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#9ea5ad",
         "bg": "#171a1d",
         "ratio": 7.02
@@ -1548,7 +1569,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#a94f18",
         "bg": "#fbfaf8",
         "ratio": 5.27
@@ -1885,7 +1906,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#6d706f",
         "bg": "#ffffff",
         "ratio": 5
@@ -1913,7 +1934,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#6d706f",
         "bg": "#ffffff",
         "ratio": 5
@@ -1977,7 +1998,7 @@
       },
       {
         "element": "span",
-        "text": "Wisp",
+        "text": "Wgn8",
         "fg": "#6d706f",
         "bg": "#f6f5f2",
         "ratio": 4.59
@@ -2350,7 +2371,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#a94f18",
         "bg": "#fbfaf8",
         "ratio": 5.27
@@ -2659,7 +2680,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#6d706f",
         "bg": "#ffffff",
         "ratio": 5
@@ -2687,7 +2708,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#6d706f",
         "bg": "#ffffff",
         "ratio": 5
@@ -3089,7 +3110,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#ffdcc6",
         "bg": "#191c1f",
         "ratio": 13.29
@@ -3426,7 +3447,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#ffffff",
         "bg": "#171a1d",
         "ratio": 17.47
@@ -3454,7 +3475,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#ffffff",
         "bg": "#171a1d",
         "ratio": 17.47
@@ -3518,7 +3539,7 @@
       },
       {
         "element": "span",
-        "text": "Wisp",
+        "text": "Wgn8",
         "fg": "#ffffff",
         "bg": "#000000",
         "ratio": 21
@@ -3891,7 +3912,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#ffdcc6",
         "bg": "#191c1f",
         "ratio": 13.29
@@ -4200,7 +4221,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#ffffff",
         "bg": "#171a1d",
         "ratio": 17.47
@@ -4228,7 +4249,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#ffffff",
         "bg": "#171a1d",
         "ratio": 17.47
@@ -4630,7 +4651,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#a94f18",
         "bg": "#fbfaf8",
         "ratio": 5.27
@@ -4967,7 +4988,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#6d706f",
         "bg": "#ffffff",
         "ratio": 5
@@ -4995,7 +5016,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#6d706f",
         "bg": "#ffffff",
         "ratio": 5
@@ -5059,7 +5080,7 @@
       },
       {
         "element": "span",
-        "text": "Wisp",
+        "text": "Wgn8",
         "fg": "#6d706f",
         "bg": "#f6f5f2",
         "ratio": 4.59
@@ -5432,7 +5453,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#a94f18",
         "bg": "#fbfaf8",
         "ratio": 5.27
@@ -5741,7 +5762,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#6d706f",
         "bg": "#ffffff",
         "ratio": 5
@@ -5769,7 +5790,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#6d706f",
         "bg": "#ffffff",
         "ratio": 5
@@ -6171,7 +6192,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#d8874d",
         "bg": "#1e2226",
         "ratio": 5.71
@@ -6508,7 +6529,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#9ea5ad",
         "bg": "#171a1d",
         "ratio": 7.02
@@ -6536,7 +6557,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#9ea5ad",
         "bg": "#171a1d",
         "ratio": 7.02
@@ -6600,7 +6621,7 @@
       },
       {
         "element": "span",
-        "text": "Wisp",
+        "text": "Wgn8",
         "fg": "#9ea5ad",
         "bg": "#111315",
         "ratio": 7.48
@@ -6973,7 +6994,7 @@
       },
       {
         "element": "span",
-        "text": "US-36768669",
+        "text": "US-7F1C88ED",
         "fg": "#d8874d",
         "bg": "#1e2226",
         "ratio": 5.71
@@ -7282,7 +7303,7 @@
       },
       {
         "element": "p",
-        "text": "US-CFA26962 · Forge",
+        "text": "US-41478614 · Forge",
         "fg": "#9ea5ad",
         "bg": "#171a1d",
         "ratio": 7.02
@@ -7310,7 +7331,7 @@
       },
       {
         "element": "p",
-        "text": "US-0853D31A · CoreFoundry",
+        "text": "US-E7BF2984 · CoreFoundry",
         "fg": "#9ea5ad",
         "bg": "#171a1d",
         "ratio": 7.02

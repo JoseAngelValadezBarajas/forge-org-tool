@@ -27,13 +27,24 @@ All geometry rows are within ±1 CSS px ([Windows work item](certification/measu
 - The second tab is **Completados** (status Done). The frame says "Verificados"; the model keeps no record of who verified what or when, and criteria are marked by hand, so the product never claims verification. The card text says "criterios marcados", not "verificados".
 - On a phone the frame has the two tags only; the filter button, the section heading and the longer help text are replaced exactly as drawn. The project filter remains on Windows. This is a limitation for phones, noted below.
 
+## Acceptance criterion mark (visual correction after review)
+
+Figma 395:913 (instance of the criteria in 395:916 and 395:1096) draws the mark as a 20 px Inter Medium text glyph in the muted text colour: `○` when pending and `✓` when satisfied, 10 px before a 13/400 label in the text colour, in a 36 px row. There is no container, no fill and no orange. The first implementation used `CheckboxV2` (a filled box); it is replaced by `AcceptanceCriterionControl` (`features/planning/components/CriterionItem`):
+
+- A native `<input type="checkbox">` carries the semantics: role, checked state, Space to toggle, focus, `disabled` for archived items. Its box is invisible; a 44 × 44 px area around the mark is the touch target (measured: 44 × 44).
+- The drawn mark is an 18 × 20 SVG: a circle (diameter 12.5, stroke 1.5) or a check, `currentColor` = `--forge-text-muted`; forced-colors mode uses `CanvasText`. The focus ring is the 2 px accent outline used elsewhere.
+- The label starts 28 px after the row (measured 28 px on both Windows and Android); typography is Inter 13/400.
+- It is specific to the criteria of a Work item, not a generic checkbox. `CheckboxV2` cannot express this appearance through its public API (inventory in [FEAT-007](../feat-007-insights-settings/README.md#corefoundry-limitations-inventory-feat-001-to-feat-007)).
+
+Verified: unit tests (circle/check, checked state, disabled on archived), e2e (pointer and keyboard toggle, counter 0/2 → 1/2 → 2/2 → 1/2, persistence after reload, 44 px target, no overlap between mark and text), the geometry tables, the five theme configurations (no contrast failures) and text at 1×, 1.5× and 2× from 320 to 1120 px without overflow.
+
 ## Justified differences from the frames
 
 | Difference | Why |
 | --- | --- |
 | "criterios marcados" and "Completados" instead of "verificados" / "Verificados" | Honest semantics (rule 8): manual marks are not verification. |
 | Identifier is `US-` + id prefix | No sequential key exists in the model. |
-| Criterion marks are CoreFoundry checkboxes (box and check) instead of the frame's check glyph and circle | `CheckboxV2` has no outline-only appearance; the 44 px touch target is kept around the 20 px box. |
+| Criterion marks are drawn by `AcceptanceCriterionControl` (SVG circle and check) instead of the frame's `○` / `✓` text glyphs | The glyphs depend on a fallback font; the drawn mark has the same size and colour. |
 | "+ Añadir criterio", the criterion `⋯` menu and the "Más detalles" section | Required to keep criteria management, tasks, dependencies, Bug evidence and archived rules. |
 | Status and Priority are dropdowns with the V2 select chevron | They are real controls. |
 | Real workspace name, provider and account initial in the chrome; shell search on phones | Real context; see the earlier register. |

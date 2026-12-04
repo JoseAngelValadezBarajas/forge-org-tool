@@ -14,19 +14,9 @@
   position: relative;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 10px;
   min-height: 36px;
   box-sizing: border-box;
   padding-block: 0;
   font-size: 12px;
-}
-.compact > span:has(input[type='checkbox']) {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-}
-/* CoreFoundry's checkbox is a 44 px touch target around a 20 px box; the box sits on the row's
-   edge (as the frame's mark does) and the target extends beyond it. */
-.compact > span:has(input[type='checkbox']) > span {
-  margin: -12px 0 0 -12px;
 }

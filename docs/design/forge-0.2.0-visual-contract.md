@@ -162,7 +162,9 @@ do); the Work item uses the shell's projects header instead, which already has t
   Everything the page managed before (criteria edit/reorder/delete, tasks, dependencies, Bug
   reproduction and screenshots, notes, tags, archived restrictions, navigation, import/export)
   stays, in "Más detalles" (open by default for Bugs) and in the criterion `⋯` menu.
-  "+ Añadir criterio" sits in the criteria header row, so the list keeps the frame's spacing.
+  The criterion mark follows Figma 395:913: an empty circle when pending and a bare check when
+  satisfied, 18 × 20, muted text colour, no fill; it is `AcceptanceCriterionControl`, a native
+  checkbox with a 44 px target. "+ Añadir criterio" sits in the criteria header row, so the list keeps the frame's spacing.
 - **Review** (`395:1234`, `395:1379`): standalone page at `/review`; `/?view=verify` redirects to it.
   Pending = the work items in Verify (the shell counter and the Verify view use the same rule).
   The second tab is "Completados" (status Done), never "Verificados". Cards 126 px (padding 12,

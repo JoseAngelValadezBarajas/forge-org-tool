@@ -41,6 +41,42 @@
       "ok": true
     },
     {
+      "element": "Criterion label",
+      "expected": {
+        "x": 52,
+        "h": 16
+      },
+      "observed": {
+        "x": 52,
+        "y": 456,
+        "w": 268,
+        "h": 16
+      },
+      "delta": {
+        "x": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Criterion mark target",
+      "expected": {
+        "w": 44,
+        "h": 44
+      },
+      "observed": {
+        "x": 11,
+        "y": 442,
+        "w": 44,
+        "h": 44
+      },
+      "delta": {
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
       "element": "Primary action",
       "expected": {
         "x": 24,
@@ -66,6 +102,12 @@
       "element": "Heading",
       "expected": "Inter 28/600 ls normal",
       "observed": "Inter 28px/600 lh normal ls normal",
+      "ok": true
+    },
+    {
+      "element": "Criterion label",
+      "expected": "Inter 13/400 ls normal",
+      "observed": "Inter 13px/400 lh normal ls normal",
       "ok": true
     }
   ]

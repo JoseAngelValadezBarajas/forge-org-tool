@@ -117,3 +117,47 @@ test('Settings rows open their sections and the theme choice persists', async ({
   await page.getByText('Acerca de Forge', { exact: true }).first().click();
   await expect(page.getByText(/\d+\.\d+\.\d+/).first()).toBeVisible();
 });
+
+test('criteria marks toggle by pointer and keyboard, persist and update the counter', async ({
+  page,
+}, info) => {
+  const { id: workspace } = await createWorkspace(page, `Marks ${info.project.name}`);
+  const { id: project } = await createProject(page, workspace, 'Atlas');
+  const story = await createFeature(page, workspace, project, {
+    title: 'Con criterios',
+    kind: 'story',
+    status: 'in_progress',
+  });
+  const base = `/api/v1/workspaces/${workspace}/projects/${project}/features/${story.id}`;
+  for (const description of ['Primero', 'Segundo'])
+    await page.request.post(`${base}/acceptance-criteria`, { data: { description } });
+  await open(page, workspace);
+  await page.goto(`/planning/${workspace}/${project}/features/${story.id}`);
+  const first = page.getByRole('checkbox', { name: 'Satisfy Primero' });
+  const second = page.getByRole('checkbox', { name: 'Satisfy Segundo' });
+  await expect(page.getByTestId('criteria-count')).toHaveText('0/2');
+
+  await first.click();
+  await expect(first).toBeChecked();
+  await expect(page.getByTestId('criteria-count')).toHaveText('1/2');
+  await second.focus();
+  await expect(second).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(second).toBeChecked();
+  await expect(page.getByTestId('criteria-count')).toHaveText('2/2');
+  await first.click();
+  await expect(page.getByTestId('criteria-count')).toHaveText('1/2');
+
+  await page.reload();
+  await expect(page.getByRole('checkbox', { name: 'Satisfy Primero' })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Satisfy Segundo' })).toBeChecked();
+  await expect(page.getByTestId('criteria-count')).toHaveText('1/2');
+
+  // The mark and the text never overlap, and the touch target is at least 44 px.
+  const target = await page.getByRole('checkbox', { name: 'Satisfy Primero' }).boundingBox();
+  expect(target!.width).toBeGreaterThanOrEqual(44);
+  expect(target!.height).toBeGreaterThanOrEqual(44);
+  const mark = await page.locator('li[data-state] svg').first().boundingBox();
+  const text = await page.getByText('Primero', { exact: true }).boundingBox();
+  expect(mark!.x + mark!.width).toBeLessThanOrEqual(text!.x);
+});

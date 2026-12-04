@@ -155,6 +155,24 @@ test('FEAT-006/007 measures the eight references with persisted data', async ({ 
           w: mobile ? 166 : 190,
           h: 36,
         });
+        // Figma 395:913: the label starts 28 px after the row (18 px mark, 10 px gap).
+        await measure(rows, 'Criterion label', page.getByText('Instalar paquetes publicados'), {
+          x: x + 28,
+          h: 16,
+        });
+        await typography(
+          types,
+          'Criterion label',
+          page.getByText('Instalar paquetes publicados'),
+          13,
+          400,
+        );
+        await measure(
+          rows,
+          'Criterion mark target',
+          page.getByRole('checkbox', { name: 'Satisfy Instalar paquetes publicados' }),
+          { w: 44, h: 44 },
+        );
         await measure(
           rows,
           'Primary action',

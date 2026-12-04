@@ -1,0 +1,47 @@
+/* Figma 395:913: the mark is 20 px Inter Medium in the muted text colour, 10 px before the 13 px
+   label. The drawn mark is 18 x 20; the checkbox covers a 44 x 44 px touch target around it. */
+.root {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 18px;
+  height: 20px;
+  color: var(--forge-text-muted);
+}
+.input {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  appearance: none;
+}
+.mark {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.input:focus-visible + .mark {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+.root[data-disabled='true'] {
+  opacity: 0.5;
+}
+.root[data-disabled='true'] .input {
+  cursor: default;
+}
+@media (forced-colors: active) {
+  .mark {
+    stroke: CanvasText;
+  }
+}

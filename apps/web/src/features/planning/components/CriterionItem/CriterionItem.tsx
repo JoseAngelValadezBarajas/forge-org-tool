@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Criterion } from '@forge-org/api-client';
-import { BadgeV2, CheckboxV2 } from '@corefoundry-labs/forge-ui';
+import { BadgeV2 } from '@corefoundry-labs/forge-ui';
+import { AcceptanceCriterionControl } from './AcceptanceCriterionControl';
 import styles from './CriterionItem.module.css';
 
 type CriterionItemProps = {
@@ -33,11 +34,11 @@ export function CriterionItem({
       data-state={state}
     >
       {compact ? (
-        <CheckboxV2
-          aria-label={`Satisfy ${criterion.description}`}
+        <AcceptanceCriterionControl
+          label={`Satisfy ${criterion.description}`}
           checked={criterion.satisfied}
           disabled={archived}
-          onChange={(event) => onSatisfiedChange?.(event.target.checked)}
+          onChange={(satisfied) => onSatisfiedChange?.(satisfied)}
         />
       ) : (
         <BadgeV2 tone={criterion.satisfied ? 'success' : 'neutral'}>

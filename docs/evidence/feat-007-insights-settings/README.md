@@ -74,7 +74,7 @@ CoreFoundry stays at exactly 1.3.0; nothing was modified or published. Each item
 | `NavigationItemV2` active state uses `primaryContainer` (saturated brown in dark) | App shell | Nested `ThemeScope` with a derived theme | A documented navigation-selected role |
 | `validateTheme` rejects `#9ea5ad` as `onSurfaceVariant` | App shell | `--forge-text-muted` | Relax the check or document the pair |
 | `TextInputV2` has no adornment slots | Capture field | Native input in the form | `startAdornment` / `endAdornment` |
-| `CheckboxV2` has no outline-only appearance and a 44 px target around the 20 px box | Today, Work item criteria | Native-looking checkbox kept; target offset by CSS | `appearance="outline"` and a documented target offset |
+| `CheckboxV2` paints a filled box and has no glyph appearance (empty circle / bare check, no container) | Today, Work item criteria | Forge `AcceptanceCriterionControl` composes a native checkbox with a drawn mark (Work item criteria only) | A documented `appearance` (`outline` / `glyph`) and a documented touch-target offset |
 | `ListItemV2` fixes `line-height` and draws its own chevron | More, Settings | `chevron={false}` and the end slot | Documented chevron slot and line-height token |
 | `StatisticV2` fixes the label order and has no size tokens beyond `--cf-v2-statistic-*` | Insights | Local variables | Documented layout tokens |
 | No compact select / chip-toggle sizing | Filters, Work item properties, period chips | Local CSS over the public `className` | A compact density for `SelectV2` and a chip toggle group |
