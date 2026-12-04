@@ -132,6 +132,14 @@
 .main > .breadcrumb {
   display: none;
 }
+.main.boardInsets,
+.topbar.boardInsets {
+  padding-inline: 24px;
+}
+
+.main.projectsMain {
+  padding-top: 16px;
+}
 .breadcrumb {
   margin-bottom: var(--forge-space-5);
   color: var(--forge-text-muted);
@@ -228,6 +236,16 @@
   .mobileHeader > button {
     min-width: 44px;
     min-height: 44px;
+    padding: 0;
+  }
+  .mobileHeader.mobileProjectsHeader {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .mobileProjectsHeader .mobileWorkspace {
+    justify-self: center;
+  }
+  .main.projectsMain {
+    margin-top: 20px;
     padding: 0;
   }
   .mobileEpicHeader {

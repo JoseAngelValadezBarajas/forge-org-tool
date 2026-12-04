@@ -1,4 +1,4 @@
-﻿import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { act } from '@testing-library/react';
 import { waitFor, within } from '@testing-library/react';
@@ -87,7 +87,7 @@ describe('M1 application shell', () => {
       expect(
         screen.getAllByRole('button', { name: 'Workspace: Created during startup' }),
       ).toHaveLength(2);
-      expect(screen.getByRole('heading', { name: 'Your workspace, in focus' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
     });
     expect(localStorage.getItem('forge-active-workspace')).toBe(workspace.id);
   });
@@ -190,25 +190,21 @@ describe('M1 application shell', () => {
       }),
     );
     renderRoute('/planning/w1/p1/epics/e1');
-    expect(await screen.findByRole('heading', { name: 'Release' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Board' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('main')).toHaveTextContent('Atlas / Release'));
     const topbarNavigation = screen.getByRole('navigation', { name: 'Current location' });
     expect(
       await within(topbarNavigation).findByRole('button', { name: 'Workspace: Research' }),
     ).toBeInTheDocument();
-    expect(within(topbarNavigation).getByRole('link', { name: 'Atlas' })).toHaveAttribute(
+    expect(within(topbarNavigation).getByRole('link', { name: 'Projects' })).toHaveAttribute(
+      'href',
+      '/overview',
+    );
+    expect(within(topbarNavigation).getByText('Board')).toHaveAttribute('aria-current', 'page');
+    expect(within(screen.getByRole('main')).getByRole('link', { name: 'Atlas' })).toHaveAttribute(
       'href',
       '/projects/w1/p1',
     );
-    expect(within(topbarNavigation).getByRole('link', { name: 'EPICS' })).toHaveAttribute(
-      'href',
-      '/planning/w1/p1',
-    );
-    expect(within(topbarNavigation).getByText('Release')).toHaveAttribute('aria-current', 'page');
-    expect(
-      within(screen.getByRole('navigation', { name: 'Breadcrumb' })).getByRole('link', {
-        name: 'Atlas',
-      }),
-    ).toHaveAttribute('href', '/planning/w1/p1');
   });
 
   it('exposes the Figma sidebar hierarchy and keeps workspace controls in the shell', async () => {
@@ -497,11 +493,10 @@ describe('M1 application shell', () => {
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     fireEvent.click(await screen.findByRole('button', { name: 'Go to Project: FormiAI' }));
     expect(
-      await within(screen.getByRole('navigation', { name: 'Current location' })).findByRole(
-        'link',
-        { name: 'FormiAI' },
+      await within(screen.getByRole('navigation', { name: 'Current location' })).findByText(
+        'FormiAI',
       ),
-    ).toHaveAttribute('href', '/projects/w1/p2');
+    ).toHaveAttribute('aria-current', 'page');
   });
 
   it('collapses the desktop sidebar into an accessible icon rail and restores the preference', async () => {
@@ -812,9 +807,7 @@ describe('M1 application shell', () => {
       '/projects/w2/p2',
     );
     expect(localStorage.getItem('forge-active-workspace')).toBe('w2');
-    expect(
-      await screen.findByRole('heading', { name: 'Your workspace, in focus' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
     app.unmount();
     renderRoute('/overview');
     const restoredSidebar = screen.getByRole('complementary');
@@ -882,7 +875,7 @@ describe('M1 application shell', () => {
           new Response(JSON.stringify([project('w2', 'p2', 'Current project')]), { status: 200 }),
         ),
       );
-    expect(await screen.findByRole('heading', { name: 'Current project' })).toBeInTheDocument();
+    expect(await screen.findByRole('article', { name: 'Current project' })).toBeInTheDocument();
     pending
       .get('w1')
       ?.forEach((resolve) =>
@@ -891,7 +884,7 @@ describe('M1 application shell', () => {
         ),
       );
     await waitFor(() =>
-      expect(screen.queryByRole('heading', { name: 'Stale project' })).not.toBeInTheDocument(),
+      expect(screen.queryByRole('article', { name: 'Stale project' })).not.toBeInTheDocument(),
     );
   });
 

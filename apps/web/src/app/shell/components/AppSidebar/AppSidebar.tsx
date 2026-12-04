@@ -23,10 +23,16 @@ export function AppSidebar({ shell }: { shell: ApplicationShell }) {
     setSidebarCollapsed,
     projectWorkspaceId,
     projects,
+    location,
+    projectsHeader,
     settingsPath,
     go,
   } = shell;
   const counts = useTodayCounts();
+  const projectLinks =
+    projectsHeader || location.pathname === '/overview'
+      ? projects.filter((project) => project.name.trim().toLowerCase() !== 'inbox')
+      : projects;
   const toggleLabel = sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar';
   const countFor = (id: DestinationId): number =>
     id === 'today' ? (counts?.today ?? 0) : id === 'inbox' ? (counts?.inbox ?? 0) : 0;
@@ -120,10 +126,10 @@ export function AppSidebar({ shell }: { shell: ApplicationShell }) {
               </div>
               {projectWorkspaceId !== navigationWorkspaceId ? (
                 <span className={styles.empty}>Loading projects…</span>
-              ) : projects.length === 0 ? (
+              ) : projectLinks.length === 0 ? (
                 <span className={styles.empty}>No active projects</span>
               ) : (
-                projects.map((project) => (
+                projectLinks.map((project) => (
                   <NavigationItem
                     key={project.id}
                     to={`/projects/${navigationWorkspaceId}/${project.id}`}

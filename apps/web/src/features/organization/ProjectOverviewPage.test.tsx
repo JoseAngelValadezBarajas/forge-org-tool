@@ -153,58 +153,28 @@ describe('Project Overview route', () => {
     localStorage.clear();
   });
 
-  it('renders persisted metadata, every real count, bounded priority ordering, and scoped links', async () => {
+  it('renders persisted counts and scoped project, Epic and transfer links', async () => {
     renderOverview();
     expect(screen.getByRole('status', { name: 'Loading project overview' })).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Atlas' })).toBeInTheDocument();
+    expect(screen.getByText('1 epics · 6 elementos · Research')).toBeVisible();
+    fireEvent.click(screen.getByLabelText('Project actions'));
     const details = screen.getByRole('region', { name: 'Project details' });
-    expect(details).toHaveTextContent('Research');
     expect(details).toHaveTextContent('Persisted project notes');
     expect(details).toHaveTextContent('active');
-    expect(within(details).getByText(dates.created_at)).toBeVisible();
     expect(within(details).getByText(dates.updated_at)).toBeVisible();
-    const summary = within(screen.getByRole('region', { name: 'Project summary' }));
-    for (const [label, value] of [
-      ['Features', '6'],
-      ['Tasks', '2'],
-      ['Epics', '1'],
-      ['Acceptance criteria', '1 / 3'],
-      ['Dependencies', '1'],
-    ]) {
-      expect(summary.getByText(label!).closest('article')).toHaveTextContent(value!);
-    }
-    const pending = within(screen.getByRole('region', { name: 'Pending Features' }));
-    expect(pending.getAllByRole('link').map((link) => link.textContent)).toEqual([
-      'Pending critical',
-      'Newer high',
-      'Older high',
-      'Medium work',
-    ]);
-    expect(pending.getByRole('link', { name: 'Pending critical' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Board' })).toHaveAttribute(
       'href',
-      '/planning/w1/p1/features/Pending critical',
-    );
-    expect(screen.getByRole('link', { name: 'Open planning board' })).toHaveAttribute(
-      'href',
-      '/planning/w1/p1',
+      '/planning/w1/p1/board',
     );
     expect(screen.getByRole('link', { name: 'Transfer / export' })).toHaveAttribute(
       'href',
       '/transfer/w1/p1',
     );
-    expect(screen.getByRole('link', { name: 'Back to Organization' })).toHaveAttribute(
-      'href',
-      '/overview',
-    );
     expect(organizationApi.getProject).toHaveBeenCalledWith('w1', 'p1');
     expect(organizationApi.planningOverview).toHaveBeenCalledWith('w1', 'p1');
-    for (const item of features) {
-      expect(organizationApi.listTasks).toHaveBeenCalledWith('w1', 'p1', item.id);
-      expect(organizationApi.listCriteria).toHaveBeenCalledWith('w1', 'p1', item.id);
-    }
-    for (const operation of ['listDependencies'] as const) {
-      expect(organizationApi[operation]).toHaveBeenCalledWith('w1', 'p1');
-    }
+    expect(organizationApi.listTasks).not.toHaveBeenCalled();
+    expect(organizationApi.listCriteria).not.toHaveBeenCalled();
   });
 
   it('reconciles total Epic count across workflow, archived, and unsupported records', async () => {
@@ -228,25 +198,21 @@ describe('Project Overview route', () => {
     });
     renderOverview();
     await screen.findByRole('heading', { name: 'Atlas' });
-    const summary = within(screen.getByRole('region', { name: 'Project summary' }));
-    expect(summary.getByText('Epics').closest('article')).toHaveTextContent('3');
-    expect(summary.getByText('Epics').closest('article')).toHaveTextContent(
-      '1 in workflow · 1 archived · 1 legacy',
-    );
+    expect(screen.getByRole('heading', { name: /Epics activos/ })).toHaveTextContent('2');
+    expect(screen.getByRole('link', { name: 'Custom state Epic' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Archived Epic' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: 'Epics' }));
+    expect(await screen.findByRole('link', { name: 'Archived Epic' })).toBeVisible();
   });
 
-  it('supports all priority levels when fewer than four Features are pending', async () => {
+  it('includes unassigned items even when the project has no Epics', async () => {
     vi.mocked(organizationApi.planningOverview).mockResolvedValue({
       epics: [],
       unassigned_features: [features[1]!, features[4]!, features[3]!],
     });
     renderOverview();
-    await screen.findByRole('heading', { name: 'Atlas' });
-    expect(
-      within(screen.getByRole('region', { name: 'Pending Features' }))
-        .getAllByRole('link')
-        .map((link) => link.textContent),
-    ).toEqual(['Pending critical', 'Medium work', 'Newest low']);
+    expect(await screen.findByText('0 epics · 3 elementos · Research')).toBeVisible();
+    expect(screen.getByText('No active Epics yet.')).toBeVisible();
   });
 
   it('saves changed fields and displays the returned persisted values', async () => {
@@ -258,6 +224,7 @@ describe('Project Overview route', () => {
     });
     renderOverview();
     await screen.findByRole('heading', { name: 'Atlas' });
+    fireEvent.click(screen.getByLabelText('Project actions'));
     fireEvent.click(screen.getByRole('button', { name: 'Edit project' }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Project name' }), {
       target: { value: 'New Atlas' },
@@ -283,6 +250,7 @@ describe('Project Overview route', () => {
     );
     renderOverview();
     await screen.findByRole('heading', { name: 'Atlas' });
+    fireEvent.click(screen.getByLabelText('Project actions'));
     fireEvent.click(screen.getByRole('button', { name: 'Edit project' }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Project name' }), {
       target: { value: 'Duplicate' },
@@ -313,6 +281,7 @@ describe('Project Overview route', () => {
       .mockResolvedValueOnce(project);
     renderOverview();
     await screen.findByRole('heading', { name: 'Atlas' });
+    fireEvent.click(screen.getByLabelText('Project actions'));
     fireEvent.click(screen.getByRole('button', { name: 'Archive project' }));
     let dialog = within(screen.getByRole('dialog', { name: 'Archive project?' }));
     fireEvent.click(dialog.getByRole('button', { name: 'Cancel' }));
@@ -352,7 +321,9 @@ describe('Project Overview route', () => {
       new Error('Restore unavailable'),
     );
     renderOverview();
-    fireEvent.click(await screen.findByRole('button', { name: 'Restore project' }));
+    await screen.findByRole('heading', { name: 'Atlas' });
+    fireEvent.click(screen.getByLabelText('Project actions'));
+    fireEvent.click(screen.getByRole('button', { name: 'Restore project' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Restore unavailable');
     expect(screen.getByRole('region', { name: 'Project details' })).toHaveTextContent('archived');
     expect(screen.queryByText('Project restored')).not.toBeInTheDocument();
@@ -367,7 +338,7 @@ describe('Project Overview route', () => {
     vi.mocked(organizationApi.getProject).mockRejectedValueOnce(new Error('Project unavailable'));
     renderOverview();
     expect(await screen.findByRole('alert')).toHaveTextContent('Project unavailable');
-    expect(screen.queryByRole('region', { name: 'Project summary' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Epics activos/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Retry loading overview' }));
     expect(await screen.findByRole('heading', { name: 'Atlas' })).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -389,19 +360,19 @@ describe('Project Overview route', () => {
       expect(await screen.findByRole('alert')).toBeVisible();
       expect(screen.getByRole('button', { name: 'Retry loading overview' })).toBeEnabled();
       expect(screen.queryByRole('heading', { name: 'Atlas' })).not.toBeInTheDocument();
-      expect(screen.queryByRole('region', { name: 'Project summary' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: /Epics activos/ })).not.toBeInTheDocument();
     },
   );
 
   it('does not turn a planning failure into successful zero counts', async () => {
-    vi.mocked(organizationApi.listCriteria).mockRejectedValueOnce(
-      new Error('Criteria unavailable'),
+    vi.mocked(organizationApi.planningOverview).mockRejectedValueOnce(
+      new Error('Planning unavailable'),
     );
     renderOverview();
-    expect(await screen.findByRole('alert')).toHaveTextContent('Criteria unavailable');
-    expect(screen.queryByRole('region', { name: 'Project summary' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Planning unavailable');
+    expect(screen.queryByRole('heading', { name: /Epics activos/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Retry loading overview' }));
-    expect(await screen.findByRole('region', { name: 'Project summary' })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: /Epics activos/ })).toBeVisible();
   });
 
   it('keeps shell project context on Overview while Planning still opens the board', async () => {
@@ -411,12 +382,9 @@ describe('Project Overview route', () => {
     const primary = within(screen.getByRole('navigation', { name: 'Primary navigation' }));
     expect(primary.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/overview');
     expect(nav.getByRole('link', { name: 'Atlas' })).toHaveAttribute('href', '/projects/w1/p1');
-    const breadcrumb = within(screen.getByRole('navigation', { name: 'Breadcrumb' }));
-    expect(breadcrumb.getByRole('link', { name: 'Project board' })).toHaveAttribute(
-      'href',
-      '/planning/w1/p1',
-    );
-    expect(breadcrumb.getByText('Overview')).toHaveAttribute('aria-current', 'page');
+    const breadcrumb = within(screen.getByRole('navigation', { name: 'Current location' }));
+    expect(breadcrumb.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/overview');
+    expect(breadcrumb.getByText('Atlas')).toHaveAttribute('aria-current', 'page');
   });
 
   it('routes Organization project entry points to the Board and retains Overview management access', async () => {
@@ -435,11 +403,6 @@ describe('Project Overview route', () => {
         name: 'Atlas',
       }),
     ).toHaveAttribute('href', '/projects/w1/p1');
-    expect(screen.getByRole('link', { name: 'Open Board' })).toHaveAttribute(
-      'href',
-      '/planning/w1/p1',
-    );
-    expect(screen.getByRole('button', { name: 'Archive' })).toBeEnabled();
     const projectNavigation = within(
       screen.getByRole('navigation', { name: 'Project navigation' }),
     );
@@ -450,8 +413,10 @@ describe('Project Overview route', () => {
       'aria-current',
       'page',
     );
-    fireEvent.click(screen.getByRole('link', { name: 'Open Board' }));
-    expect(await screen.findByLabelText('Epic workflow board')).toBeInTheDocument();
+    fireEvent.click(within(screen.getByRole('article', { name: 'Atlas' })).getByRole('link'));
+    await screen.findByRole('heading', { name: 'Atlas' });
+    fireEvent.click(screen.getByRole('link', { name: 'Board' }));
+    expect(await screen.findByRole('region', { name: 'Project Board' })).toBeInTheDocument();
     expect(projectNavigation.getByRole('link', { name: 'Atlas' })).toHaveAttribute(
       'href',
       '/projects/w1/p1',

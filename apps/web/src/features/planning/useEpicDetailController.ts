@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type TouchEvent } from 'react';
 import { useIsMobile } from '../../platform/useIsMobile';
 import { useParams } from 'react-router-dom';
 import {
@@ -10,7 +10,10 @@ import {
   type Project,
   type WorkspaceTag,
 } from '@forge-org/api-client';
-import { PLANNING_COLUMN_STATUSES } from './components/KanbanColumn/KanbanColumn';
+import {
+  PLANNING_COLUMN_STATUSES,
+  type PlanningColumnStatus,
+} from './components/KanbanColumn/KanbanColumn';
 import { usePointerKanbanDrag } from './usePointerKanbanDrag';
 
 export const statuses: EpicStatus[] = ['backlog', 'ready', 'in_progress', 'verify', 'done'];
@@ -33,6 +36,10 @@ export function useEpicDetailController() {
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
   const [createItemOpen, setCreateItemOpen] = useState(false);
+  const [createStatus, setCreateStatus] = useState<PlanningColumnStatus>('backlog');
+  const [createError, setCreateError] = useState('');
+  const creating = useRef(false);
+  const moving = useRef(new Set<string>());
   const [newItemTitle, setNewItemTitle] = useState('');
   const [newItemKind, setNewItemKind] = useState<'story' | 'bug'>('story');
   const [newItemTags, setNewItemTags] = useState<string[]>([]);
@@ -41,9 +48,9 @@ export function useEpicDetailController() {
   const [newBugExpected, setNewBugExpected] = useState('');
   const [newBugActual, setNewBugActual] = useState('');
   const [workspaceTags, setWorkspaceTags] = useState<WorkspaceTag[]>([]);
-  const [mobileStatus, setMobileStatus] = useState('ready');
+  const [mobileStatus, setMobileStatus] = useState<PlanningColumnStatus>('in_progress');
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const isMobile = useIsMobile();
-  const [mobileCardDetails, setMobileCardDetails] = useState<Record<string, string>>({});
 
   useEffect(() => {
     currentEpicId.current = epicId;
@@ -62,13 +69,21 @@ export function useEpicDetailController() {
         const match = overview.epics.find(
           (item) => item.id === epicId && item.project_id === projectId,
         );
-        if (!match) throw new Error('Epic not found in this project.');
+        if (nextProject.id !== projectId || nextProject.workspace_id !== workspaceId) {
+          throw new Error('Project not found in this workspace.');
+        }
+        if (epicId && !match) throw new Error('Epic not found in this project.');
         setProject(nextProject);
-        setEpic(match);
-        setTitle(match.title);
-        setDescription(match.description ?? '');
-        setStatus(match.status);
-        setFeatures(match.features);
+        setEpic(match ?? null);
+        setTitle(match?.title ?? '');
+        setDescription(match?.description ?? '');
+        setStatus(match?.status ?? 'backlog');
+        setFeatures(
+          match?.features ?? [
+            ...overview.epics.filter((item) => !item.archived_at).flatMap((item) => item.features),
+            ...overview.unassigned_features,
+          ],
+        );
       } catch (cause) {
         if (isCurrent())
           setError(cause instanceof Error ? cause.message : 'Unable to load Epic detail.');
@@ -98,37 +113,6 @@ export function useEpicDetailController() {
     };
   }, [workspaceId]);
 
-  useEffect(() => {
-    if (!isMobile || features.length === 0) return;
-    let current = true;
-    void Promise.all(
-      features.map(async (feature) => {
-        try {
-          if (feature.kind === 'bug') {
-            const attachments = await organizationApi.listBugAttachments(
-              workspaceId,
-              projectId,
-              feature.id,
-            );
-            return [
-              feature.id,
-              attachments.length ? 'Screenshot attached' : 'No screenshot',
-            ] as const;
-          }
-          const criteria = await organizationApi.listCriteria(workspaceId, projectId, feature.id);
-          return [feature.id, `${criteria.length} acceptance criteria`] as const;
-        } catch {
-          return [feature.id, ''] as const;
-        }
-      }),
-    ).then((entries) => {
-      if (current) setMobileCardDetails(Object.fromEntries(entries));
-    });
-    return () => {
-      current = false;
-    };
-  }, [features, isMobile, projectId, workspaceId]);
-
   async function save(event: FormEvent) {
     event.preventDefault();
     if (!epic || epic.id !== epicId || project?.status !== 'active' || !title.trim()) return;
@@ -157,6 +141,9 @@ export function useEpicDetailController() {
     feature: Feature,
     values: { status?: Feature['status']; priority?: Feature['priority'] },
   ) {
+    if (readOnly || moving.current.has(feature.id)) return;
+    moving.current.add(feature.id);
+    setError('');
     try {
       const updated = await organizationApi.updateFeature(
         workspaceId,
@@ -167,12 +154,44 @@ export function useEpicDetailController() {
       setFeatures((items) => items.map((item) => (item.id === updated.id ? updated : item)));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Unable to update Work Item.');
+    } finally {
+      moving.current.delete(feature.id);
     }
+  }
+
+  function openCreate(status: PlanningColumnStatus = 'backlog') {
+    setCreateStatus(status);
+    setCreateError('');
+    setCreateItemOpen(true);
+  }
+
+  function changeColumn(direction: -1 | 1) {
+    const index = PLANNING_COLUMN_STATUSES.findIndex(({ value }) => value === mobileStatus);
+    const next = PLANNING_COLUMN_STATUSES[index + direction];
+    if (next) setMobileStatus(next.value);
+  }
+
+  function startSwipe(event: TouchEvent) {
+    const touch = event.touches[0];
+    swipeStart.current =
+      event.touches.length === 1 && touch ? { x: touch.clientX, y: touch.clientY } : null;
+  }
+
+  function finishSwipe(event: TouchEvent) {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch || event.touches.length > 0) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.5) changeColumn(dx < 0 ? 1 : -1);
   }
 
   async function createWorkItem(event: FormEvent) {
     event.preventDefault();
-    if (!newItemTitle.trim() || readOnly) return;
+    if (!newItemTitle.trim() || readOnly || creating.current) return;
+    creating.current = true;
+    setCreateError('');
     const details =
       newItemKind === 'bug'
         ? {
@@ -190,7 +209,7 @@ export function useEpicDetailController() {
         projectId,
         newItemTitle.trim(),
         epicId,
-        details,
+        { ...details, status: createStatus },
       );
       setFeatures((items) => [...items, created]);
       setNewItemTitle('');
@@ -201,7 +220,9 @@ export function useEpicDetailController() {
       setError('');
       setCreateItemOpen(false);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Unable to create Work Item.');
+      setCreateError(cause instanceof Error ? cause.message : 'Unable to create Work Item.');
+    } finally {
+      creating.current = false;
     }
   }
 
@@ -259,6 +280,11 @@ export function useEpicDetailController() {
     setEditing,
     createItemOpen,
     setCreateItemOpen,
+    createError,
+    openCreate,
+    changeColumn,
+    startSwipe,
+    finishSwipe,
     newItemTitle,
     setNewItemTitle,
     newItemKind,
@@ -277,7 +303,6 @@ export function useEpicDetailController() {
     mobileStatus,
     setMobileStatus,
     isMobile,
-    mobileCardDetails,
     load,
     save,
     moveFeature,

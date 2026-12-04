@@ -65,6 +65,9 @@ function ApplicationShell() {
     activeWorkspace,
     workspaceFallbackName,
     isMobileEpicBoard,
+    isBoard,
+    isProjectOverview,
+    projectsHeader,
     activeProject,
     activeEpic,
     isPlanningContext,
@@ -102,12 +105,17 @@ function ApplicationShell() {
       >
         <NavigationThemeScope>
           <header
-            className={`${styles.mobileHeader} ${isMobileEpicBoard ? styles.mobileEpicHeader : ''}`}
+            className={`${styles.mobileHeader} ${projectsHeader ? styles.mobileProjectsHeader : ''}`}
             aria-label="Workspace controls"
             data-hc-bridge=""
             data-node-id={isMobileEpicBoard ? '348:211' : undefined}
           >
-            {isNewTask ? (
+            {projectsHeader ? (
+              <Link to="/overview" className={styles.backLink}>
+                <FigmaIcon name="ArrowLeft" size={20} />
+                <span>Projects</span>
+              </Link>
+            ) : isNewTask ? (
               <Link to="/inbox" className={styles.backLink}>
                 <FigmaIcon name="ArrowLeft" size={20} />
                 <span>Inbox</span>
@@ -118,16 +126,14 @@ function ApplicationShell() {
                 <span className={styles.mark} aria-hidden="true">
                   F
                 </span>
-                {isMobileEpicBoard ? (
-                  (activeProject?.name ?? 'FORGE ORG TOOL')
-                ) : (
-                  <span className={styles.brandText}>FORGE</span>
-                )}
+                <span className={styles.brandText}>FORGE</span>
               </Link>
             )}
-            <ButtonV2 variant="ghost" onClick={() => setPaletteOpen(true)} aria-label="Search">
-              {isMobileEpicBoard ? '⌕' : <FigmaIcon name="Search" size={20} />}
-            </ButtonV2>
+            {!projectsHeader && (
+              <ButtonV2 variant="ghost" onClick={() => setPaletteOpen(true)} aria-label="Search">
+                <FigmaIcon name="Search" size={20} />
+              </ButtonV2>
+            )}
             <div className={styles.mobileWorkspace}>
               <WorkspaceSwitcher
                 value={navigationWorkspaceId}
@@ -154,7 +160,7 @@ function ApplicationShell() {
             data-node-id={isMobileEpicBoard ? '348:215' : undefined}
           >
             <header
-              className={styles.topbar}
+              className={`${styles.topbar} ${isBoard ? styles.boardInsets : ''}`}
               data-testid="app-topbar"
               data-hc-bridge=""
               data-node-id="344:105"
@@ -177,7 +183,15 @@ function ApplicationShell() {
                   currentName={activeWorkspace?.name ?? workspaceFallbackName}
                 />
                 <span aria-hidden="true">/</span>
-                {context ? (
+                {isBoard || isProjectOverview ? (
+                  <>
+                    <Link to="/overview">Projects</Link>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">
+                      {isBoard ? 'Board' : (activeProject?.name ?? 'Project')}
+                    </span>
+                  </>
+                ) : context ? (
                   <>
                     <Link to={`/projects/${context.workspaceId}/${context.projectId}`}>
                       {activeProject?.name ?? 'Project'}
@@ -239,15 +253,17 @@ function ApplicationShell() {
             </header>
             <main
               id="main"
-              className={styles.main}
+              className={`${styles.main} ${isBoard ? styles.boardInsets : ''} ${projectsHeader || location.pathname === '/overview' ? styles.projectsMain : ''}`}
               data-node-id={isMobileEpicBoard ? undefined : '344:81'}
             >
-              <Breadcrumbs
-                pathname={location.pathname}
-                isMobileEpicBoard={isMobileEpicBoard}
-                workspaceName={activeWorkspace?.name}
-                projectName={activeProject?.name}
-              />
+              {!projectsHeader && location.pathname !== '/overview' && (
+                <Breadcrumbs
+                  pathname={location.pathname}
+                  isMobileEpicBoard={isMobileEpicBoard}
+                  workspaceName={activeWorkspace?.name}
+                  projectName={activeProject?.name}
+                />
+              )}
               <Routes key={storageRevision}>
                 <Route path="/" element={<TodayRoute />} />
                 <Route path="/inbox" element={<InboxPage />} />
@@ -292,6 +308,10 @@ function ApplicationShell() {
                 />
                 <Route
                   path="/planning/:workspaceId/:projectId/epics/:epicId"
+                  element={<EpicDetailPage />}
+                />
+                <Route
+                  path="/planning/:workspaceId/:projectId/board"
                   element={<EpicDetailPage />}
                 />
                 <Route

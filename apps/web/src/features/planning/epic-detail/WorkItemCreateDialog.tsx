@@ -1,4 +1,5 @@
 import {
+  AlertV2,
   ButtonV2,
   DialogV2,
   MultiSelect,
@@ -13,6 +14,8 @@ import type { EpicDetailModel } from './model';
 type Props = Pick<
   EpicDetailModel,
   | 'epic'
+  | 'project'
+  | 'createError'
   | 'createItemOpen'
   | 'setCreateItemOpen'
   | 'newItemTitle'
@@ -35,6 +38,8 @@ type Props = Pick<
 
 export function WorkItemCreateDialog({
   epic,
+  project,
+  createError,
   createItemOpen,
   setCreateItemOpen,
   newItemTitle,
@@ -60,9 +65,10 @@ export function WorkItemCreateDialog({
         if (!nextOpen) setCreateItemOpen(false);
       }}
       title="Create Work Item"
-      description={`Add a Story or Bug to ${epic.title}.`}
+      description={`Add a Story or Bug to ${epic?.title ?? project?.name ?? 'this project'}.`}
       open={createItemOpen}
     >
+      {createError && <AlertV2 tone="error">{createError}</AlertV2>}
       <form className={styles.form} onSubmit={(event) => void createWorkItem(event)}>
         <fieldset className={styles.kindChoice}>
           <legend>Work Item type</legend>

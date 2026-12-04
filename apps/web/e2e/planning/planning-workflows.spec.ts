@@ -502,27 +502,18 @@ test('PA-PLAN-003 Epic detail edits and linked Feature navigation persist', asyn
   await expect(epicDialog).not.toBeVisible();
 
   await page.getByRole('link', { name: `Epic ${suffix}`, exact: true }).click();
-  await expect(page.getByRole('heading', { name: `Epic ${suffix}`, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Board', exact: true })).toBeVisible();
+  await expect(page.getByRole('main')).toContainText(`Epic ${suffix}`);
   const epicBoard = page.getByRole('region', { name: 'Epic Board', exact: true });
   await expect(epicBoard).toBeVisible();
-  const featureDialog = await openWorkItemDialog(page);
+  await page.getByRole('button', { name: 'Add work item to In progress', exact: true }).click();
+  const featureDialog = page.getByRole('dialog', { name: 'Create Work Item' });
   await featureDialog.getByLabel('Work Item title').fill(`Feature ${suffix}`);
   await featureDialog.getByRole('button', { name: 'Create Work Item', exact: true }).click();
   await expect(featureDialog).not.toBeVisible();
-  if (test.info().project.name === 'chromium-mobile') {
-    const otherStatuses = page.locator('details').filter({
-      has: page.locator('summary').filter({ hasText: /^Other workflow statuses/ }),
-    });
-    await otherStatuses.getByText('Other workflow statuses', { exact: true }).click();
-    await expect(
-      otherStatuses.getByRole('link', { name: `Feature ${suffix}`, exact: true }),
-    ).toBeVisible();
-  } else {
-    await expect(
-      epicBoard.getByRole('link', { name: `Feature ${suffix}`, exact: true }),
-    ).toBeVisible();
-  }
+  await expect(epicBoard.getByRole('link', { name: `Feature ${suffix}`, exact: true })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath('epic-detail.png'), fullPage: true });
+  await page.getByText('Epic actions', { exact: true }).click();
   await page.getByRole('button', { name: 'Edit Epic', exact: true }).click();
   const editDialog = page.getByRole('dialog', { name: 'Edit Epic', exact: true });
   await expect(editDialog.getByLabel('Epic title')).toHaveValue(`Epic ${suffix}`);
@@ -538,19 +529,15 @@ test('PA-PLAN-003 Epic detail edits and linked Feature navigation persist', asyn
   );
   expect(epic).toMatchObject({ status: 'in_progress' });
   await page.reload();
-  await expect(
-    page.getByRole('heading', { name: `Updated Epic ${suffix}`, exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole('main')).toContainText(`Updated Epic ${suffix}`);
+  await page.getByText('Epic actions', { exact: true }).click();
   await page.getByRole('button', { name: 'Edit Epic', exact: true }).click();
   await expect(editDialog.getByLabel('Epic title')).toHaveValue(`Updated Epic ${suffix}`);
   await expect(editDialog.getByLabel('Epic status')).toHaveValue('in_progress');
   await editDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(editDialog).not.toBeVisible();
-  if (test.info().project.name === 'chromium-mobile') {
-    await page.getByText('Other workflow statuses', { exact: true }).click();
-  }
   await page.getByRole('link', { name: `Feature ${suffix}` }).click();
-  await expect(page.getByRole('heading', { name: 'Work item detail', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: `Feature ${suffix}`, exact: true })).toBeVisible();
   overview = await (await page.request.get(overviewPath)).json();
   epic = overview.epics.find((item: { title: string }) => item.title === `Updated Epic ${suffix}`);
   expect(epic.features.map((item: { title: string }) => item.title)).toContain(`Feature ${suffix}`);
@@ -671,6 +658,7 @@ test('PA-PLAN-005 Epics and Work Items persist across all five workflow columns'
       await page.getByLabel(`Status for Epic ${epicTitle}`).selectOption(status);
     } else {
       await page.getByRole('link', { name: epicTitle, exact: true }).click();
+      await page.getByText('Epic actions', { exact: true }).click();
       await page.getByRole('button', { name: 'Edit Epic', exact: true }).click();
       const editDialog = page.getByRole('dialog', { name: 'Edit Epic', exact: true });
       await editDialog.getByLabel('Epic status').selectOption(status);
@@ -711,3 +699,4 @@ test('PA-PLAN-005 Epics and Work Items persist across all five workflow columns'
     ).toBeVisible();
   }
 });
+

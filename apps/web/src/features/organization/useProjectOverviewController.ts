@@ -1,23 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { organizationApi, type Feature, type Project, type Workspace } from '@forge-org/api-client';
+import {
+  organizationApi,
+  type PlanningOverview,
+  type Project,
+  type Workspace,
+} from '@forge-org/api-client';
 
-type Overview = {
-  project: Project;
-  workspace: Workspace;
-  features: Feature[];
-  tasks: number;
-  epics: number;
-  epicBreakdown: { workflow: number; archived: number; legacy: number };
-  criteria: number;
-  satisfiedCriteria: number;
-  dependencies: number;
-};
+type Overview = { project: Project; workspace: Workspace; planning: PlanningOverview };
 
 type Mutation = 'save' | 'archive' | 'restore';
 
 type MutationError = { message: string; action: Mutation };
-
-const priorities: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3 };
 
 function assertProjectScope(project: Project, workspaceId: string, projectId: string) {
   if (!project || project.id !== projectId || project.workspace_id !== workspaceId) {
@@ -33,43 +26,8 @@ async function loadOverview(workspaceId: string, projectId: string): Promise<Ove
   assertProjectScope(project, workspaceId, projectId);
   const workspace = workspaces.find((item) => item.id === workspaceId);
   if (!workspace) throw new Error('Owning Workspace not found.');
-  const [planning, dependencies] = await Promise.all([
-    organizationApi.planningOverview(workspaceId, projectId),
-    organizationApi.listDependencies(workspaceId, projectId),
-  ]);
-  const features = planning.epics
-    .flatMap((epic) => epic.features)
-    .concat(planning.unassigned_features);
-  const records = await Promise.all(
-    features.map(async (feature) => {
-      const [tasks, criteria] = await Promise.all([
-        organizationApi.listTasks(workspaceId, projectId, feature.id),
-        organizationApi.listCriteria(workspaceId, projectId, feature.id),
-      ]);
-      return { tasks, criteria };
-    }),
-  );
-  const criteria = records.flatMap((record) => record.criteria);
-  const supportedEpicStatuses = new Set(['backlog', 'ready', 'in_progress', 'verify', 'done']);
-  return {
-    project,
-    workspace,
-    features,
-    tasks: records.reduce((total, record) => total + record.tasks.length, 0),
-    epics: planning.epics.length,
-    epicBreakdown: {
-      workflow: planning.epics.filter(
-        (epic) => !epic.archived_at && supportedEpicStatuses.has(epic.status),
-      ).length,
-      archived: planning.epics.filter((epic) => Boolean(epic.archived_at)).length,
-      legacy: planning.epics.filter(
-        (epic) => !epic.archived_at && !supportedEpicStatuses.has(epic.status),
-      ).length,
-    },
-    criteria: criteria.length,
-    satisfiedCriteria: criteria.filter((criterion) => criterion.satisfied).length,
-    dependencies: dependencies.length,
-  };
+  const planning = await organizationApi.planningOverview(workspaceId, projectId);
+  return { project, workspace, planning };
 }
 
 export function useProjectOverviewController({
@@ -82,6 +40,8 @@ export function useProjectOverviewController({
   const [overview, setOverview] = useState<Overview | null>(null);
   const [loadError, setLoadError] = useState('');
   const [attempt, setAttempt] = useState(0);
+  const [epicOpen, setEpicOpen] = useState(false);
+  const [epicError, setEpicError] = useState('');
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -134,6 +94,7 @@ export function useProjectOverviewController({
             );
       assertProjectScope(project, workspaceId, projectId);
       setOverview((data) => data && { ...data, project });
+      window.dispatchEvent(new Event('forge:projects-changed'));
       if (action === 'save') setEditing(false);
       setSuccess(
         action === 'save'
@@ -158,16 +119,56 @@ export function useProjectOverviewController({
     void mutate('save');
   }
 
-  const project = overview?.project;
-  const pending =
-    overview?.features
-      .filter((feature) => feature.status !== 'done')
-      .sort(
-        (left, right) =>
-          (priorities[left.priority] ?? 4) - (priorities[right.priority] ?? 4) ||
-          Date.parse(right.updated_at) - Date.parse(left.updated_at),
-      )
-      .slice(0, 4) ?? [];
+  function openEpic(open: boolean) {
+    setEpicError('');
+    setEpicOpen(open);
+  }
+
+  async function createEpic(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (overview?.project.status !== 'active' || overview.workspace.archived_at || inFlight.current)
+      return;
+    const data = new FormData(event.currentTarget);
+    const title = String(data.get('title') ?? '').trim();
+    if (!title) return;
+    inFlight.current = true;
+    setBusy(true);
+    setEpicError('');
+    try {
+      const epic = await organizationApi.createEpic(
+        workspaceId,
+        projectId,
+        title,
+        String(data.get('description') ?? '').trim(),
+      );
+      setOverview(
+        (current) =>
+          current && {
+            ...current,
+            planning: {
+              ...current.planning,
+              epics: [...current.planning.epics, { ...epic, features: [] }],
+            },
+          },
+      );
+      setEpicOpen(false);
+    } catch (cause) {
+      setEpicError(cause instanceof Error ? cause.message : 'Unable to create Epic.');
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  }
+
+  const activeEpics = overview?.planning.epics.filter((epic) => !epic.archived_at) ?? [];
+  const featureCount = activeEpics.reduce(
+    (sum, epic) => sum + epic.features.length,
+    overview?.planning.unassigned_features.length ?? 0,
+  );
+  const progress = activeEpics
+    .flatMap((epic) => epic.features)
+    .concat(overview?.planning.unassigned_features ?? [])
+    .filter(({ status }) => status === 'done').length;
   return {
     overview,
     loadError,
@@ -186,7 +187,13 @@ export function useProjectOverviewController({
     clearFeedback,
     mutate,
     save,
-    project,
-    pending,
+    project: overview?.project,
+    activeEpics,
+    featureCount,
+    progress: featureCount ? Math.round((progress / featureCount) * 100) : 0,
+    epicOpen,
+    epicError,
+    openEpic,
+    createEpic,
   };
 }

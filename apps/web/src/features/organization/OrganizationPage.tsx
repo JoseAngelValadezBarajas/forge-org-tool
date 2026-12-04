@@ -1,62 +1,53 @@
 import { type FormEvent } from 'react';
+import { FigmaIcon } from '../../design/figmaIcons';
 import { Link } from 'react-router-dom';
 import {
   AlertV2,
-  BadgeV2,
   ButtonV2,
   CardV2,
-  CheckboxV2,
   DialogV2,
   FeedbackStateV2,
-  FormField,
+  FormFieldV2,
+  ListItemV2,
+  ProgressV2,
   SearchField,
   TextInputV2,
-  Textarea,
+  TextareaV2,
 } from '@corefoundry-labs/forge-ui';
 import styles from './OrganizationPage.module.css';
 import { useOrganizationPage } from './useOrganizationPage';
 
 export function OrganizationPage() {
+  const model = useOrganizationPage();
   const {
-    projectDialogOpen,
-    setProjectDialogOpen,
-    filtersOpen,
-    setFiltersOpen,
     activeProjects,
-    archivedProjects,
     createWorkspace,
-    dashboardLoading,
-    dashboardSummaries,
     error,
     loading,
     projectDescription,
+    projectDialogOpen,
     projectName,
-    projects,
+    recentItems,
     retryWorkspaces,
     search,
     selectedWorkspace,
+    summaries,
     setProjectDescription,
+    setProjectDialogOpen,
     setProjectName,
     setSearch,
     setShowArchived,
+    setWorkspaceDescription,
     setWorkspaceName,
     showArchived,
-    toggleProject,
+    submitProject,
     visibleProjects,
+    workspaceDescription,
     workspaceId,
     workspaceName,
-    workspaceDescription,
-    setWorkspaceDescription,
-    recentEpics,
-    submitProject,
-  } = useOrganizationPage();
+  } = model;
 
-  if (loading)
-    return (
-      <CardV2 variant="outlined">
-        <FeedbackStateV2 state="loading" title="Loading Workspace…" />
-      </CardV2>
-    );
+  if (loading) return <FeedbackStateV2 state="loading" title="Loading workspace…" />;
   if (!selectedWorkspace) {
     return (
       <div className={styles.stack}>
@@ -74,224 +65,123 @@ export function OrganizationPage() {
     );
   }
 
-  const summaries = dashboardSummaries;
-  const epicCount = summaries.reduce((total, item) => total + item.epicCount, 0);
-  const workItemCount = summaries.reduce((total, item) => total + item.featureCount, 0);
-  const activeWorkspaceProjects = projects.filter(
-    (project) => project.workspace_id === workspaceId && project.status === 'active',
-  );
-  const visibleRecentEpics = recentEpics.filter(
-    (epic) =>
-      epic.workspaceId === workspaceId &&
-      activeWorkspaceProjects.some((project) => project.id === epic.projectId),
-  );
-
   return (
-    <div className={styles.stack}>
-      <header className={styles.pageHeading}>
-        <span className={styles.eyebrow}>WORKSPACE OVERVIEW</span>
-        <h1>Your workspace, in focus</h1>
-        <p>Pick up where you left off. Organize work without the noise.</p>
+    <div className={styles.stack} data-hc-bridge="">
+      <header className={styles.heading}>
+        <h1>Projects</h1>
+        <p>De una tarea a un proyecto completo.</p>
       </header>
-
-      {error && (
-        <AlertV2 tone="error" className={styles.pageError}>
-          {error}
-        </AlertV2>
-      )}
-      {selectedWorkspace.archived_at && (
-        <CardV2 variant="outlined" className={styles.archivedNotice}>
-          <BadgeV2 tone="warning">Archived Workspace</BadgeV2>
-          <p>This Workspace is archived. Restore it in settings to create projects.</p>
-        </CardV2>
-      )}
-
-      <section aria-labelledby="projects-heading" className={styles.projectSection}>
-        <header className={styles.projectToolbar}>
-          <div className={styles.projectTitleGroup}>
-            <h2 id="projects-heading">Projects</h2>
-            <div className={styles.filterMenu}>
-              <ButtonV2
-                variant="ghost"
-                size="sm"
-                type="button"
-                aria-label="Project filters"
-                aria-expanded={filtersOpen}
-                aria-controls="project-filter-options"
-                onClick={() => setFiltersOpen((open) => !open)}
-              >
-                Filters
-              </ButtonV2>
-              {filtersOpen && (
-                <div id="project-filter-options" className={styles.filterPopover}>
-                  <SearchField
-                    id="project-search"
-                    aria-label="Search projects"
-                    value={search}
-                    onChange={(event) => setSearch(event.target.value)}
+      {error && <AlertV2 tone="error">{error}</AlertV2>}
+      {selectedWorkspace.archived_at && <AlertV2 tone="info">This Workspace is archived. Restore it in settings to create projects.</AlertV2>}
+      <div className={styles.toolbar} role="group" aria-label="Project list controls">
+        <details className={styles.filters}>
+          <summary aria-label="Project filters">
+            {showArchived ? 'Archivados' : `Activos · ${activeProjects}`}
+          </summary>
+          <div className={styles.filterPanel}>
+            <ButtonV2 variant="ghost" onClick={() => setShowArchived(false)}>
+              Activos
+            </ButtonV2>
+            <ButtonV2 variant="ghost" onClick={() => setShowArchived(true)}>
+              Archivados
+            </ButtonV2>
+            <SearchField
+              aria-label="Search projects"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            <Link to={`/workspaces/${workspaceId}/settings`}>Workspace settings</Link>
+            <Link to={`/transfer/workspaces/${workspaceId}`}>Import Project</Link>
+          </div>
+        </details>
+        <ButtonV2
+          className={styles.archiveFilter}
+          variant="ghost"
+          aria-pressed={showArchived}
+          onClick={() => setShowArchived(!showArchived)}
+        >
+          Archivados
+        </ButtonV2>
+        {!selectedWorkspace.archived_at && (
+          <ButtonV2
+            className={styles.primary}
+            aria-label="New project"
+            onClick={() => setProjectDialogOpen(true)}
+          >
+            + Nuevo<span className={styles.desktop}> proyecto</span>
+          </ButtonV2>
+        )}
+      </div>
+      <section className={styles.projects} aria-label="Projects">
+        {visibleProjects.map((project) => {
+          const summary = summaries.get(project.id);
+          const loaded = summary && !summary.unavailable;
+          return (
+            <CardV2
+              data-layout="flow"
+              variant="outlined"
+              as="article"
+              key={project.id}
+              className={styles.project}
+              aria-label={project.name}
+              data-state={project.status === 'active' ? 'Active' : 'Archived'}
+            >
+              <Link className={styles.projectLink} to={`/projects/${workspaceId}/${project.id}`}>
+                <FigmaIcon name="Folder" size={20} />
+                <span>{project.name}</span>
+                <FigmaIcon name="ChevronRight" size={18} />
+              </Link>
+              <p>
+                {loaded
+                  ? `${summary.epicCount} epics · ${summary.featureCount} elementos`
+                  : summary?.unavailable
+                    ? 'Planning summary unavailable'
+                    : 'Loading project summary…'}
+              </p>
+              {loaded && (
+                <div className={styles.progress}>
+                  <ProgressV2
+                    className={styles.progressTrack}
+                    aria-label={`Progress for ${project.name}`}
+                    value={summary.progress}
+                    valueLabel={null}
                   />
-                  <div className={styles.archivedToggle}>
-                    <CheckboxV2
-                      checked={showArchived}
-                      onChange={(event) => setShowArchived(event.target.checked)}
-                      aria-label="Show archived"
-                    />
-                    <span>Show archived</span>
-                  </div>
-                  <Link to={`/workspaces/${workspaceId}/settings`}>Workspace settings</Link>
-                  <p>
-                    {activeProjects} active · {archivedProjects} archived
-                  </p>
+                  <span aria-hidden="true">{summary.progress}%</span>
                 </div>
               )}
-            </div>
-          </div>
-          <Link className={styles.importAction} to={`/transfer/workspaces/${workspaceId}`}>
-            Import Project
-          </Link>
-          {!selectedWorkspace.archived_at && (
-            <ButtonV2
-              className={styles.newProject}
-              aria-label="New project"
-              onClick={() => setProjectDialogOpen(true)}
-            >
-              + New Project
-            </ButtonV2>
-          )}
-        </header>
-
-        <section aria-label="Workspace summary" className={styles.summaryGrid}>
-          <Summary label="Projects" value={activeProjects} detail="Active projects" />
-          <Summary
-            label="Epics"
-            value={epicCount}
-            detail={dashboardLoading ? 'Loading project summaries' : 'Across your projects'}
-          />
-          <Summary
-            label="Work items"
-            value={workItemCount}
-            detail={dashboardLoading ? 'Loading project summaries' : 'Stories and Bugs'}
-          />
-        </section>
-
-        {visibleProjects.length === 0 ? (
-          <CardV2 variant="outlined" className={styles.emptyProjects}>
-            {projects.length === 0 ? (
-              <>
-                <h3>No projects yet</h3>
-                <p>Create a project to start organizing Epics and work items.</p>
-                {!selectedWorkspace.archived_at && (
-                  <ButtonV2 onClick={() => setProjectDialogOpen(true)}>
-                    Create your first project
-                  </ButtonV2>
-                )}
-              </>
-            ) : (
-              <p>No projects match this search and archive filter.</p>
-            )}
-          </CardV2>
-        ) : (
-          <div className={styles.projects} aria-label="Projects">
-            {visibleProjects.map((project) => {
-              const summary = summaries.find((item) => item.project.id === project.id);
-              return (
-                <CardV2
-                  data-layout="flow"
-                  variant="outlined"
-                  as="article"
-                  key={project.id}
-                  className={styles.projectCard}
-                  aria-label={project.name}
-                  data-state={project.status === 'active' ? 'Active' : 'Archived'}
-                >
-                  <span className={styles.projectStatus}>
-                    PROJECT &middot; {project.status.toUpperCase()}
-                  </span>
-                  <h3>
-                    <Link to={`/planning/${workspaceId}/${project.id}`}>{project.name}</Link>
-                  </h3>
-                  <p className={styles.projectDescription}>
-                    {project.description || 'No description'}
-                  </p>
-                  <p className={styles.projectSummary}>
-                    {summary?.unavailable ? (
-                      'Planning summary unavailable'
-                    ) : summary ? (
-                      <>
-                        <span>{summary.epicCount} Epics</span>
-                        <span>{summary.featureCount} work items</span>
-                      </>
-                    ) : dashboardLoading ? (
-                      'Loading project summary…'
-                    ) : (
-                      'Summary unavailable'
-                    )}
-                  </p>
-                  <details className={styles.projectActions}>
-                    <summary>Project actions</summary>
-                    <div>
-                      <Link to={`/planning/${workspaceId}/${project.id}`}>Open Board</Link>
-                      <Link to={`/projects/${workspaceId}/${project.id}`}>Overview</Link>
-                      <ButtonV2 variant="secondary" onClick={() => void toggleProject(project)}>
-                        {project.status === 'active' ? 'Archive' : 'Restore'}
-                      </ButtonV2>
-                    </div>
-                  </details>
-                </CardV2>
-              );
-            })}
-          </div>
-        )}
-
-        {activeWorkspaceProjects.length > 0 && !selectedWorkspace.archived_at && (
-          <section
-            aria-labelledby="continue-working-heading"
-            aria-label="Continue working"
-            className={styles.continueWorking}
-          >
-            <h2 id="continue-working-heading">Continue working</h2>
-            <div className={styles.recentItems}>
-              {visibleRecentEpics.length > 0
-                ? visibleRecentEpics.map((epic) => {
-                    const { projectId } = epic;
-                    const project = projects.find((item) => item.id === projectId);
-                    return (
-                      <Link
-                        aria-label={epic.title}
-                        className={styles.recentItem}
-                        key={epic.id}
-                        to={`/planning/${workspaceId}/${projectId}/epics/${epic.id}`}
-                      >
-                        <strong>{epic.title}</strong>
-                        <span>
-                          {project?.name ?? selectedWorkspace.name} &middot; {epic.workItems}{' '}
-                          {epic.workItems === 1 ? 'work item' : 'work items'}
-                        </span>
-                      </Link>
-                    );
-                  })
-                : activeWorkspaceProjects.slice(0, 2).map((project) => {
-                    const summary = summaries.find((item) => item.project.id === project.id);
-                    return (
-                      <Link
-                        className={styles.recentItem}
-                        key={project.id}
-                        to={`/planning/${workspaceId}/${project.id}`}
-                      >
-                        <strong>{project.name}</strong>
-                        <span>
-                          {project.name} &middot;{' '}
-                          {summary && !summary.unavailable
-                            ? `${summary.featureCount} work items`
-                            : 'Open project board'}
-                        </span>
-                      </Link>
-                    );
-                  })}
-            </div>
-          </section>
-        )}
+            </CardV2>
+          );
+        })}
       </section>
+      {visibleProjects.length === 0 && (
+        <div>
+          <p>{search.trim() ? 'No projects match this search and archive filter.' : showArchived ? 'No archived projects.' : 'No active projects.'}</p>
+          {!showArchived && !search.trim() && !selectedWorkspace.archived_at && activeProjects === 0 && (
+            <ButtonV2 variant="secondary" onClick={() => setProjectDialogOpen(true)}>Create your first project</ButtonV2>
+          )}
+        </div>
+      )}
+      {!showArchived && visibleProjects.length > 0 && (
+        <section aria-label="Recent activity" className={styles.recent}>
+          <h2>Reciente</h2>
+          {recentItems.length > 0 ? (
+            recentItems
+              .slice(0, 1)
+              .map((item) => (
+                <ListItemV2
+                  key={item.href}
+                  title={item.title}
+                  secondary={`${item.project.name} · ${'feature_count' in item ? `${item.feature_count} work ${item.feature_count === 1 ? 'item' : 'items'}` : item.status.replaceAll('_', ' ')}`}
+                  control={Link}
+                  controlProps={{ to: item.href, 'aria-label': item.title }}
+                  href={item.href}
+                />
+              ))
+          ) : (
+            <p>No recent updates.</p>
+          )}
+        </section>
+      )}
 
       <DialogV2
         onOpenChange={(nextOpen) => {
@@ -303,22 +193,22 @@ export function OrganizationPage() {
       >
         {error && <AlertV2 tone="error">{error}</AlertV2>}
         <form onSubmit={(event) => void submitProject(event)} className={styles.form}>
-          <FormField label="Project name">
+          <FormFieldV2 label="Project name">
             <TextInputV2
               aria-label="Project name"
               value={projectName}
               onChange={(event) => setProjectName(event.target.value)}
               required
             />
-          </FormField>
-          <FormField label="Description">
-            <Textarea
+          </FormFieldV2>
+          <FormFieldV2 label="Description">
+            <TextareaV2
               aria-label="Project description"
               rows={3}
               value={projectDescription}
               onChange={(event) => setProjectDescription(event.target.value)}
             />
-          </FormField>
+          </FormFieldV2>
           <div className={styles.formActions}>
             <ButtonV2 type="button" variant="secondary" onClick={() => setProjectDialogOpen(false)}>
               Cancel
@@ -328,16 +218,6 @@ export function OrganizationPage() {
         </form>
       </DialogV2>
     </div>
-  );
-}
-
-function Summary({ label, value, detail }: { label: string; value: number; detail: string }) {
-  return (
-    <CardV2 data-layout="flow" variant="outlined" className={styles.metricCard}>
-      <span className={styles.metricLabel}>{label}</span>
-      <strong className={styles.metricValue}>{String(value).padStart(2, '0')}</strong>
-      <small>{detail}</small>
-    </CardV2>
   );
 }
 
@@ -360,7 +240,6 @@ function WorkspaceEmptyState({
 }) {
   return (
     <CardV2 variant="outlined" className={styles.emptyState}>
-      <BadgeV2 tone="warning">Getting started</BadgeV2>
       <h1>No workspaces yet</h1>
       <p>Create a Workspace to organize projects and planning.</p>
       {error && (
@@ -369,22 +248,22 @@ function WorkspaceEmptyState({
         </ButtonV2>
       )}
       <form onSubmit={createWorkspace} className={styles.form} aria-label="Create first workspace">
-        <FormField label="Workspace name">
+        <FormFieldV2 label="Workspace name">
           <TextInputV2
             aria-label="Workspace name"
             value={workspaceName}
             onChange={(event) => setWorkspaceName(event.target.value)}
             required
           />
-        </FormField>
-        <FormField label="Workspace description">
-          <Textarea
+        </FormFieldV2>
+        <FormFieldV2 label="Workspace description">
+          <TextareaV2
             aria-label="Workspace description"
             rows={3}
             value={workspaceDescription}
             onChange={(event) => setWorkspaceDescription(event.target.value)}
           />
-        </FormField>
+        </FormFieldV2>
         <ButtonV2 type="submit">Create Workspace</ButtonV2>
       </form>
     </CardV2>

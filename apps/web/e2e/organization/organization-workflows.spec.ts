@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 type Workspace = { id: string; name: string };
 
@@ -22,11 +22,9 @@ async function expectSelectedWorkspace(page: Page, name: string) {
   await expect(page.getByRole('button', { name: `Workspace: ${name}`, exact: true })).toBeVisible();
 }
 
-async function revealProjectActions(card: Locator) {
-  const actions = card.locator('details');
-  if (!(await actions.evaluate((element: HTMLDetailsElement) => element.open))) {
-    await actions.locator('summary').click();
-  }
+async function revealProjectActions(page: Page) {
+  const summary = page.getByLabel('Project actions');
+  if (!(await summary.evaluate((element) => element.closest('details')?.open))) await summary.click();
 }
 
 test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLite', async ({
@@ -42,7 +40,7 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
   const main = page.getByRole('main');
   await expect(
     main.getByRole('heading', {
-      name: workspaces.length > 0 ? 'Your workspace, in focus' : 'No workspaces yet',
+      name: workspaces.length > 0 ? 'Projects' : 'No workspaces yet',
       exact: true,
     }),
   ).toBeVisible();
@@ -106,28 +104,28 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
     ).toBeVisible();
   }
 
-  const projectFilters = page.getByRole('button', { name: 'Project filters' });
+  const projectFilters = page.getByLabel('Project filters');
   await projectFilters.click();
   const search = page.getByRole('searchbox', { name: 'Search projects' });
   await search.fill('missing acceptance text');
   await expect(page.getByText('No projects match this search and archive filter.')).toBeVisible();
   await search.fill(projectName);
-  const card = page.locator('[data-state="Active"]').filter({
-    has: page.getByRole('link', { name: projectName, exact: true }),
-  });
-  await expect(card).toContainText('Created through Organization UI');
-
+  await expect(projectHeading).toBeVisible();
   await projectFilters.click();
-  await revealProjectActions(card);
-  await card.getByRole('button', { name: 'Archive' }).click();
+  await projectHeading.click();
+  await revealProjectActions(page);
+  await expect(page.getByRole('region', { name: 'Project details' })).toContainText('Created through Organization UI');
+  await page.getByRole('button', { name: 'Archive project', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm archive' }).click();
+  await expect(page.getByText('Project archived')).toBeVisible();
+  await page.goto('/overview');
   await projectFilters.click();
-  await page.getByRole('checkbox', { name: 'Show archived' }).check();
+  await projectFilters.locator('..').getByRole('button', { name: 'Archivados', exact: true }).click();
+  const archivedCard = main.getByRole('article', { name: projectName, exact: true });
+  await expect(archivedCard).toHaveAttribute('data-state', 'Archived');
   await projectFilters.click();
-  const archivedCard = page.locator('[data-state="Archived"]').filter({
-    has: page.getByRole('link', { name: projectName, exact: true }),
-  });
-  await revealProjectActions(archivedCard);
-  await expect(archivedCard.getByRole('button', { name: 'Restore' })).toBeVisible();
+  await archivedCard.getByRole('link').click();
+  await revealProjectActions(page);
 
   const projectsResponse = await page.request.get(
     `/api/v1/workspaces/${workspace.id}/projects?search=${encodeURIComponent(projectName)}&status=all`,
@@ -143,24 +141,15 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
     expect.arrayContaining([expect.objectContaining({ name: projectName, status: 'archived' })]),
   );
 
-  await archivedCard.getByRole('button', { name: 'Restore' }).click();
-  await expect(page.getByRole('button', { name: 'Restore', exact: true })).toHaveCount(0);
-  await revealProjectActions(card);
-  await expect(page.getByRole('button', { name: 'Archive', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Restore project', exact: true }).click();
+  await expect(page.getByText('Project restored')).toBeVisible();
   const persisted = await page.request.get(
     `/api/v1/workspaces/${workspace.id}/projects?search=${encodeURIComponent(projectName)}&status=all`,
   );
   expect((await persisted.json())[0]).toMatchObject({ status: 'active' });
-  await page.reload();
+  await page.goto('/overview');
   await expectSelectedWorkspace(page, workspace.name);
-  await projectFilters.click();
-  await search.fill(projectName);
-  await projectFilters.click();
-  const restoredCard = page.locator('[data-state="Active"]').filter({
-    has: page.getByRole('link', { name: projectName, exact: true }),
-  });
-  await revealProjectActions(restoredCard);
-  await expect(restoredCard.getByRole('button', { name: 'Archive' })).toBeVisible();
+  await expect(main.getByRole('article', { name: projectName, exact: true })).toHaveAttribute('data-state', 'Active');
 
   const secondWorkspaceResponse = await page.request.post('/api/v1/workspaces', {
     data: { name: `Isolated ${suffix}` },
@@ -212,7 +201,7 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
   expect(
     (await (await page.request.get(`/api/v1/workspaces/${workspace.id}`)).json()).archived_at,
   ).toEqual(expect.any(String));
-  await page.getByRole('button', { name: 'Project filters', exact: true }).click();
+  await projectFilters.click();
   await page
     .getByRole('main')
     .getByRole('link', { name: 'Workspace settings', exact: true })
@@ -237,7 +226,6 @@ test('PA-ORG-001 workspace first-use and project lifecycle persist through SQLit
 test('PA-ORG-002 Project Overview edits and status persist through Planning and Transfer navigation', async ({
   page,
 }) => {
-  const mobile = test.info().project.name === 'chromium-mobile';
   const suffix = `${test.info().project.name}-${Date.now()}`;
   const workspaceResponse = await page.request.post('/api/v1/workspaces', {
     data: { name: `Overview ${suffix}` },
@@ -255,33 +243,19 @@ test('PA-ORG-002 Project Overview edits and status persist through Planning and 
   const projectLink = page
     .getByRole('region', { name: 'Projects', exact: true })
     .getByRole('link', { name: project.name, exact: true });
-  await expect(projectLink).toHaveAttribute('href', `/planning/${workspace.id}/${project.id}`);
+  const overviewPath = `/projects/${workspace.id}/${project.id}`;
+  await expect(projectLink).toHaveAttribute('href', overviewPath);
   await projectLink.click();
-  await expect(page).toHaveURL(`/planning/${workspace.id}/${project.id}`);
-  await expect(page.getByTestId('project-board-title')).toBeVisible();
-  if (mobile) {
-    const boardMenu = page.locator('details').filter({
-      has: page.locator('summary').filter({ hasText: /^Board/ }),
-    });
-    await boardMenu.locator('summary').click();
-    await boardMenu.getByRole('link', { name: 'Project overview', exact: true }).click();
-  } else {
-    await page
-      .getByTestId('app-topbar')
-      .locator(`a[href="/projects/${workspace.id}/${project.id}"]`)
-      .click();
-  }
-  await expect(page).toHaveURL(`/projects/${workspace.id}/${project.id}`);
-  await expect(page.getByRole('heading', { name: 'Project Overview', exact: true })).toBeVisible();
+  await expect(page).toHaveURL(overviewPath);
+  await expect(page.getByRole('heading', { name: project.name, exact: true })).toBeVisible();
+  await revealProjectActions(page);
   await expect(page.getByRole('button', { name: 'Edit project' })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath('project-overview.png'), fullPage: true });
   await page.getByRole('button', { name: 'Edit project' }).click();
   await page.getByLabel('Project name').fill(`Renamed ${suffix}`);
   await page.getByRole('button', { name: 'Save project' }).click();
   await expect(
-    page
-      .getByRole('region', { name: 'Project details' })
-      .getByRole('heading', { name: `Renamed ${suffix}`, exact: true }),
+    page.getByRole('heading', { name: `Renamed ${suffix}`, exact: true }),
   ).toBeVisible();
   expect(
     await (
@@ -294,6 +268,7 @@ test('PA-ORG-002 Project Overview edits and status persist through Planning and 
   await page.getByRole('button', { name: 'Confirm archive' }).click();
   await expect(page.getByText('Project archived')).toBeVisible();
   await page.reload();
+  await revealProjectActions(page);
   await expect(page.getByText('archived', { exact: true })).toBeVisible();
   expect(
     await (
@@ -301,23 +276,17 @@ test('PA-ORG-002 Project Overview edits and status persist through Planning and 
     ).json(),
   ).toMatchObject({ status: 'archived' });
 
-  await page.getByRole('link', { name: 'Open planning board' }).click();
-  await expect(page).toHaveURL(`/planning/${workspace.id}/${project.id}`);
-  await expect(page.getByTestId('project-board-title')).toBeVisible();
-  if (mobile) {
-    const boardMenu = page.locator('details').filter({
-      has: page.locator('summary').filter({ hasText: /^Board/ }),
-    });
-    await boardMenu.locator('summary').click();
-    await boardMenu.getByRole('link', { name: 'Project overview', exact: true }).click();
-  } else {
-    await page
-      .getByTestId('app-topbar')
-      .locator(`a[href="/projects/${workspace.id}/${project.id}"]`)
-      .click();
-  }
-  await expect(page.getByRole('heading', { name: 'Project Overview', exact: true })).toBeVisible();
+  await page.getByLabel('Project actions').click();
+  await page.getByRole('link', { name: 'Board', exact: true }).click();
+  await expect(page).toHaveURL(`/planning/${workspace.id}/${project.id}/board`);
+  await expect(page.getByRole('heading', { name: 'Board', exact: true })).toBeVisible();
+  await expect(page.getByText(/Board is read-only/)).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: `Renamed ${suffix}`, exact: true }).click();
+  await expect(page).toHaveURL(overviewPath);
+  await revealProjectActions(page);
   await page.getByRole('link', { name: 'Transfer / export' }).click();
   await expect(page).toHaveURL(`/transfer/${workspace.id}/${project.id}`);
   await expect(page.getByRole('heading', { name: 'Project transfer' })).toBeVisible();
 });
+
+

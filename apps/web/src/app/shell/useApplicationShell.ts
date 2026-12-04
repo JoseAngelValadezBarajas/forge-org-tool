@@ -280,6 +280,10 @@ export function useApplicationShell() {
   const isMobileEpicBoard = /^\/planning\/[^/]+\/[^/]+\/epics\/[^/]+(?:\/|$)/.test(
     location.pathname,
   );
+  const isBoard =
+    isMobileEpicBoard || /^\/planning\/[^/]+\/[^/]+\/board\/?$/.test(location.pathname);
+  const isProjectOverview = Boolean(context) && location.pathname.startsWith('/projects/');
+  const projectsHeader = isProjectOverview || isBoard;
   const activeProject = context
     ? projects.find((project) => project.id === context.projectId)
     : null;
@@ -360,6 +364,9 @@ export function useApplicationShell() {
     activeWorkspace,
     workspaceFallbackName,
     isMobileEpicBoard,
+    isBoard,
+    isProjectOverview,
+    projectsHeader,
     activeProject,
     activeEpic,
     isPlanningContext,

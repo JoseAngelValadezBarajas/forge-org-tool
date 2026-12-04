@@ -51,23 +51,15 @@ describe('OrganizationPage', () => {
       </MemoryRouter>,
     );
 
-    expect(
-      await screen.findByRole('heading', { name: 'Your workspace, in focus' }),
-    ).toBeInTheDocument();
-    const workspaceSummary = screen.getByRole('region', { name: 'Workspace summary' });
-    expect(within(workspaceSummary).getByText('Projects')).toBeInTheDocument();
-    expect(within(workspaceSummary).getByText('Epics')).toBeInTheDocument();
-    expect(within(workspaceSummary).getByText('Work items')).toBeInTheDocument();
-    expect(within(workspaceSummary).queryByText('Completed')).not.toBeInTheDocument();
-    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'Atlas' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Continue working' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Reciente' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'New project' })).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Project filters'));
     expect(screen.getByRole('link', { name: 'Import Project' })).toHaveAttribute(
       'href',
       '/transfer/workspaces/w1',
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Project filters' }));
     expect(screen.getByRole('link', { name: 'Workspace settings' })).toHaveAttribute(
       'href',
       '/workspaces/w1/settings',
@@ -125,31 +117,16 @@ describe('OrganizationPage', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText('WORKSPACE OVERVIEW')).toBeInTheDocument();
-    expect(
-      screen.getByText('Pick up where you left off. Organize work without the noise.'),
-    ).toBeInTheDocument();
-    const toolbar = screen.getByRole('heading', { name: 'Projects' });
-    const metrics = screen.getByRole('region', { name: 'Workspace summary' });
-    expect(
-      toolbar.compareDocumentPosition(metrics) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
     const card = await screen.findByRole('article', { name: 'Atlas' });
     expect(within(card).getByRole('link', { name: 'Atlas' })).toHaveAttribute(
       'href',
-      '/planning/w1/p1',
-    );
-    expect(within(card).getByText('PROJECT · ACTIVE')).toBeInTheDocument();
-    expect(within(card).getByText('Map work')).toBeInTheDocument();
-    fireEvent.click(within(card).getByText('Project actions'));
-    expect(within(card).getByRole('button', { name: 'Archive' })).toBeInTheDocument();
-    expect(within(card).getByRole('link', { name: 'Overview' })).toHaveAttribute(
-      'href',
       '/projects/w1/p1',
     );
-    const continuation = screen.getByRole('region', { name: 'Continue working' });
+    expect(await within(card).findByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+    const continuation = screen.getByRole('region', { name: 'Recent activity' });
     expect(
-      await within(continuation).findByRole('link', { name: 'Detection Research' }),
+      await within(continuation).findByRole('link', { name: /Detection Research/ }),
     ).toHaveAttribute('href', '/planning/w1/p1/epics/e1');
     expect(within(continuation).getByText('Atlas · 0 work items')).toBeInTheDocument();
   });
@@ -226,12 +203,12 @@ describe('OrganizationPage', () => {
         <OrganizationPage />
       </MemoryRouter>,
     );
-    const continuation = await screen.findByRole('region', { name: 'Continue working' });
+    const continuation = await screen.findByRole('region', { name: 'Recent activity' });
     expect(
-      await within(continuation).findByRole('link', { name: 'Detection Research' }),
+      await within(continuation).findByRole('link', { name: /Detection Research/ }),
     ).toHaveAttribute('href', '/planning/w1/p1/epics/e1');
     expect(within(continuation).getByText('Atlas · 1 work item')).toBeInTheDocument();
-    expect(within(continuation).getByText('Atlas · 2 work items')).toBeInTheDocument();
+
     expect(
       within(continuation).queryByRole('link', { name: 'Closed research' }),
     ).not.toBeInTheDocument();
@@ -312,11 +289,11 @@ describe('OrganizationPage', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findAllByRole('heading', { name: 'Atlas' })).toHaveLength(1);
-    expect(screen.getByText('Map work')).toBeInTheDocument();
+    expect(await screen.findAllByRole('article', { name: 'Atlas' })).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Atlas' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Project filters' }));
-    expect(screen.getByText('1 active · 0 archived')).toBeVisible();
+    fireEvent.click(screen.getByLabelText('Project filters'));
+    expect(screen.getByText('Activos · 1')).toBeVisible();
   });
 
   it('keeps workspace totals truthful while searching across active and archived projects', async () => {
@@ -367,21 +344,25 @@ describe('OrganizationPage', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findAllByRole('heading', { name: 'Atlas' })).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Project filters' }));
-    expect(screen.getByText('1 active · 1 archived')).toBeVisible();
+    expect(await screen.findAllByRole('article', { name: 'Atlas' })).toHaveLength(1);
+    fireEvent.click(screen.getByLabelText('Project filters'));
+    expect(screen.getByText('Activos · 1')).toBeVisible();
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search projects' }), {
       target: { value: 'Atlas' },
     });
 
-    expect(screen.getAllByRole('heading', { name: 'Atlas' })).toHaveLength(1);
-    expect(screen.queryByRole('heading', { name: 'Legacy' })).not.toBeInTheDocument();
-    expect(screen.getByText('1 active · 1 archived')).toBeVisible();
+    expect(screen.getAllByRole('article', { name: 'Atlas' })).toHaveLength(1);
+    expect(screen.queryByRole('article', { name: 'Legacy' })).not.toBeInTheDocument();
+    expect(screen.getByText('Activos · 1')).toBeVisible();
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search projects' }), {
       target: { value: '' },
     });
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Show archived' }));
-    expect(await screen.findByRole('heading', { name: 'Legacy' })).toBeInTheDocument();
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Project list controls' })).getAllByRole('button', {
+        name: 'Archivados',
+      })[0],
+    );
+    expect(await screen.findByRole('article', { name: 'Legacy' })).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/v1/workspaces/w1/projects?search=&status=all',
       expect.objectContaining({ credentials: 'same-origin' }),
@@ -412,7 +393,7 @@ describe('OrganizationPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Connection unavailable');
     fireEvent.click(screen.getByRole('button', { name: 'Retry loading workspaces' }));
 
-    expect(await screen.findByText('No projects yet')).toBeInTheDocument();
+    expect(await screen.findByText('No active projects.')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -449,14 +430,14 @@ describe('OrganizationPage', () => {
       </MemoryRouter>,
     );
 
-    await screen.findAllByRole('heading', { name: 'Atlas' });
-    fireEvent.click(screen.getByRole('button', { name: 'Project filters' }));
+    await screen.findAllByRole('article', { name: 'Atlas' });
+    fireEvent.click(screen.getByLabelText('Project filters'));
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search projects' }), {
       target: { value: 'Discovery' },
     });
 
     await waitFor(() => {
-      expect(screen.getAllByRole('heading', { name: 'Atlas' })).toHaveLength(1);
+      expect(screen.getAllByRole('article', { name: 'Atlas' })).toHaveLength(1);
     });
   });
 
@@ -533,7 +514,7 @@ describe('OrganizationPage', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText('2 work items')).toBeInTheDocument();
+    expect(await screen.findByText('0 epics · 2 elementos')).toBeInTheDocument();
     expect(
       fetchMock.mock.calls
         .map(([path]) => String(path))
@@ -626,7 +607,7 @@ describe('OrganizationPage', () => {
       </MemoryRouter>,
     );
 
-    await screen.findByRole('heading', { name: 'Atlas' });
+    await screen.findByRole('article', { name: 'Atlas' });
     expect(screen.queryByText(/recent activity/i)).not.toBeInTheDocument();
     expect(screen.queryByText('Newest run')).not.toBeInTheDocument();
     expect(screen.queryByText('Review handoff')).not.toBeInTheDocument();
@@ -666,7 +647,7 @@ describe('OrganizationPage', () => {
         <OrganizationPage />
       </MemoryRouter>,
     );
-    expect(await screen.findByRole('heading', { name: 'Atlas' })).toBeInTheDocument();
+    expect(await screen.findByRole('article', { name: 'Atlas' })).toBeInTheDocument();
     expect(screen.queryByText(/recent activity/i)).not.toBeInTheDocument();
   });
 });

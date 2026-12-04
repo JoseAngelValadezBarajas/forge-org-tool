@@ -169,6 +169,42 @@ try {
     await expect(agenda.getByText('Check native persistence')).toHaveCount(0);
     await noOverflow();
   });
+  if (process.argv.includes('--planning')) {
+    await check('Projects, Epic and Work Item persist through native transport', async () => {
+      await nav('Projects').click();
+      const main = page.getByRole('main');
+      await main.getByRole('button', { name: 'New project' }).click();
+      await page.getByRole('textbox', { name: 'Project name' }).fill('WebView2 Planning');
+      await page.getByRole('button', { name: 'Create project' }).click();
+      const card = main.getByRole('article', { name: 'WebView2 Planning' });
+      await expect(card.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+      await screenshot('projects');
+      await card.getByRole('link').click();
+      await main.getByRole('button', { name: 'New Epic' }).click();
+      await page.getByRole('textbox', { name: 'Epic title' }).fill('Delivery');
+      await page.getByRole('button', { name: 'Create Epic' }).click();
+      const epic = main.getByRole('link', { name: 'Delivery' });
+      await expect(epic).toBeVisible();
+      await screenshot('project-overview');
+      await epic.click();
+      await main.getByRole('button', { name: 'Add work item to Ready' }).click();
+      await page.getByRole('textbox', { name: 'Work Item title' }).fill('Verify planning host');
+      await page.getByRole('button', { name: 'Create Work Item' }).click();
+      await expect(
+        page.getByTestId('kanban-column-ready').getByRole('link', {
+          name: 'Verify planning host',
+        }),
+      ).toBeVisible();
+      await page.reload();
+      await expect(
+        page.getByTestId('kanban-column-ready').getByRole('link', {
+          name: 'Verify planning host',
+        }),
+      ).toBeVisible();
+      await noOverflow();
+      await screenshot('board');
+    });
+  }
 } catch (error) {
   checks.push({ name: 'Launch and connect to rebuilt Tauri', ok: false, error: error.message });
 } finally {
