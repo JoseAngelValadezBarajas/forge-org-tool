@@ -102,3 +102,33 @@ frames have none.
 | Command Palette                            | `App.test.tsx`, PA-A11Y-01                                                  |
 | Theme (Dark, Light, System, High contrast) | `App.test.tsx` (Settings), FID-A11Y (effective theme and computed colours)  |
 | Deep routes, import/export, error states   | unchanged route table in `App.tsx`; transfer and planning suites            |
+
+## FEAT-003B / FEAT-004 screens
+
+Figma nodes: Inbox `394:121` (Windows) / `394:262` (Android); New task `394:349` / `394:494`;
+Upcoming `394:586` / `394:848`. Routes: `/inbox`, `/inbox/new`, `/upcoming`; `/?view=unorganized` and
+`/?view=upcoming` redirect (replace) to them.
+
+**Inbox membership.** There is no Inbox entity. An item is in the Inbox when it is an open feature of
+the workspace's project named "Inbox" (fallback: first project) with no Epic. It leaves when it is
+completed, gets an Epic, or is moved to another project. **Checkbox semantics:** the circle
+completes (with Undo); selection for organizing is the row-menu item "Select to organize", never the
+circle. "Organize selection" acts on the selection, or on all pending items when none is selected;
+bulk organizing is non-atomic and reports every task's outcome, failures stay selected.
+
+**Capture.** One flow (`createTask`, `useQuickCapture`) serves Today, Inbox and New task: title only,
+Enter or the integrated action, natural dates ES/EN, duplicate-submit guard, text kept on error. No
+project means the Inbox. New task is reached from the command palette ("New task") and from the
+Inbox capture (Shift+Enter expands the typed text into the form).
+
+**Upcoming.** A month grid (Monday first, local `YYYY-MM-DD` dates, no UTC conversion) over every
+dated open task of the workspace; the agenda lists the next 14 days, or the chosen day's tasks. Keyboard:
+arrows ±1/±7 days, Home/End, Page Up/Down ±1 month (Shift ±1 year). No reminders or events are invented.
+
+**Registered deviations.** Figma copy is Spanish, the UI keeps the approved English copy (calendar
+month and weekday labels follow the browser locale); the Android Inbox/Upcoming/New task frames omit the
+header search icon, the approved header is kept; calendar cells show the task title truncated (Figma
+shows short event names); "today" is marked only by `aria-current`; Android cells (48x32) and month
+arrows (32 px) follow Figma and are below 44 px (WCAG 2.5.8 AA satisfied, PO decision pending);
+`SelectV2`'s chevron geometry is internal to CoreFoundry 1.3.0 (13 px in Figma, approximated). No
+contract or CoreFoundry change was needed.
