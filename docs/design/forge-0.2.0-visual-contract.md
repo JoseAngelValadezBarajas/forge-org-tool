@@ -143,3 +143,42 @@ Windows Projects and Project Overview use horizontal insets of 48 px. Board uses
 Android uses 24 px for all three screens. The Windows target has a 225 px sidebar.
 The six original exports and node properties are in the
 [FEAT-005 evidence directory](../evidence/feat-005-projects-planning/README.md).
+The Product Owner approved FEAT-005 visually (recorded in the
+[fidelity gate](../quality/design-fidelity-gate.md)).
+
+## FEAT-006 Work item and Review
+
+Windows content is 799 px wide (48 px insets, 224 px sidebar); Android is 342 px (24 px insets).
+Pages sit 2 px above the shell's default content origin (`margin-top: -2px`, as Inbox and Upcoming
+do); the Work item uses the shell's projects header instead, which already has that offset.
+
+- **Work item** (`395:916`, `395:1096`): heading 30/600 (28 on a phone), 13 px subtitle, identity row
+  28 px (key and status tags 24 px, edit icon 16 px with a 44 px target), title 23/600 (19 on a
+  phone), description 13, four properties 190/190/190/199 with a 10 px gap and 36 px boxes (2 × 2 on
+  a phone), criteria rows 36 px 15 px apart, attachments row, primary action 36 px (44 on a phone).
+  Status and Priority are editable and persist; Project and Type are immutable and shown as values
+  without a chevron. The primary action follows the status: Backlog/Ready → Iniciar trabajo,
+  In Progress → Enviar a Verify, Verify → Marcar como Done and Devolver a In Progress, Done → none.
+  Everything the page managed before (criteria edit/reorder/delete, tasks, dependencies, Bug
+  reproduction and screenshots, notes, tags, archived restrictions, navigation, import/export)
+  stays, in "Más detalles" (open by default for Bugs) and in the criterion `⋯` menu.
+  "+ Añadir criterio" sits in the criteria header row, so the list keeps the frame's spacing.
+- **Review** (`395:1234`, `395:1379`): standalone page at `/review`; `/?view=verify` redirects to it.
+  Pending = the work items in Verify (the shell counter and the Verify view use the same rule).
+  The second tab is "Completados" (status Done), never "Verificados". Cards 126 px (padding 12,
+  radius 8). A phone shows the two tags only (no filter button, no section heading), as the frame.
+  Pending is ordered by most recent update.
+
+Original exports and measurements: [FEAT-006 evidence directory](../evidence/feat-006-work-items-review/README.md).
+
+## FEAT-007 Insights and Settings
+
+- **Insights** (`395:1469`, `395:1649`): four 192 × 82 statistics (two 166 × 82 on a phone), a
+  bar area of 138 px (bars 54 px wide, radius 3, up to 126 px; 28 px bars and 104 px on a phone),
+  and the Atención list. The bars are an ordered list with a visually hidden text per interval, with
+  no chart library. Definitions and limits of every metric are in the
+  [FEAT-007 evidence directory](../evidence/feat-007-insights-settings/README.md).
+- **Settings** (`395:1775`, `395:1938`): rows of 53 px (title 13/500, value 11) in two groups.
+  Apariencia opens the theme dialog, Recordatorios the reminder preferences, Almacenamiento the
+  storage page, Importar y exportar the transfer page and Acerca de Forge shows the real version.
+  Densidad shows `Comfortable` as a fixed value (no density preference exists) and is not a control.

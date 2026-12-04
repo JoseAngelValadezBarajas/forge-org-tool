@@ -1,0 +1,7686 @@
+[
+  {
+    "screen": "work-item",
+    "platform": "windows",
+    "preference": "dark",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#000000",
+        "bg": "#ffb786",
+        "ratio": 12.37
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Las capturas se adjuntan a l",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#111315",
+        "bg": "#d8874d",
+        "ratio": 6.64
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#060607",
+        "bg": "#191c1f",
+        "ratio": 1.18
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#060607",
+        "bg": "#191c1f",
+        "ratio": 1.18
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#000000",
+        "bg": "#ffb786",
+        "ratio": 12.37
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "windows",
+    "preference": "dark",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Filtros",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Listos para revisar",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#d8874d",
+        "bg": "#171a1d",
+        "ratio": 6.23
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Verifica los criterios y la ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "windows",
+    "preference": "dark",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "×",
+        "fg": "#000000",
+        "bg": "#ffb4aa",
+        "ratio": 12.36
+      },
+      {
+        "element": "div",
+        "text": "Failed to fetch Retry",
+        "fg": "#090a0a",
+        "bg": "#2e3134",
+        "ratio": 1.52
+      },
+      {
+        "element": "span",
+        "text": "Retry",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "0",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dt",
+        "text": "En progreso",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dt",
+        "text": "En Verify",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "0 completadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Ningún elemento bloqueado",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Nada en Verify",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "windows",
+    "preference": "dark",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Dark · Acento Forge",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Elige el proveedor de datos.",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "android",
+    "preference": "dark",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#000000",
+        "bg": "#ffb786",
+        "ratio": 12.37
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#111315",
+        "bg": "#d8874d",
+        "ratio": 6.64
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#060607",
+        "bg": "#191c1f",
+        "ratio": 1.18
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#060607",
+        "bg": "#191c1f",
+        "ratio": 1.18
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#000000",
+        "bg": "#ffb786",
+        "ratio": 12.37
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "android",
+    "preference": "dark",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#d8874d",
+        "bg": "#171a1d",
+        "ratio": 6.23
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Revisa los criterios y la ev",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "android",
+    "preference": "dark",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "android",
+    "preference": "dark",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Dark · Acento Forge",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Usando el proveedor Local DB",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "windows",
+    "preference": "light",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#000000",
+        "bg": "#a9abaf",
+        "ratio": 9.13
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#000000",
+        "bg": "#a9abaf",
+        "ratio": 9.13
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#ffffff",
+        "bg": "#904d17",
+        "ratio": 6.44
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Las capturas se adjuntan a l",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#ffffff",
+        "bg": "#a94f18",
+        "ratio": 5.5
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#323233",
+        "bg": "#f8f9fd",
+        "ratio": 12.22
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#323233",
+        "bg": "#f8f9fd",
+        "ratio": 12.22
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#ffffff",
+        "bg": "#904d17",
+        "ratio": 6.44
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "windows",
+    "preference": "light",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "span",
+        "text": "Filtros",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Listos para revisar",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#a94f18",
+        "bg": "#ffffff",
+        "ratio": 5.5
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Verifica los criterios y la ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "windows",
+    "preference": "light",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "span",
+        "text": "Wisp",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "En progreso",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "En Verify",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "windows",
+    "preference": "light",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Light · Acento Forge",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Elige el proveedor de datos.",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "android",
+    "preference": "light",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#000000",
+        "bg": "#a9abaf",
+        "ratio": 9.13
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#000000",
+        "bg": "#a9abaf",
+        "ratio": 9.13
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#ffffff",
+        "bg": "#904d17",
+        "ratio": 6.44
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#ffffff",
+        "bg": "#a94f18",
+        "ratio": 5.5
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#323233",
+        "bg": "#f8f9fd",
+        "ratio": 12.22
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#323233",
+        "bg": "#f8f9fd",
+        "ratio": 12.22
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#ffffff",
+        "bg": "#904d17",
+        "ratio": 6.44
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "android",
+    "preference": "light",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#a94f18",
+        "bg": "#ffffff",
+        "ratio": 5.5
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Revisa los criterios y la ev",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "android",
+    "preference": "light",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "android",
+    "preference": "light",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Light · Acento Forge",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Usando el proveedor Local DB",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "windows",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#ffdcc6",
+        "bg": "#191c1f",
+        "ratio": 13.29
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Las capturas se adjuntan a l",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#010101",
+        "bg": "#000000",
+        "ratio": 1
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#010101",
+        "bg": "#000000",
+        "ratio": 1
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#9ea5ad",
+        "bg": "#000000",
+        "ratio": 8.44
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#9ea5ad",
+        "bg": "#000000",
+        "ratio": 8.44
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#9ea5ad",
+        "bg": "#000000",
+        "ratio": 8.44
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "windows",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#ffdcc6",
+        "bg": "#191c1f",
+        "ratio": 13.29
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Filtros",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Listos para revisar",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#ffdcc6",
+        "bg": "#171a1d",
+        "ratio": 13.57
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "Verifica los criterios y la ",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "windows",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#ffdcc6",
+        "bg": "#191c1f",
+        "ratio": 13.29
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Wisp",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "En progreso",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "En Verify",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "windows",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "High contrast · Acento Forge",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Elige el proveedor de datos.",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "android",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#ffdcc6",
+        "bg": "#191c1f",
+        "ratio": 13.29
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#010101",
+        "bg": "#000000",
+        "ratio": 1
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#010101",
+        "bg": "#000000",
+        "ratio": 1
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#9ea5ad",
+        "bg": "#000000",
+        "ratio": 8.44
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#9ea5ad",
+        "bg": "#000000",
+        "ratio": 8.44
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#9ea5ad",
+        "bg": "#000000",
+        "ratio": 8.44
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#000000",
+        "bg": "#ffdcc6",
+        "ratio": 16.3
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "android",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#ffdcc6",
+        "bg": "#191c1f",
+        "ratio": 13.29
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#ffdcc6",
+        "bg": "#171a1d",
+        "ratio": 13.57
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#ffffff",
+        "bg": "#171a1d",
+        "ratio": 17.47
+      },
+      {
+        "element": "span",
+        "text": "Revisa los criterios y la ev",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "android",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#ffdcc6",
+        "bg": "#191c1f",
+        "ratio": 13.29
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#ffffff",
+        "bg": "#191c1f",
+        "ratio": 17.11
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#000000",
+        "ratio": 18.94
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#ffdcc6",
+        "bg": "#000000",
+        "ratio": 16.3
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "android",
+    "preference": "high-contrast",
+    "effective": "high-contrast",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "High contrast · Acento Forge",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      },
+      {
+        "element": "span",
+        "text": "Usando el proveedor Local DB",
+        "fg": "#ffffff",
+        "bg": "#000000",
+        "ratio": 21
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "windows",
+    "preference": "system",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#000000",
+        "bg": "#a9abaf",
+        "ratio": 9.13
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#000000",
+        "bg": "#a9abaf",
+        "ratio": 9.13
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#ffffff",
+        "bg": "#904d17",
+        "ratio": 6.44
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Las capturas se adjuntan a l",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#ffffff",
+        "bg": "#a94f18",
+        "ratio": 5.5
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#323233",
+        "bg": "#f8f9fd",
+        "ratio": 12.22
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#323233",
+        "bg": "#f8f9fd",
+        "ratio": 12.22
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#ffffff",
+        "bg": "#904d17",
+        "ratio": 6.44
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "windows",
+    "preference": "system",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "span",
+        "text": "Filtros",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Listos para revisar",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#a94f18",
+        "bg": "#ffffff",
+        "ratio": 5.5
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Verifica los criterios y la ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "windows",
+    "preference": "system",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "span",
+        "text": "Wisp",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "En progreso",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "En Verify",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "windows",
+    "preference": "system",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "System · Acento Forge",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Elige el proveedor de datos.",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "android",
+    "preference": "system",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#000000",
+        "bg": "#a9abaf",
+        "ratio": 9.13
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#000000",
+        "bg": "#eff1f5",
+        "ratio": 18.57
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#000000",
+        "bg": "#a9abaf",
+        "ratio": 9.13
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#ffffff",
+        "bg": "#904d17",
+        "ratio": 6.44
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#ffffff",
+        "bg": "#a94f18",
+        "ratio": 5.5
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#323233",
+        "bg": "#f8f9fd",
+        "ratio": 12.22
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#323233",
+        "bg": "#f8f9fd",
+        "ratio": 12.22
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#6d706f",
+        "bg": "#f8f9fd",
+        "ratio": 4.76
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#ffffff",
+        "bg": "#904d17",
+        "ratio": 6.44
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "android",
+    "preference": "system",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#a94f18",
+        "bg": "#ffffff",
+        "ratio": 5.5
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#181a1d",
+        "bg": "#ffffff",
+        "ratio": 17.44
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#6d706f",
+        "bg": "#ffffff",
+        "ratio": 5
+      },
+      {
+        "element": "span",
+        "text": "Revisa los criterios y la ev",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "android",
+    "preference": "system",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#a94f18",
+        "bg": "#fbfaf8",
+        "ratio": 5.27
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#6d706f",
+        "bg": "#fbfaf8",
+        "ratio": 4.8
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#a94f18",
+        "bg": "#f6f5f2",
+        "ratio": 5.04
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "android",
+    "preference": "system",
+    "effective": "light",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "System · Acento Forge",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#181a1d",
+        "bg": "#f6f5f2",
+        "ratio": 15.99
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      },
+      {
+        "element": "span",
+        "text": "Usando el proveedor Local DB",
+        "fg": "#6d706f",
+        "bg": "#f6f5f2",
+        "ratio": 4.59
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "windows",
+    "preference": "system",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#000000",
+        "bg": "#ffb786",
+        "ratio": 12.37
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Las capturas se adjuntan a l",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#111315",
+        "bg": "#d8874d",
+        "ratio": 6.64
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#060607",
+        "bg": "#191c1f",
+        "ratio": 1.18
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#060607",
+        "bg": "#191c1f",
+        "ratio": 1.18
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#000000",
+        "bg": "#ffb786",
+        "ratio": 12.37
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "windows",
+    "preference": "system",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Filtros",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Listos para revisar",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#d8874d",
+        "bg": "#171a1d",
+        "ratio": 6.23
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Verifica los criterios y la ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "windows",
+    "preference": "system",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Wisp",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "En progreso",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "7",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "En Verify",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "windows",
+    "preference": "system",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "System · Acento Forge",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Elige el proveedor de datos.",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "work-item",
+    "platform": "android",
+    "preference": "system",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Work item",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "CoreFoundry / Component Libr",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "a",
+        "text": "Component Library V2",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "US-36768669",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "span",
+        "text": "in progress",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "h2",
+        "text": "Revisar integración de paque",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Actualizar el consumidor y v",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Estado",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "label",
+        "text": "Prioridad",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dt",
+        "text": "Proyecto",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dd",
+        "text": "CoreFoundry",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "Tipo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "dd",
+        "text": "User Story",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Criterios de aceptación",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "2/3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Instalar paquetes publicados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "summary",
+        "text": "More criterion actions",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Edit",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Delete",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Validar roles semánticos",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Move up",
+        "fg": "#ffffff",
+        "bg": "#2e3134",
+        "ratio": 13.08
+      },
+      {
+        "element": "span",
+        "text": "Ejecutar pruebas de integrac",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Move down",
+        "fg": "#ffffff",
+        "bg": "#5c5f62",
+        "ratio": 6.43
+      },
+      {
+        "element": "summary",
+        "text": "+ Añadir criterio",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "label",
+        "text": "Acceptance criterion",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Add criterion",
+        "fg": "#000000",
+        "bg": "#ffb786",
+        "ratio": 12.37
+      },
+      {
+        "element": "span",
+        "text": "Evidencia y adjuntos",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Enviar a Verify",
+        "fg": "#111315",
+        "bg": "#d8874d",
+        "ratio": 6.64
+      },
+      {
+        "element": "summary",
+        "text": "Más detalles · 0 subtareas ·",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Tasks · 0 / 0",
+        "fg": "#060607",
+        "bg": "#191c1f",
+        "ratio": 1.18
+      },
+      {
+        "element": "span",
+        "text": "· 0 / 0",
+        "fg": "#060607",
+        "bg": "#191c1f",
+        "ratio": 1.18
+      },
+      {
+        "element": "p",
+        "text": "No tasks yet.",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "summary",
+        "text": "Add task",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "label",
+        "text": "Task title",
+        "fg": "#9ea5ad",
+        "bg": "#191c1f",
+        "ratio": 6.88
+      },
+      {
+        "element": "span",
+        "text": "Add task",
+        "fg": "#000000",
+        "bg": "#ffb786",
+        "ratio": 12.37
+      },
+      {
+        "element": "a",
+        "text": "Project board",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Epic board",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Export Work Items",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "a",
+        "text": "Import / export Tasks",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Planning records describe in",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "review",
+    "platform": "android",
+    "preference": "system",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Review",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Terminar no es lo mismo que ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "button",
+        "text": "Pendientes · 2",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "button",
+        "text": "Completados",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "p",
+        "text": "US-CFA26962 · Forge",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "h3",
+        "text": "Probar Android",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "p",
+        "text": "3 de 4 criterios marcados",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Revisar evidencia",
+        "fg": "#d8874d",
+        "bg": "#171a1d",
+        "ratio": 6.23
+      },
+      {
+        "element": "p",
+        "text": "US-0853D31A · CoreFoundry",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "h3",
+        "text": "Integración de Theme Engine",
+        "fg": "#f5f3ee",
+        "bg": "#171a1d",
+        "ratio": 15.76
+      },
+      {
+        "element": "p",
+        "text": "2 de 3 criterios marcados",
+        "fg": "#9ea5ad",
+        "bg": "#171a1d",
+        "ratio": 7.02
+      },
+      {
+        "element": "span",
+        "text": "Revisa los criterios y la ev",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "insights",
+    "platform": "android",
+    "preference": "system",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Insights",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Entiende tu flujo de trabajo",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "button",
+        "text": "Esta semana",
+        "fg": "#d8874d",
+        "bg": "#1e2226",
+        "ratio": 5.71
+      },
+      {
+        "element": "button",
+        "text": "30 días",
+        "fg": "#9ea5ad",
+        "bg": "#1e2226",
+        "ratio": 6.43
+      },
+      {
+        "element": "dt",
+        "text": "Completadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "24",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "dt",
+        "text": "Bloqueadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Actividad semanal",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "24 completadas",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "L",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "lunes 30 nov: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "M",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "martes 1 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "X",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "miércoles 2 dic: 0 completad",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "J",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "jueves 3 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "V",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "viernes 4 dic: 24 completada",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "S",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "sábado 5 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "D",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "domingo 6 dic: 0 completadas",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "h2",
+        "text": "Atención",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "3 elementos bloqueados",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "a",
+        "text": "Ver",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "span",
+        "text": "2 elementos en Verify",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "a",
+        "text": "Revisar",
+        "fg": "#d8874d",
+        "bg": "#111315",
+        "ratio": 6.64
+      },
+      {
+        "element": "p",
+        "text": "Bloqueadas, En progreso y En",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "platform": "android",
+    "preference": "system",
+    "effective": "dark",
+    "contrast": [
+      {
+        "element": "h1",
+        "text": "Settings",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "p",
+        "text": "Tus datos. Tu espacio de tra",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Preferencias",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Apariencia",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "System · Acento Forge",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Densidad",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Comfortable · fija en esta v",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Recordatorios",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Desactivados",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "h2",
+        "text": "Datos y aplicación",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Almacenamiento",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "SQLite local",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Importar y exportar",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Exporta e importa los datos ",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Acerca de Forge",
+        "fg": "#f5f3ee",
+        "bg": "#111315",
+        "ratio": 16.79
+      },
+      {
+        "element": "span",
+        "text": "Versión 0.1.3",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      },
+      {
+        "element": "span",
+        "text": "Usando el proveedor Local DB",
+        "fg": "#9ea5ad",
+        "bg": "#111315",
+        "ratio": 7.48
+      }
+    ]
+  }
+]

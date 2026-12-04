@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 273,
+        "y": 68,
+        "h": 36
+      },
+      "observed": {
+        "x": 273,
+        "y": 68,
+        "w": 234.5,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "First card",
+      "expected": {
+        "x": 273,
+        "y": 230,
+        "w": 799,
+        "h": 126
+      },
+      "observed": {
+        "x": 273,
+        "y": 231,
+        "w": 799,
+        "h": 126
+      },
+      "delta": {
+        "x": 0,
+        "y": 1,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Second card",
+      "expected": {
+        "x": 273,
+        "y": 371,
+        "w": 799,
+        "h": 126
+      },
+      "observed": {
+        "x": 273,
+        "y": 372,
+        "w": 799,
+        "h": 126
+      },
+      "delta": {
+        "x": 0,
+        "y": 1,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "Filters",
+      "expected": {
+        "h": 36
+      },
+      "observed": {
+        "x": 1010.5,
+        "y": 141,
+        "w": 61.5,
+        "h": 36
+      },
+      "delta": {
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 30/600 ls normal",
+      "observed": "Inter 30px/600 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}

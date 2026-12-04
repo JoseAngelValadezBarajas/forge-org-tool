@@ -130,9 +130,17 @@ test('FEAT-005 measures the six planning references with persisted data', async 
       if (screen === 'projects') {
         await expect(page.locator('main article')).toHaveCount(4);
         await expect(page.getByRole('progressbar')).toHaveCount(4);
-        await measure(rows, 'Project controls', page.getByRole('group', { name: 'Project list controls' }), {
-          x, y: mobile ? 146 : 142, w: mobile ? 342 : 799, h: mobile ? 36 : 38,
-        });
+        await measure(
+          rows,
+          'Project controls',
+          page.getByRole('group', { name: 'Project list controls' }),
+          {
+            x,
+            y: mobile ? 146 : 142,
+            w: mobile ? 342 : 799,
+            h: mobile ? 36 : 38,
+          },
+        );
         await measure(rows, 'Projects lead card', page.getByRole('article', { name: 'FormiAI' }), {
           x,
           y: mobile ? 194 : 196,
@@ -145,7 +153,12 @@ test('FEAT-005 measures the six planning references with persisted data', async 
           w: mobile ? 270 : 320,
           h: 5,
         });
-        if (!mobile) await measure(rows, 'Recent heading', page.getByRole('heading', { name: 'Reciente' }), { x, y: 445, h: 25 });
+        if (!mobile)
+          await measure(rows, 'Recent heading', page.getByRole('heading', { name: 'Reciente' }), {
+            x,
+            y: 445,
+            h: 25,
+          });
       } else if (screen === 'overview') {
         const row = page.getByRole('link', { name: 'Theme Engine V2', exact: true });
         await expect(row).toBeVisible();
@@ -164,7 +177,12 @@ test('FEAT-005 measures the six planning references with persisted data', async 
           y: mobile ? 229 : 235,
           h: mobile ? 62 : 60,
         });
-        await measure(rows, 'Milestone heading', page.getByRole('heading', { name: 'Próximo hito' }), { x, y: mobile ? 464 : 480, h: 25 });
+        await measure(
+          rows,
+          'Milestone heading',
+          page.getByRole('heading', { name: 'Próximo hito' }),
+          { x, y: mobile ? 464 : 480, h: 25 },
+        );
       } else {
         const board = page.getByTestId('epic-work-item-board');
         await expect(board.locator('[data-kanban-status]')).toHaveCount(mobile ? 1 : 5);
@@ -176,8 +194,19 @@ test('FEAT-005 measures the six planning references with persisted data', async 
           w: mobile ? 342 : 163,
           h: 88,
         });
-        await measure(rows, 'Work item action', page.getByRole('button', { name: 'New Work Item' }), { y: mobile ? 525 : 142, h: 36 });
-        if (mobile) await measure(rows, 'Column selector', page.getByRole('group', { name: 'Board columns' }), { x, y: 146, w: 342, h: 36 });
+        await measure(
+          rows,
+          'Work item action',
+          page.getByRole('button', { name: 'New Work Item' }),
+          { y: mobile ? 525 : 142, h: 36 },
+        );
+        if (mobile)
+          await measure(
+            rows,
+            'Column selector',
+            page.getByRole('group', { name: 'Board columns' }),
+            { x, y: 146, w: 342, h: 36 },
+          );
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         VIEWPORTS[platform].width,
@@ -254,7 +283,9 @@ test('FEAT-005 resolves every theme before taking planning screenshots', async (
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.setViewportSize(VIEWPORTS.windows);
     await page.goto('/settings');
+    await page.getByRole('button', { name: /Apariencia/ }).click();
     await page.getByRole('combobox', { name: 'Theme' }).selectOption(preference);
+    await page.keyboard.press('Escape');
     const effective = preference === 'system' ? scheme : preference;
     await expect(page.locator('html')).toHaveAttribute('data-cf-theme-mode', effective);
     for (const platform of ['windows', 'android'] as const) {

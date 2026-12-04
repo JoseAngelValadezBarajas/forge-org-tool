@@ -91,9 +91,8 @@ try {
   await check('Today is current', () =>
     expect(nav('Today')).toHaveAttribute('aria-current', 'page'),
   );
-  await check('Insights disabled and has no destination', async () => {
-    await expect(nav('Insights')).toHaveAttribute('aria-disabled', 'true');
-    await expect(nav('Insights')).not.toHaveAttribute('href');
+  await check('Insights is a destination', async () => {
+    await expect(nav('Insights')).toHaveAttribute('href', '/insights');
   });
   await check('Local storage provider status bar', () =>
     expect(page.getByTestId('status-bar')).toContainText('Local'),
@@ -203,6 +202,29 @@ try {
       ).toBeVisible();
       await noOverflow();
       await screenshot('board');
+    });
+    await check('Work Item, Review, Insights and Settings read the same native state', async () => {
+      await page
+        .getByTestId('kanban-column-ready')
+        .getByRole('link', { name: 'Verify planning host' })
+        .click();
+      await expect(page.getByRole('heading', { name: 'Work item', level: 1 })).toBeVisible();
+      await screenshot('work-item');
+      await page.getByRole('button', { name: 'Iniciar trabajo' }).click();
+      await page.getByRole('button', { name: 'Enviar a Verify' }).click();
+      await expect(page.getByRole('combobox', { name: 'Work item status' })).toHaveValue('verify');
+      await nav('Review').click();
+      await expect(page).toHaveURL(/\/review$/);
+      await expect(page.getByRole('article', { name: 'Verify planning host' })).toBeVisible();
+      await screenshot('review');
+      await nav('Insights').click();
+      await expect(page.getByTestId('insights-verify')).toContainText('1');
+      await screenshot('insights');
+      await page.getByTestId('app-sidebar').getByRole('link', { name: 'Settings' }).click();
+      await page.getByText('Acerca de Forge', { exact: true }).first().click();
+      await expect(page.getByTestId('about-version')).toHaveText(/\d+\.\d+\.\d+/);
+      await screenshot('settings');
+      await noOverflow();
     });
   }
 } catch (error) {

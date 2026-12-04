@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "element": "Heading",
+      "expected": {
+        "x": 273,
+        "y": 68,
+        "h": 36
+      },
+      "observed": {
+        "x": 273,
+        "y": 68,
+        "w": 799,
+        "h": 36
+      },
+      "delta": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      },
+      "ok": true
+    },
+    {
+      "element": "First row",
+      "expected": {
+        "x": 273,
+        "w": 799,
+        "h": 53
+      },
+      "observed": {
+        "x": 273,
+        "y": 177,
+        "w": 799,
+        "h": 53
+      },
+      "delta": {
+        "x": 0,
+        "w": 0,
+        "h": 0
+      },
+      "ok": true
+    }
+  ],
+  "types": [
+    {
+      "element": "Heading",
+      "expected": "Inter 30/600 ls normal",
+      "observed": "Inter 30px/600 lh normal ls normal",
+      "ok": true
+    }
+  ]
+}
