@@ -6,7 +6,7 @@
  *
  * - Today      `/`                       the Today page.
  * - Inbox      `/inbox`                  its own page: Inbox items without an Epic (`/inbox/new` is New task).
- * - Upcoming   `/?view=upcoming`         Today's Upcoming decision view: due in the next two weeks.
+ * - Upcoming   `/upcoming`              its own page: a month calendar and the days ahead.
  * - Projects   `/overview`               the existing organization and planning entry point.
  * - Review     `/?view=verify`           Today's Verify decision view: work waiting for verification.
  * - Insights   pending                   no page, no metrics: the entry is disabled.
@@ -35,8 +35,8 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
   upcoming: {
     id: 'upcoming',
     label: 'Upcoming',
-    path: '/?view=upcoming',
-    note: 'Work due in the next two weeks.',
+    path: '/upcoming',
+    note: 'Your month and the days ahead.',
   },
   projects: { id: 'projects', label: 'Projects', path: '/overview' },
   review: {
@@ -90,6 +90,7 @@ export function moreDestinations(visible: DestinationId[]): DestinationId[] {
 /** Earlier links to views that are pages of their own now keep working: they redirect. */
 const LEGACY_VIEW_ROUTES: Record<string, string> = {
   unorganized: '/inbox',
+  upcoming: '/upcoming',
 };
 
 export function legacyViewRoute(view: string | null): string | null {
@@ -110,6 +111,7 @@ export function activeDestination(pathname: string, search = ''): DestinationId 
   }
   if (pathname === '/more') return 'more';
   if (pathname === '/inbox' || pathname.startsWith('/inbox/')) return 'inbox';
+  if (pathname === '/upcoming') return 'upcoming';
   if (pathname === '/overview') return 'projects';
   if (/^\/(projects|planning|transfer)(\/|$)/.test(pathname)) return 'projects';
   if (/^\/(settings|workspaces)(\/|$)/.test(pathname)) return 'settings';

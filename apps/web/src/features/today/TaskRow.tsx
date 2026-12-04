@@ -39,20 +39,30 @@ type Props = {
   /** What the circular checkbox does. Always completion: selecting rows is a separate action. */
   onComplete: (item: TodayItem) => void;
   selected?: boolean;
+  /** Lets a screen restyle the row (Upcoming's agenda cards on Windows). */
+  className?: string;
 };
 
 /**
  * One light task row (Figma 390:2 Windows, 390:8 Android): a circular completion control, the
  * title and its secondary line, and the `···` menu. No card, no border.
  */
-export function TaskRow({ item, secondary, overdue = false, menu, onComplete, selected }: Props) {
+export function TaskRow({
+  item,
+  secondary,
+  overdue = false,
+  menu,
+  onComplete,
+  selected,
+  className,
+}: Props) {
   const { feature } = item;
   return (
     <li
-      className={`${styles.row} ${selected ? styles.selected : ''}`}
+      className={[styles.row, selected ? styles.selected : '', className].filter(Boolean).join(' ')}
       data-selected={selected === undefined ? undefined : String(selected)}
     >
-      <span className={styles.check}>
+      <span className={styles.check} data-part="check">
         <CheckboxV2
           shape="circle"
           aria-label={`Complete ${feature.title}`}
@@ -60,14 +70,15 @@ export function TaskRow({ item, secondary, overdue = false, menu, onComplete, se
           onChange={() => onComplete(item)}
         />
       </span>
-      <div className={styles.info}>
+      <div className={styles.info} data-part="info">
         <Link
           className={styles.title}
+          data-part="title"
           to={`/planning/${item.workspaceId}/${item.projectId}/features/${feature.id}`}
         >
           {feature.title}
         </Link>
-        <span className={styles.secondary} data-overdue={overdue}>
+        <span className={styles.secondary} data-part="secondary" data-overdue={overdue}>
           {secondary}
         </span>
       </div>
@@ -80,6 +91,7 @@ export function TaskRow({ item, secondary, overdue = false, menu, onComplete, se
           <button
             type="button"
             className={styles.actionsTrigger}
+            data-part="actions"
             aria-label={`Actions for ${feature.title}`}
           >
             <span aria-hidden="true">···</span>

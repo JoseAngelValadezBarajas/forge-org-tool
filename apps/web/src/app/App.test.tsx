@@ -575,7 +575,7 @@ describe('M1 application shell', () => {
     expect(hrefs).toEqual({
       Today: '/',
       Inbox: '/inbox',
-      Upcoming: '/?view=upcoming',
+      Upcoming: '/upcoming',
       Projects: '/overview',
       More: '/more',
     });
@@ -595,7 +595,7 @@ describe('M1 application shell', () => {
     ['/?view=unorganized', 'Inbox'],
     ['/inbox', 'Inbox'],
     ['/inbox/new', 'Inbox'],
-    ['/?view=upcoming', 'Upcoming'],
+    ['/upcoming', 'Upcoming'],
     ['/?view=verify', 'More'],
     ['/planning/w1/p1', 'Projects'],
     ['/workspaces/w1/settings', 'More'],
@@ -622,7 +622,7 @@ describe('M1 application shell', () => {
       return { width: (this.textContent?.length ?? 0) * 10 } as DOMRect;
     });
     try {
-      renderRoute('/?view=upcoming');
+      renderRoute('/upcoming');
       const navigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
       expect(navigation).toHaveAttribute('data-destinations', '4');
       expect(within(navigation).queryByRole('link', { name: 'Upcoming' })).toBeNull();
@@ -634,7 +634,7 @@ describe('M1 application shell', () => {
       fireEvent.click(within(navigation).getByRole('link', { name: 'More' }));
       expect(
         within(screen.getByTestId('more-view')).getByRole('link', { name: /^Upcoming/ }),
-      ).toHaveAttribute('href', '/?view=upcoming');
+      ).toHaveAttribute('href', '/upcoming');
     } finally {
       width.mockRestore();
       rect.mockRestore();

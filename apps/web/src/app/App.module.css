@@ -35,6 +35,24 @@
   font-size: 18px;
   font-weight: 700;
 }
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--forge-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
 .brand {
   display: inline-flex;
   align-items: center;

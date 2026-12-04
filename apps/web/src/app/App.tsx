@@ -10,8 +10,10 @@ import {
   WorkspaceSettingsPage,
 } from '../features/organization';
 import { EpicDetailPage, FeatureDetailPage, PlanningPage } from '../features/planning';
+import { NewTaskPage } from '../features/capture';
 import { InboxPage } from '../features/inbox';
 import { TodayDataProvider } from '../features/today';
+import { UpcomingPage } from '../features/upcoming';
 import { TransferPage } from '../features/transfer';
 import {
   AppSidebar,
@@ -69,6 +71,7 @@ function ApplicationShell() {
     isFeatureContext,
     isEpicContext,
     currentContextLabel,
+    isNewTask,
     activeDest,
     barDestinations,
     setBarDestinations,
@@ -104,16 +107,24 @@ function ApplicationShell() {
             data-hc-bridge=""
             data-node-id={isMobileEpicBoard ? '348:211' : undefined}
           >
-            <Link to="/" className={styles.brand}>
-              <span className={styles.mark} aria-hidden="true">
-                F
-              </span>
-              {isMobileEpicBoard ? (
-                (activeProject?.name ?? 'FORGE ORG TOOL')
-              ) : (
-                <span className={styles.brandText}>FORGE</span>
-              )}
-            </Link>
+            {isNewTask ? (
+              <Link to="/inbox" className={styles.backLink}>
+                <FigmaIcon name="ArrowLeft" size={20} />
+                <span>Inbox</span>
+                <span className={styles.srOnly}>, back to Inbox</span>
+              </Link>
+            ) : (
+              <Link to="/" className={styles.brand}>
+                <span className={styles.mark} aria-hidden="true">
+                  F
+                </span>
+                {isMobileEpicBoard ? (
+                  (activeProject?.name ?? 'FORGE ORG TOOL')
+                ) : (
+                  <span className={styles.brandText}>FORGE</span>
+                )}
+              </Link>
+            )}
             <ButtonV2 variant="ghost" onClick={() => setPaletteOpen(true)} aria-label="Search">
               {isMobileEpicBoard ? '⌕' : <FigmaIcon name="Search" size={20} />}
             </ButtonV2>
@@ -205,6 +216,12 @@ function ApplicationShell() {
                     )}
                     {!isPlanningContext && <span aria-current="page">{currentContextLabel}</span>}
                   </>
+                ) : isNewTask ? (
+                  <>
+                    <Link to="/inbox">Inbox</Link>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">New task</span>
+                  </>
                 ) : (
                   <span aria-current="page">{pageLabel}</span>
                 )}
@@ -234,6 +251,8 @@ function ApplicationShell() {
               <Routes key={storageRevision}>
                 <Route path="/" element={<TodayRoute />} />
                 <Route path="/inbox" element={<InboxPage />} />
+                <Route path="/inbox/new" element={<NewTaskPage />} />
+                <Route path="/upcoming" element={<UpcomingPage />} />
                 <Route path="/overview" element={<OrganizationPage />} />
                 <Route
                   path="/more"
@@ -330,6 +349,7 @@ function ApplicationShell() {
                 label: DESTINATIONS[id].label,
                 onSelect: () => go(DESTINATIONS[id].path!),
               })),
+            { id: 'new-task', label: 'New task', onSelect: () => go('/inbox/new') },
             { id: 'settings', label: 'Settings', onSelect: () => go('/settings') },
             { id: 'workspaces', label: 'Workspaces', onSelect: () => go('/workspaces/manage') },
             ...(projectWorkspaceId === navigationWorkspaceId

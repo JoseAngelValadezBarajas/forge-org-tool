@@ -1,0 +1,128 @@
+/* The month of Figma 394:586 (Windows: 75 x 62 days) and 394:848 (Android: 48 x 32 days). */
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+}
+.title {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--forge-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: normal;
+}
+.step {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  cursor: pointer;
+}
+/* Figma places the 24 px arrows 13 px apart; the last one ends on the content edge. */
+.step:last-child {
+  margin-inline-end: -4px;
+}
+.step:hover {
+  background: var(--forge-surface-raised);
+  color: var(--forge-text);
+}
+.step:focus-visible,
+.day:focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: -2px;
+}
+.weekdays,
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.weekdays {
+  height: 22px;
+}
+.weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forge-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+.week {
+  height: 62px;
+}
+.cell {
+  min-width: 0;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 8px 7px 6px 9px;
+  overflow: hidden;
+  border: 0.6px solid var(--forge-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--forge-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+  text-align: start;
+  cursor: pointer;
+}
+.day:hover {
+  background: var(--forge-surface-raised);
+}
+.number {
+  flex: none;
+}
+.event {
+  display: block;
+  min-height: 12px;
+  overflow: hidden;
+  color: var(--forge-accent);
+  font-size: 10px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A chosen day keeps the frame's border but is outlined in the accent, so it is never confused
+   with a day that merely has tasks. */
+.day[data-selected='true'] {
+  border-color: var(--forge-accent);
+  box-shadow: inset 0 0 0 1px var(--forge-accent);
+}
+
+@media (max-width: 720px) {
+  .weekdays,
+  .week {
+    grid-template-columns: repeat(7, minmax(0, 48px));
+  }
+  .week {
+    height: 32px;
+  }
+  /* On a phone the days that have tasks are tinted instead of carrying a label. */
+  .event {
+    display: none;
+  }
+  .day[data-has-tasks='true'] {
+    background: var(--forge-surface-selected);
+    color: var(--forge-accent);
+  }
+}

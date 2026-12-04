@@ -143,7 +143,7 @@ test('PA-SHELL-04 four destinations move Upcoming into More, and More reaches ev
   await evidence(page, 'phone-emulated-more-4-destinations-text-1.5x');
 
   await more.getByRole('link', { name: /^Upcoming/ }).click();
-  await expect(page).toHaveURL(/\/\?view=upcoming$/);
+  await expect(page).toHaveURL(/\/upcoming$/);
   // Upcoming is not in the bar, so More stays current.
   await expect(bar.getByRole('link', { name: 'More' })).toHaveAttribute('aria-current', 'page');
   // Back returns to More, as the Android back button does.
@@ -212,7 +212,7 @@ test('PA-SHELL-06 desktop shell: destinations, Ctrl+K, collapse and the disabled
   const palette = page.getByRole('dialog');
   await expect(palette).toBeVisible();
   await palette.getByRole('button', { name: 'Go to Upcoming' }).click();
-  await expect(page).toHaveURL(/\/\?view=upcoming$/);
+  await expect(page).toHaveURL(/\/upcoming$/);
 
   await sidebar.getByTestId('sidebar-toggle').click();
   await expect(page.getByTestId('app-shell-grid')).toHaveAttribute(

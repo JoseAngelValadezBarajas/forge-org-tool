@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   formatLocalDate,
   useQuickCapture,
@@ -25,10 +25,20 @@ export function useInboxController() {
   const actions = useTaskActions(feedback);
   const capture = useQuickCapture(feedback);
   const navigate = useNavigate();
+  const location = useLocation();
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [bulkOpen, setBulkOpen] = useState(false);
   const [bulkSaving, setBulkSaving] = useState(false);
   const [bulkProblems, setBulkProblems] = useState<string[]>([]);
+
+  // New task hands over what it saved: shown once, then cleared from the history entry.
+  const handedOver = (location.state as { notice?: unknown } | null)?.notice;
+  const { setNotice } = feedback;
+  useEffect(() => {
+    if (typeof handedOver !== 'string') return;
+    setNotice({ message: handedOver });
+    navigate(location.pathname, { replace: true, state: null });
+  }, [handedOver, location.pathname, navigate, setNotice]);
 
   // Inbox is also where a brand new workspace is first created, as on Today.
   useEffect(() => {

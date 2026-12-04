@@ -1,0 +1,131 @@
+/* New task, from Figma 394:349 (Windows) and 394:494 (Android). On Windows the fields sit in one
+   card; on a phone they are plain full width fields. Sizes are the frame's. */
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  /* The shell's content starts 2 px lower for Today's 18 px rhythm; this frame uses 16. */
+  margin-top: -2px;
+}
+.status {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+}
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--forge-border);
+  border-radius: 9px;
+  background: var(--forge-surface);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  /* Fields are outlined on the surface, not filled, as in the frames. */
+  --cf-v2-surface-container: transparent;
+  --cf-v2-surface-container-hover: var(--forge-surface-raised);
+  --cf-v2-form-field-gap: 5px;
+  --cf-v2-form-field-label-font-size: 11px;
+  --cf-v2-form-field-label-font-weight: 500;
+  --cf-v2-field-radius: 7px;
+  --cf-v2-field-padding: 11px;
+  --cf-v2-field-font-size-md: 13px;
+  --cf-v2-field-height-md: 42px;
+  --cf-v2-textarea-padding-block: 12px;
+  --cf-v2-textarea-line-height: normal;
+}
+.field label {
+  color: var(--forge-text-muted);
+}
+.field input,
+.field textarea,
+.field select {
+  color: var(--forge-text);
+}
+/* Figma 394:465: project and date are 40 px select boxes with a 13 px chevron. */
+.selectField {
+  --cf-v2-field-height-md: 40px;
+  --cf-v2-field-padding: 10px;
+  --cf-v2-select-icon-size: 13px;
+}
+.context {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+.destination {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 12px;
+}
+/* Figma 394:482 / 394:484: 36 px actions, radius 7, 12 px / 500 label. */
+.button[class] {
+  --cf-v2-button-height-sm: 36px;
+  --cf-v2-button-padding-sm: 12px;
+  --cf-v2-button-font-size-sm: 12px;
+  --cf-v2-button-font-weight: 500;
+  --cf-v2-button-radius: 7px;
+  flex: none;
+}
+.cancel[class] {
+  border-color: var(--forge-border);
+  background: transparent;
+  color: var(--forge-text);
+}
+.cancel[class]:hover:not(:disabled) {
+  background: var(--forge-surface-raised);
+}
+.help {
+  margin: 0;
+  color: var(--forge-text-muted);
+  font-size: 13px;
+  line-height: normal;
+}
+
+@media (max-width: 720px) {
+  .page {
+    gap: 12px;
+  }
+  /* The card dissolves: every field becomes a direct item of the page rhythm. */
+  .editor {
+    display: contents;
+  }
+  .context {
+    display: contents;
+  }
+  .help {
+    display: none;
+  }
+  .actions {
+    display: contents;
+  }
+  .destination {
+    margin: 0;
+    font-size: 13px;
+    order: 1;
+  }
+  .button[class] {
+    width: 100%;
+  }
+  .submit[class] {
+    order: 2;
+  }
+  .cancel[class] {
+    order: 3;
+  }
+}
