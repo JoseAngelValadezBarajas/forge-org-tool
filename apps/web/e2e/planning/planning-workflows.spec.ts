@@ -118,7 +118,11 @@ test('PA-PLAN-001 current Epic Board filters and opens Epic detail', async ({ pa
 
   await page.getByRole('combobox', { name: 'Filter Epics by tag' }).selectOption('');
   await page.getByRole('link', { name: epicTitle, exact: true }).click();
-  await expect(page.getByRole('heading', { name: epicTitle, exact: true })).toBeVisible();
+  // The Epic page is headed "Board" and names the Epic in its subtitle. The Epic card on the
+  // project board also has a heading with this title, so assert the navigation itself.
+  await expect(page).toHaveURL(new RegExp(`/planning/${workspace.id}/${project.id}/epics/`));
+  await expect(page.getByRole('heading', { name: 'Board', level: 1, exact: true })).toBeVisible();
+  await expect(page.getByText(`/ ${epicTitle}`)).toBeVisible();
 });
 
 test('PA-PLAN-002 current board documents manual planning relationships', async ({ page }) => {
