@@ -1,6 +1,8 @@
 //! Narrow desktop transport policy. The policy accepts only relative API
 //! requests; it does not expose shell, filesystem, arbitrary HTTP, or tokens.
 
+pub mod isolation;
+
 #[derive(Debug, PartialEq, Eq)]
 pub enum PolicyError {
     InvalidPath,

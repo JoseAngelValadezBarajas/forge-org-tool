@@ -1,5 +1,6 @@
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 mod desktop_host {
+    use forge_org_desktop_policy::isolation::{self, Profile, ISOLATION_ENV, REPORT_FILE};
     use forge_org_desktop_policy::{
         recovery_for, validate_request, FailureStage, Recovery, MAX_JSON_BODY, MAX_RESPONSE_BYTES,
     };
@@ -7,7 +8,7 @@ mod desktop_host {
     use std::io::{Read, Write};
     use std::net::{TcpListener, TcpStream};
     use std::path::{Path, PathBuf};
-    use std::sync::Mutex;
+    use std::sync::{Mutex, OnceLock};
     use std::time::{Duration, Instant};
     use tauri::menu::{Menu, MenuItem};
     use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
@@ -20,6 +21,36 @@ mod desktop_host {
     const HEALTH_TIMEOUT: Duration = Duration::from_secs(3);
     const TRAY_SHOW_ID: &str = "tray-show";
     const TRAY_QUIT_ID: &str = "tray-quit";
+
+    /// Set once at startup when `FORGE_ISOLATED_PROFILE_DIR` is used. Unset in production.
+    static ISOLATED: OnceLock<Profile> = OnceLock::new();
+
+    /// Reads the isolation request. `Ok(None)` is the normal production mode. When the variable is
+    /// set, either a fully isolated profile is returned or startup is refused: there is no fallback
+    /// to the real per-user locations.
+    fn resolve_isolation(base_identifier: &str) -> Result<Option<Profile>, String> {
+        let Some(requested) = std::env::var_os(ISOLATION_ENV) else {
+            return Ok(None);
+        };
+        let local_app_data = std::env::var_os("LOCALAPPDATA")
+            .map(PathBuf::from)
+            .ok_or_else(|| {
+                "Windows LocalAppData is unavailable, cannot verify isolation".to_string()
+            })?;
+        let real_roots = [
+            local_app_data.join("ForgeOrgTool"),
+            local_app_data.join(base_identifier),
+        ];
+        let profile = isolation::plan(
+            Path::new(&requested),
+            &local_app_data,
+            &real_roots,
+            base_identifier,
+        )
+        .map_err(|error| error.to_string())?;
+        isolation::prepare(&profile).map_err(|error| error.to_string())?;
+        Ok(Some(profile))
+    }
 
     fn should_hide_on_close_with_exit_override(exit_on_close: bool) -> bool {
         !exit_on_close
@@ -91,6 +122,17 @@ mod desktop_host {
     }
 
     fn record_startup_failure(message: &str) {
+        if let Some(profile) = ISOLATED.get() {
+            let _ = std::fs::create_dir_all(&profile.logs);
+            let _ = std::fs::write(
+                profile.logs.join("desktop.log"),
+                format!(
+                    "FORGE desktop startup failed: {message}
+"
+                ),
+            );
+            return;
+        }
         let Some(local_app_data) = std::env::var_os("LOCALAPPDATA") else {
             eprintln!("FORGE desktop startup failed: {message}");
             return;
@@ -118,9 +160,14 @@ mod desktop_host {
     }
 
     fn start_sidecar(app: &AppHandle) -> Result<(u16, String, CommandChild), String> {
-        let local_app_data = std::env::var_os("LOCALAPPDATA")
-            .ok_or_else(|| "Windows LocalAppData is unavailable".to_string())?;
-        let database_path = database_path(Path::new(&local_app_data));
+        let database_path = match ISOLATED.get() {
+            Some(profile) => profile.database.clone(),
+            None => {
+                let local_app_data = std::env::var_os("LOCALAPPDATA")
+                    .ok_or_else(|| "Windows LocalAppData is unavailable".to_string())?;
+                database_path(Path::new(&local_app_data))
+            }
+        };
         std::fs::create_dir_all(database_path.parent().expect("database path has a parent"))
             .map_err(|error| format!("cannot prepare per-user database directory: {error}"))?;
         let port = TcpListener::bind("127.0.0.1:0")
@@ -133,10 +180,17 @@ mod desktop_host {
             .take(48)
             .map(char::from)
             .collect();
-        let (mut events, child) = app
+        let mut command = app
             .shell()
             .sidecar("forge-sidecar")
-            .map_err(|error| format!("cannot locate sidecar: {error}"))?
+            .map_err(|error| format!("cannot locate sidecar: {error}"))?;
+        if let Some(profile) = ISOLATED.get() {
+            // Temporary files of the sidecar stay inside the isolated profile too.
+            command = command
+                .env("TEMP", profile.temp.to_string_lossy().as_ref())
+                .env("TMP", profile.temp.to_string_lossy().as_ref());
+        }
+        let (mut events, child) = command
             .args(["--port", &port.to_string()])
             .env("FORGE_SIDECAR_TOKEN", &token)
             .env(
@@ -375,6 +429,23 @@ mod desktop_host {
     }
 
     pub fn run() {
+        let mut context = tauri::generate_context!();
+        match resolve_isolation(&context.config().identifier) {
+            Ok(Some(profile)) => {
+                // Own identifier: its own single-instance lock and default folders. The window is
+                // created in `setup` with an explicit WebView2 profile inside the isolated root.
+                context.config_mut().identifier = profile.identifier.clone();
+                for window in context.config_mut().app.windows.iter_mut() {
+                    window.create = false;
+                }
+                let _ = ISOLATED.set(profile);
+            }
+            Ok(None) => {}
+            Err(error) => {
+                eprintln!("FORGE isolated test mode refused to start: {error}");
+                std::process::exit(2);
+            }
+        }
         let app = tauri::Builder::default()
             .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
                 if let Some(window) = app.get_webview_window("main") {
@@ -403,9 +474,21 @@ mod desktop_host {
                     request_lock: Mutex::new(()),
                 });
                 setup_tray(app.handle())?;
+                if let Some(profile) = ISOLATED.get() {
+                    std::fs::write(
+                        profile.root.join(REPORT_FILE),
+                        isolation::report_json(profile),
+                    )?;
+                    let configs = app.config().app.windows.clone();
+                    for config in &configs {
+                        tauri::WebviewWindowBuilder::from_config(app.handle(), config)?
+                            .data_directory(profile.webview.clone())
+                            .build()?;
+                    }
+                }
                 Ok(())
             })
-            .build(tauri::generate_context!())
+            .build(context)
             .expect("error while building FORGE Org Tool desktop host");
 
         app.run(|app_handle, event| match event {

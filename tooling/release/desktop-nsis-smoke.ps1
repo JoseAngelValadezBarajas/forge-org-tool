@@ -21,6 +21,17 @@ $isolatedLocalAppData = Join-Path $testRoot 'local-app-data'
 New-Item -ItemType Directory -Path $installRoot, $isolatedLocalAppData | Out-Null
 $previousLocalAppData = $env:LOCALAPPDATA
 $env:LOCALAPPDATA = $isolatedLocalAppData
+# R1: LOCALAPPDATA alone never isolated the WebView2 profile (Windows resolves it from the user's
+# known folders), so a local run loaded the real saved storage provider. The host now keeps every
+# persisted byte under FORGE_ISOLATED_PROFILE_DIR and refuses to start if it cannot guarantee that.
+$isolatedProfile = Join-Path $testRoot 'profile'
+$previousIsolatedProfile = $env:FORGE_ISOLATED_PROFILE_DIR
+$env:FORGE_ISOLATED_PROFILE_DIR = $isolatedProfile
+# Belt and braces: WebView2 itself also reads this variable, so even an unforeseen host fallback would
+# land inside the isolated directory instead of the real profile.
+$previousWebView2Folder = $env:WEBVIEW2_USER_DATA_FOLDER
+$env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $isolatedProfile 'webview'
+$realLocalAppData = $previousLocalAppData
 $previousDesktopSmokeExitOnClose = $env:FORGE_DESKTOP_SMOKE_EXIT_ON_CLOSE
 # Production keeps the app in the notification area when its window closes.
 # This smoke needs a deterministic graceful exit to verify sidecar cleanup.
@@ -516,6 +527,43 @@ function Choose-ForgeFile($root, [string]$buttonName, [string]$filePath) {
   }
 }
 
+function Test-ForgePathUnder([string]$path, [string]$parent) {
+  $full = [System.IO.Path]::GetFullPath($path).TrimEnd('\')
+  $base = [System.IO.Path]::GetFullPath($parent).TrimEnd('\')
+  return ($full -ieq $base) -or $full.StartsWith($base + '\', [System.StringComparison]::OrdinalIgnoreCase)
+}
+
+# Refuses to continue unless the effective paths, reported by the host itself, are all inside this
+# run's temporary directory and nowhere near the real per-user Forge data. Runs before any operation.
+function Assert-ForgeIsolation($report, [string]$expectedRoot, [string]$tempRoot, [string]$realLocalAppData) {
+  if ($report.mode -ne 'isolated') { throw "Isolation preflight: host mode is '$($report.mode)', not 'isolated'." }
+  if (-not (Test-ForgePathUnder $report.root $tempRoot) -or -not ([System.IO.Path]::GetFullPath($report.root) -ieq [System.IO.Path]::GetFullPath($expectedRoot))) {
+    throw 'Isolation preflight: the reported profile root is not this run''s directory.'
+  }
+  foreach ($name in 'database', 'webview', 'logs', 'temp') {
+    if (-not (Test-ForgePathUnder $report.$name $report.root)) { throw "Isolation preflight: '$name' is outside the isolated profile." }
+  }
+  foreach ($real in @((Join-Path $realLocalAppData 'ForgeOrgTool'), (Join-Path $realLocalAppData 'com.forge.orgtool'))) {
+    foreach ($name in 'root', 'database', 'webview', 'logs', 'temp') {
+      if (Test-ForgePathUnder $report.$name $real) { throw "Isolation preflight: '$name' points into the real Forge data." }
+    }
+  }
+  if ($report.identifier -eq 'com.forge.orgtool') { throw 'Isolation preflight: the host kept the production identifier.' }
+}
+
+# The provider must be the empty local one. A visible Supabase status means a real profile leaked in.
+function Assert-ForgeLocalProvider($root) {
+  $deadline = [DateTime]::UtcNow.AddSeconds(30)
+  do {
+    $names = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) |
+      ForEach-Object { $_.Current.Name })
+    if ($names -match 'Supabase') { throw 'Isolation preflight: the UI reports a Supabase provider. Aborting before any operation.' }
+    if ($names -match 'Local DB') { return }
+    Start-Sleep -Milliseconds 250
+  } while ([DateTime]::UtcNow -lt $deadline)
+  throw 'Isolation preflight: the UI did not report the Local DB provider.'
+}
+
 try {
   $install = Start-Process -FilePath $installer.FullName -ArgumentList "/S", "/D=$installRoot" -Wait -PassThru
   if ($install.ExitCode -ne 0) { throw "NSIS installer exited with code $($install.ExitCode)." }
@@ -525,9 +573,27 @@ try {
   if ($installedApps.Count -ne 1) { throw "Expected one installed application executable, found $($installedApps.Count)." }
   $installedApp = $installedApps[0]
 
+  # Fail-safe regression: pointing isolation at the real profile must make the host refuse to
+  # start, before it creates or opens anything there.
+  $realProfile = Join-Path $realLocalAppData 'ForgeOrgTool'
+  $realProfileExistedBefore = Test-Path -LiteralPath $realProfile
+  $env:FORGE_ISOLATED_PROFILE_DIR = $realProfile
+  $refused = Start-Process -FilePath $installedApp.FullName -PassThru
+  if (-not $refused.WaitForExit(15000)) {
+    Stop-Process -Id $refused.Id -Force -ErrorAction SilentlyContinue
+    throw 'The host did not refuse an isolated profile that points at the real Forge data.'
+  }
+  if ($refused.ExitCode -eq 0) { throw 'The host accepted an isolated profile that points at the real Forge data.' }
+  if ((Test-Path -LiteralPath $realProfile) -ne $realProfileExistedBefore) { throw 'The refused start touched the real Forge data folder.' }
+  $env:FORGE_ISOLATED_PROFILE_DIR = $isolatedProfile
+
   $process = Start-Process -FilePath $installedApp.FullName -PassThru
   $window = Get-ForgeWindow $process
   $root = Get-ForgeAutomationRoot $window.Handle
+  $reportPath = Join-Path $isolatedProfile 'isolation-report.json'
+  if (-not (Test-Path -LiteralPath $reportPath)) { throw 'Isolation preflight: the host wrote no isolation report.' }
+  Assert-ForgeIsolation (Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json) $isolatedProfile $testRoot $realLocalAppData
+  Assert-ForgeLocalProvider $root
   # First launch lands on Today: there is no setup screen to fill in.
   $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Edit) 'Capture a task'
   $bounds = New-Object ForgeWindowNative+RECT
@@ -562,7 +628,7 @@ try {
   # Today creates the Personal workspace and the Inbox project on first use.
   $workspaceName = 'Personal'
   $projectName = 'Inbox'
-  $databasePath = Join-Path $isolatedLocalAppData 'ForgeOrgTool/data/forge.db'
+  $databasePath = Join-Path $isolatedProfile 'data/forge.db'
   $null = Wait-ForgeAutomationElement $root ([System.Windows.Automation.ControlType]::Hyperlink) $projectName
   Assert-ForgeSqliteRecord $databasePath 'workspaces' $workspaceName
   Assert-ForgeSqliteRecord $databasePath 'projects' $projectName
@@ -698,6 +764,8 @@ finally {
     }
   }
   $env:LOCALAPPDATA = $previousLocalAppData
+  $env:FORGE_ISOLATED_PROFILE_DIR = $previousIsolatedProfile
+  $env:WEBVIEW2_USER_DATA_FOLDER = $previousWebView2Folder
   $env:FORGE_DESKTOP_SMOKE_EXIT_ON_CLOSE = $previousDesktopSmokeExitOnClose
   $resolvedTestRoot = [System.IO.Path]::GetFullPath($testRoot)
   $rootPrefix = $temporaryBase.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar

@@ -7,22 +7,22 @@ import { assertReleaseMetadata, readReleaseMetadata } from './release-version.mj
 
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 
-test('reads the Forge 0.1.3 preview version contract from all manifests', () => {
+test('reads the Forge 0.2.0 candidate version contract from all manifests', () => {
   const metadata = readReleaseMetadata(repoRoot);
 
   assert.deepEqual(metadata, {
-    packageVersion: '0.1.3',
-    packageLockVersion: '0.1.3',
-    tauriVersion: '0.1.3',
-    cargoVersion: '0.1.3',
-    cargoLockVersion: '0.1.3',
-    webVersion: '0.1.3',
-    apiClientVersion: '0.1.3',
-    apiProjectVersion: '0.1.3',
-    apiAppVersion: '0.1.3',
+    packageVersion: '0.2.0',
+    packageLockVersion: '0.2.0',
+    tauriVersion: '0.2.0',
+    cargoVersion: '0.2.0',
+    cargoLockVersion: '0.2.0',
+    webVersion: '0.2.0',
+    apiClientVersion: '0.2.0',
+    apiProjectVersion: '0.2.0',
+    apiAppVersion: '0.2.0',
   });
   assert.doesNotThrow(() =>
-    assertReleaseMetadata(repoRoot, { version: '0.1.3', tag: 'v0.1.3-preview.1' }),
+    assertReleaseMetadata(repoRoot, { version: '0.2.0', tag: 'v0.2.0-preview.1' }),
   );
 });
 
@@ -50,21 +50,21 @@ test('rejects a mismatched version or release tag', () => {
   fs.mkdirSync(path.join(fixtureRoot, 'apps/web'), { recursive: true });
   fs.mkdirSync(path.join(fixtureRoot, 'packages/api-client'), { recursive: true });
   fs.mkdirSync(path.join(fixtureRoot, 'apps/api/src/forge_org'), { recursive: true });
-  fs.writeFileSync(path.join(fixtureRoot, 'apps/web/package.json'), '{"version":"0.1.3"}\n');
+  fs.writeFileSync(path.join(fixtureRoot, 'apps/web/package.json'), '{"version":"0.2.0"}\n');
   fs.writeFileSync(
     path.join(fixtureRoot, 'packages/api-client/package.json'),
-    '{"version":"0.1.3"}\n',
+    '{"version":"0.2.0"}\n',
   );
   fs.writeFileSync(
     path.join(fixtureRoot, 'apps/api/pyproject.toml'),
-    '[project]\nname = "x"\nversion = "0.1.3"\n',
+    '[project]\nname = "x"\nversion = "0.2.0"\n',
   );
   fs.writeFileSync(
     path.join(fixtureRoot, 'apps/api/src/forge_org/main.py'),
-    "app = FastAPI(title='x', version='0.1.3')\n",
+    "app = FastAPI(title='x', version='0.2.0')\n",
   );
   assert.throws(
-    () => assertReleaseMetadata(fixtureRoot, { version: '0.1.3', tag: 'v0.1.3-preview.2' }),
+    () => assertReleaseMetadata(fixtureRoot, { version: '0.2.0', tag: 'v0.2.0-preview.2' }),
     /version|tag/i,
   );
   fs.rmSync(fixtureRoot, { recursive: true, force: true });

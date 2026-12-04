@@ -181,6 +181,35 @@ describe('EpicDetailPage', () => {
     expect(await screen.findByRole('link', { name: 'New story' })).toBeInTheDocument();
   });
 
+  it('creates a Bug with its reproduction through the Work Item dialog', async () => {
+    vi.mocked(organizationApi.createFeature).mockResolvedValue({
+      ...feature,
+      id: 'bug-new',
+      kind: 'bug',
+      title: 'Regression bug',
+    });
+    renderPage();
+    fireEvent.click(await screen.findByRole('button', { name: 'New Work Item' }));
+    expect(await screen.findByRole('dialog', { name: 'Create Work Item' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Bug' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Work Item title' }), {
+      target: { value: 'Regression bug' },
+    });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Steps to reproduce' }), {
+      target: { value: 'Open the page.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Create Work Item' }));
+    await waitFor(() =>
+      expect(organizationApi.createFeature).toHaveBeenCalledWith(
+        'w1',
+        'p1',
+        'Regression bug',
+        'e1',
+        expect.objectContaining({ kind: 'bug', steps_to_reproduce: 'Open the page.' }),
+      ),
+    );
+  });
+
   it('shows an unsupported Epic state and preserves it when editing other fields', async () => {
     vi.mocked(organizationApi.planningOverview).mockResolvedValue({
       epics: [{ ...epic, status: 'custom_legacy', features: [feature] }],
