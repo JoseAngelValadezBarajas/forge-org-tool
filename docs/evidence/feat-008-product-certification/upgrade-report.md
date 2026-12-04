@@ -20,7 +20,7 @@ Result:
 | Reopening the upgraded database | succeeds, no further migration |
 | Retired product-area tables (`runs`, `decisions`, ...) | created empty by the legacy schema; data of retired areas is not exposed in the UI |
 
-Not covered: user preferences live in the WebView2 `localStorage` and were not migrated by any step (the 0.2.0 keys are additive); history of status transitions is not stored by either version; a real 0.1.3 installed upgrade over the installer (Windows) was not run (see the platform matrix).
+Not covered: user preferences live in the WebView2 `localStorage` and were not migrated by any step (the 0.2.0 keys are additive); history of status transitions is not stored by either version; an installer-over-installer upgrade from 0.1.3 was not run: no official 0.1.3 installer exists (no tags or releases), and the 0.1.3 host cannot be run safely on a machine with a real profile because it has no isolation support. To do it: build the 0.1.3 installer from commit `ff6a425` on a clean runner or VM, install it, create data, install the candidate over it with the same silent `/S` flow and verify the data, attachments and the pre-migration backup.
 
 Recovery: the backup file beside `forge.db` is a full copy made before migrating. To roll back, close Forge, restore the `.bak` as `forge.db` and reinstall 0.1.3. The upgrade does not drop or rewrite existing tables.
 
