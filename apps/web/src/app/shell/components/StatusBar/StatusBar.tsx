@@ -1,4 +1,4 @@
-import { DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
+import { DropdownMenuV2 } from '@forge-org/ui';
 import { FigmaIcon } from '../../../../design/figmaIcons';
 import type { ApplicationShell } from '../../useApplicationShell';
 import styles from './StatusBar.module.css';

@@ -1,6 +1,6 @@
 import { type EpicStatus } from '@forge-org/api-client';
 import { statuses } from '../useEpicDetailController';
-import { DialogV2 } from '@corefoundry-labs/forge-ui';
+import { DialogV2 } from '@forge-org/ui';
 import { SelectV2, TextInputV2, Textarea } from '@forge-org/ui';
 import { ButtonV2 } from '@forge-org/ui';
 import styles from '../EpicDetailPage.module.css';

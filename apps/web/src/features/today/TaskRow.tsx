@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
-import { DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
+import { DropdownMenuV2 } from '@forge-org/ui';
 import { CheckboxV2 } from '@forge-org/ui';
 import styles from './TaskRow.module.css';
 import type { TodayItem } from './todayModel';

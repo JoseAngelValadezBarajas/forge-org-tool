@@ -1,4 +1,4 @@
-import { DialogV2 } from '@corefoundry-labs/forge-ui';
+import { DialogV2 } from '@forge-org/ui';
 import { MultiSelect, SelectV2, TextInputV2, Textarea } from '@forge-org/ui';
 import { AlertV2, ButtonV2 } from '@forge-org/ui';
 import { PriorityOptions } from '../components';
