@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { BadgeV2, CardV2 } from '@corefoundry-labs/forge-ui';
+import { BadgeV2, CardV2 } from '@forge-org/ui';
 import type { Project } from '@forge-org/api-client';
 import styles from './ProjectCard.module.css';
 

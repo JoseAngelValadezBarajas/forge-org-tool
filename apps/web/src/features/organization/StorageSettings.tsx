@@ -1,12 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import {
-  AlertV2,
-  BadgeV2,
-  ButtonV2,
-  CardV2,
-  FormField,
-  TextInputV2,
-} from '@corefoundry-labs/forge-ui';
+import { FormField, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, BadgeV2, ButtonV2, CardV2 } from '@forge-org/ui';
 import {
   configureStorage,
   getStorageSnapshot,

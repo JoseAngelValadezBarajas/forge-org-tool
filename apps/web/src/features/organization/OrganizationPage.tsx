@@ -2,18 +2,13 @@ import { type FormEvent } from 'react';
 import { FigmaIcon } from '../../design/figmaIcons';
 import { Link } from 'react-router-dom';
 import {
-  AlertV2,
-  ButtonV2,
-  CardV2,
   DialogV2,
-  FeedbackStateV2,
   FormFieldV2,
-  ListItemV2,
-  ProgressV2,
   SearchField,
   TextInputV2,
   TextareaV2,
 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2, CardV2, FeedbackStateV2, ListItemV2, ProgressV2 } from '@forge-org/ui';
 import styles from './OrganizationPage.module.css';
 import { useOrganizationPage } from './useOrganizationPage';
 

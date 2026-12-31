@@ -1,4 +1,5 @@
-import { ButtonV2, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { ButtonV2 } from '@forge-org/ui';
 import { CriterionItem } from '../components';
 import styles from '../WorkItem.module.css';
 import type { FeatureDetailModel } from './model';

@@ -1,4 +1,5 @@
-import { AlertV2, ButtonV2, SelectV2 } from '@corefoundry-labs/forge-ui';
+import { SelectV2 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2 } from '@forge-org/ui';
 import { type EpicStatus } from '@forge-org/api-client';
 import styles from './PlanningPage.module.css';
 import { CreateEpicDrawer } from './CreateEpicDrawer';

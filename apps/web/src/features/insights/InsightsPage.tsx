@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertV2, ButtonV2, StatisticV2 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2, StatisticV2 } from '@forge-org/ui';
 import { ChipToggleGroup, PageHeading } from '../today/index';
 import { barRatio } from './insightsModel';
 import styles from './InsightsPage.module.css';

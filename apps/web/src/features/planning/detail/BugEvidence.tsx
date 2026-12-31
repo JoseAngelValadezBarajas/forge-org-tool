@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlertV2, ButtonV2, CardV2 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2, CardV2 } from '@forge-org/ui';
 import type { Feature } from '@forge-org/api-client';
 import styles from '../FeatureDetailPage.module.css';
 import { titleCase, type FeatureDetailModel } from './model';

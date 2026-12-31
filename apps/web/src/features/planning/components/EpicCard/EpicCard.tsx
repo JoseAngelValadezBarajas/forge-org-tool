@@ -1,6 +1,6 @@
 import type { DragEventHandler, PointerEventHandler, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { BadgeV2, CardV2 } from '@corefoundry-labs/forge-ui';
+import { BadgeV2, CardV2 } from '@forge-org/ui';
 import type { Epic, EpicStatus, Feature } from '@forge-org/api-client';
 import styles from './EpicCard.module.css';
 

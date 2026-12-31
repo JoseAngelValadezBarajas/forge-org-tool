@@ -1,15 +1,7 @@
 import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom';
 import { FigmaIcon } from '../../design/figmaIcons';
-import {
-  AlertV2,
-  ButtonV2,
-  DialogV2,
-  FeedbackStateV2,
-  FormFieldV2,
-  ListItemV2,
-  TextInputV2,
-  TextareaV2,
-} from '@corefoundry-labs/forge-ui';
+import { DialogV2, FormFieldV2, TextInputV2, TextareaV2 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2, FeedbackStateV2, ListItemV2 } from '@forge-org/ui';
 import styles from './ProjectOverviewPage.module.css';
 import { useProjectOverviewController } from './useProjectOverviewController';
 

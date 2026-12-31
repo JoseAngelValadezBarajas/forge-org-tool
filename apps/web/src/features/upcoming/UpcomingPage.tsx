@@ -1,4 +1,4 @@
-import { AlertV2, ButtonV2 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2 } from '@forge-org/ui';
 import {
   DueDateDialog,
   OrganizeDialog,

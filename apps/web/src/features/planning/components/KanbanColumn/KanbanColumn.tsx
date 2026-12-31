@@ -1,5 +1,5 @@
 import { Children, type ReactNode } from 'react';
-import { CardV2 } from '@corefoundry-labs/forge-ui';
+import { CardV2 } from '@forge-org/ui';
 import styles from './KanbanColumn.module.css';
 
 export const PLANNING_COLUMN_STATUSES = [

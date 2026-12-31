@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
-import { ButtonV2, ThemeScope } from '@corefoundry-labs/forge-ui';
+import { ButtonV2, ThemeScope } from '@forge-org/ui';
 import { FigmaIcon } from '../design/figmaIcons';
 import {
   OrganizationPage,

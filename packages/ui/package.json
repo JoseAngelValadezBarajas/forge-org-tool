@@ -20,5 +20,8 @@
   },
   "peerDependencies": {
     "react": "^19.0.0"
+  },
+  "dependencies": {
+    "@corefoundry-labs/forge-tokens": "1.3.0"
   }
 }

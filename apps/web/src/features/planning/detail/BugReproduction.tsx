@@ -1,4 +1,4 @@
-import { CardV2 } from '@corefoundry-labs/forge-ui';
+import { CardV2 } from '@forge-org/ui';
 import type { Feature } from '@forge-org/api-client';
 import styles from '../FeatureDetailPage.module.css';
 

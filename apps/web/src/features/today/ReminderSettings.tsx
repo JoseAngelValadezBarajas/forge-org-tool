@@ -1,4 +1,5 @@
-import { ButtonV2, SwitchV2, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { SwitchV2, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { ButtonV2 } from '@forge-org/ui';
 import styles from './ReminderSettings.module.css';
 import { useReminderSettings } from './useReminderSettings';
 

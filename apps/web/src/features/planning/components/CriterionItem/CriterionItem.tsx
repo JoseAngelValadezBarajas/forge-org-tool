@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Criterion } from '@forge-org/api-client';
-import { BadgeV2 } from '@corefoundry-labs/forge-ui';
+import { BadgeV2 } from '@forge-org/ui';
 import { AcceptanceCriterionControl } from './AcceptanceCriterionControl';
 import styles from './CriterionItem.module.css';
 

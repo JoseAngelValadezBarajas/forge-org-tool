@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ListItemV2 } from '@corefoundry-labs/forge-ui';
+import { ListItemV2 } from '@forge-org/ui';
 import { FigmaIcon } from '../../../../design/figmaIcons';
 import { useTodayCounts } from '../../../../features/today';
 import { DESTINATIONS, moreDestinations, type DestinationId } from '../../destinations';

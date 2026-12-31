@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useMatch } from 'react-router-dom';
-import { NavigationItemV2 } from '@corefoundry-labs/forge-ui';
+import { NavigationItemV2 } from '@forge-org/ui';
 
 export interface NavigationItemProps {
   /** Router destination. Without `active`, the item is current when the path matches. */
