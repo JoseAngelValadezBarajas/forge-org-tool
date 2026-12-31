@@ -14,6 +14,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import parity from '../../../../docs/design/design-system-parity.json';
 import { productPatternCatalogIds } from './component-gallery/catalog/product-patterns';
 import { App } from './App';
+// The lazy component gallery is now the only importer of the published library. Load it here, as the
+// application shell did before F4, so that its cost is not counted inside the first gallery test.
+import '@corefoundry-labs/forge-ui';
 
 function renderRoute(path: string) {
   const result = render(
