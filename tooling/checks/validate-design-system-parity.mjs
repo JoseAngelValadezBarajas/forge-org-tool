@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DESIGN_SYSTEM_PACKAGES, isFrom } from './design-system-packages.mjs';
+import { TOKEN_PACKAGES, isFrom } from './design-system-packages.mjs';
 
 // Frozen brief inventory: counts alone cannot detect substituted nodes.
 const canonical = {
@@ -130,10 +130,7 @@ export function validateParity(registry, { root = repositoryRoot } = {}) {
   const ids = new Set();
   const previews = new Set();
   const checkCurrentPath = (reference, label, expectedType = 'file') => {
-    if (
-      isFrom(reference.split('#', 1)[0], DESIGN_SYSTEM_PACKAGES) ||
-      /^https?:\/\//.test(reference)
-    )
+    if (isFrom(reference.split('#', 1)[0], TOKEN_PACKAGES) || /^https?:\/\//.test(reference))
       return;
     const path = reference.split('#', 1)[0];
     const absolutePath = resolve(root, path);
@@ -264,7 +261,7 @@ export function validateParity(registry, { root = repositoryRoot } = {}) {
     (sizes.component?.name !== 'Button' ||
       sizes.owner !== button?.owner ||
       sizes.component?.target !== button?.component?.target ||
-      sizes.publicApi?.target !== '@corefoundry-labs/forge-ui#ButtonProps.size' ||
+      sizes.publicApi?.target !== '@forge-org/ui#ButtonProps.size' ||
       sizes.integration?.component !== 'Button' ||
       sizes.integration?.prop !== 'size' ||
       typeof sizes.integration?.implemented !== 'boolean' ||

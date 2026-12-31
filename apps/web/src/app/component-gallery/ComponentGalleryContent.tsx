@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Card, SectionHeader, StatusChip } from '@corefoundry-labs/forge-ui';
+import { BadgeV2, CardV2, SectionHeader } from '@forge-org/ui';
 import { useTheme } from '../theme';
 import styles from './ComponentGallery.module.css';
 import parity from '../../../../../docs/design/design-system-parity.json';
@@ -10,11 +10,9 @@ import { productPatternCatalogIds } from './catalog/product-patterns';
 import type { CatalogItem, CatalogSection } from './catalog/types';
 import { TokenPreview } from './previews/foundations';
 import { IconCatalogPreview } from './previews/icons';
-import { renderActionPreview } from './previews/actions';
 import { renderFormPreview } from './previews/forms';
 import { renderNavigationPreview } from './previews/navigation';
 import { renderSurfaceDataPreview } from './previews/surfaces-data';
-import { renderFeedbackPreview } from './previews/feedback-overlays';
 import { renderProductPatternPreview } from './previews/product-patterns';
 import { CoreFoundry13Preview } from './previews/coreFoundry13';
 import { ComponentGalleryLayout } from './shell/ComponentGalleryLayout';
@@ -25,7 +23,7 @@ const catalog: CatalogItem[] = [
     id: 'button',
     name: 'Button',
     section: 'Core UI primitives',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:27 Button',
     variants: 'primary, secondary, ghost, danger',
@@ -38,7 +36,7 @@ const catalog: CatalogItem[] = [
     id: 'card',
     name: 'Card',
     section: 'Core UI primitives',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:65 Card',
     variants: 'default, elevated; typed semantic root',
@@ -51,7 +49,7 @@ const catalog: CatalogItem[] = [
     id: 'input',
     name: 'Input',
     section: 'Core UI primitives',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'text-compatible native input',
@@ -63,7 +61,7 @@ const catalog: CatalogItem[] = [
     id: 'select',
     name: 'Select',
     section: 'Core UI primitives',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'native select contract',
@@ -75,7 +73,7 @@ const catalog: CatalogItem[] = [
     id: 'textarea',
     name: 'Textarea',
     section: 'Core UI primitives',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'native textarea contract',
@@ -87,7 +85,7 @@ const catalog: CatalogItem[] = [
     id: 'checkbox',
     name: 'Checkbox',
     section: 'Core UI primitives',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'native checkbox contract',
@@ -99,7 +97,7 @@ const catalog: CatalogItem[] = [
     id: 'form-field',
     name: 'FormField',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'label, hint, error',
@@ -111,7 +109,7 @@ const catalog: CatalogItem[] = [
     id: 'search-field',
     name: 'SearchField',
     section: 'Core UI primitives',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'search input',
@@ -123,7 +121,7 @@ const catalog: CatalogItem[] = [
     id: 'metric-card',
     name: 'MetricCard',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'label, value, detail',
@@ -135,7 +133,7 @@ const catalog: CatalogItem[] = [
     id: 'badge',
     name: 'Badge',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'neutral, accent, info',
@@ -147,7 +145,7 @@ const catalog: CatalogItem[] = [
     id: 'alert',
     name: 'Alert',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'info, success, warning, danger',
@@ -159,7 +157,7 @@ const catalog: CatalogItem[] = [
     id: 'empty-state',
     name: 'EmptyState',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'title, description, action',
@@ -171,7 +169,7 @@ const catalog: CatalogItem[] = [
     id: 'loading-state',
     name: 'LoadingState',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'message',
@@ -183,7 +181,7 @@ const catalog: CatalogItem[] = [
     id: 'error-state',
     name: 'ErrorState',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'message, retry',
@@ -195,7 +193,7 @@ const catalog: CatalogItem[] = [
     id: 'progress',
     name: 'Progress',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:2 Core UI Components',
     variants: 'determinate',
@@ -207,7 +205,7 @@ const catalog: CatalogItem[] = [
     id: 'status-chip',
     name: 'StatusChip',
     section: 'Core UI primitives',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '173:40 StatusChip',
     variants: 'neutral, success, warning, danger, info, reported; Accent is an additional API tone',
@@ -219,7 +217,7 @@ const catalog: CatalogItem[] = [
     id: 'section-header',
     name: 'SectionHeader',
     section: 'Generic shared compositions',
-    owner: '@corefoundry-labs/forge-ui',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
     figma: '177:183 SectionHeader',
     variants: 'eyebrow, action slot, counter slot',
@@ -245,10 +243,10 @@ const catalog: CatalogItem[] = [
     id: 'icon-library',
     name: 'Icon library',
     section: 'Icon library',
-    owner: '@corefoundry-labs/forge-icons',
+    owner: '@forge-org/ui',
     status: 'IMPLEMENTED_NOT_REVIEWED',
-    figma: 'Page 19 / 35 icon masters',
-    variants: '35 named SVG exports, 24px default, configurable size and currentColor',
+    figma: 'Page 19 icon masters',
+    variants: '9 named SVG exports, 24px default, configurable size and currentColor',
     states: 'decorative by default; optional accessible title',
     accessibility: 'Decorative icons are aria-hidden; titled icons expose an accessible name.',
     deviations: 'Original SVG path geometry; human Figma visual review is pending.',
@@ -286,6 +284,7 @@ for (const item of catalog) {
   const entry = canonicalByHostId.get(item.id);
   if (!entry || entry.category !== 'core') continue;
   if (entry.figmaName === 'TextInput') item.name = 'TextInput';
+  item.owner = entry.owner;
   item.status = catalogStatus(entry.implementationStatus);
   item.figma = entry.figmaNodeId;
   item.variants = entry.variants.map((variant) => variant.name).join('; ') || 'Default contract';
@@ -327,7 +326,7 @@ catalog.push(
       id: entry.componentHost.id,
       name: entry.figmaName === 'Tab/Tabs' ? 'Tabs' : entry.figmaName,
       section: coreSections[entry.figmaName] ?? 'Generic shared compositions',
-      owner: '@corefoundry-labs/forge-ui',
+      owner: entry.owner,
       status: catalogStatus(entry.implementationStatus),
       figma: entry.figmaNodeId,
       variants: entry.variants.map((variant) => variant.name).join('; ') || 'Default contract',
@@ -402,9 +401,9 @@ function CatalogMeta({ item }: { item: CatalogItem }) {
       <div>
         <dt>Status</dt>
         <dd>
-          <StatusChip tone={item.status === 'NOT_IMPLEMENTED' ? 'warning' : 'accent'}>
+          <BadgeV2 tone={item.status === 'NOT_IMPLEMENTED' ? 'warning' : 'primary'}>
             {item.status}
-          </StatusChip>
+          </BadgeV2>
         </dd>
       </div>
       {item.hostStatus && (
@@ -437,25 +436,13 @@ function CatalogMeta({ item }: { item: CatalogItem }) {
   );
 }
 
-function ComponentPreview({
-  item,
-  onIncrement,
-  count,
-}: {
-  item: CatalogItem;
-  onIncrement: () => void;
-  count: number;
-}) {
-  const actionPreview = renderActionPreview(item.id, { count, onIncrement });
-  if (actionPreview !== null) return actionPreview;
+function ComponentPreview({ item }: { item: CatalogItem }) {
   const formPreview = renderFormPreview(item.id);
   if (formPreview !== null) return formPreview;
-  const navigationPreview = renderNavigationPreview(item.id, onIncrement);
+  const navigationPreview = renderNavigationPreview(item.id);
   if (navigationPreview !== null) return navigationPreview;
   const surfaceDataPreview = renderSurfaceDataPreview(item.id);
   if (surfaceDataPreview !== null) return surfaceDataPreview;
-  const feedbackPreview = renderFeedbackPreview(item.id);
-  if (feedbackPreview !== null) return feedbackPreview;
   const productPatternPreview = renderProductPatternPreview(item.id);
   if (productPatternPreview !== null)
     return <div data-product-pattern={item.id}>{productPatternPreview}</div>;
@@ -469,7 +456,6 @@ function ComponentPreview({
 export function ComponentGalleryContent() {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const [query, setQuery] = useState('');
-  const [counter, setCounter] = useState(0);
   const normalizedQuery = query.trim().toLowerCase();
   const visible = useMemo(
     () =>
@@ -532,18 +518,14 @@ export function ComponentGalleryContent() {
                       <h3>{item.name}</h3>
                       <p className={styles.owner}>{item.owner}</p>
                     </div>
-                    <StatusChip
-                      tone={item.status === 'IMPLEMENTED_NOT_REVIEWED' ? 'accent' : 'warning'}
+                    <BadgeV2
+                      tone={item.status === 'IMPLEMENTED_NOT_REVIEWED' ? 'primary' : 'warning'}
                     >
                       {item.status}
-                    </StatusChip>
+                    </BadgeV2>
                   </div>
                   <div data-component-preview={item.id}>
-                    <ComponentPreview
-                      item={item}
-                      onIncrement={() => setCounter((value) => value + 1)}
-                      count={counter}
-                    />
+                    <ComponentPreview item={item} />
                   </div>
                   <CatalogMeta item={item} />
                 </article>
@@ -553,9 +535,9 @@ export function ComponentGalleryContent() {
         })}
         {!query.trim() && <CoreFoundry13Preview />}
         {!visible.length && (
-          <Card>
+          <CardV2>
             <p>No components match “{query}”.</p>
-          </Card>
+          </CardV2>
         )}
       </ComponentGalleryLayout>
       <p className={styles.caption}>

@@ -1,8 +1,7 @@
 // Fixture ported from CoreFoundry packages-v1.3.0, scripts/shared-components.browser.test.mjs.
 import { createRoot } from 'react-dom/client';
-import { Button } from '@corefoundry-labs/forge-ui';
 import { applyTheme, createTheme, presets } from '@corefoundry-labs/forge-tokens/theme-v2';
-import { FeedbackStateV2, ThemeScope } from '@forge-org/ui';
+import { ButtonV2, FeedbackStateV2, Textarea, ThemeScope } from '@forge-org/ui';
 
 type Mode = 'light' | 'dark' | 'high-contrast';
 
@@ -31,14 +30,14 @@ const STATES = [
 
 createRoot(document.getElementById('root')!).render(
   <main>
-    <Button data-testid="primary-default">Save feature</Button>
+    <Textarea data-testid="v1-control" aria-label="V1 control" />
     {STATES.map(([state, title]) => (
       <FeedbackStateV2
         key={state}
         state={state}
         title={title}
         description="Project state details."
-        actions={state === 'error' ? <Button size="small">Retry</Button> : undefined}
+        actions={state === 'error' ? <ButtonV2 size="sm">Retry</ButtonV2> : undefined}
         data-testid={`feedback-${state}`}
       />
     ))}

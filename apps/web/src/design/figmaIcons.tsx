@@ -6,7 +6,7 @@ import type { SVGProps } from 'react';
  * exported from the frames: a 24 unit grid, 1.75 unit round strokes (2 for Search), scaled to the
  * frame size (14, 16, 17, 18, 20 or 22 px).
  *
- * `@corefoundry-labs/forge-icons` 1.3.0 draws different geometry for the same names (for example a
+ * CoreFoundry `forge-icons` 1.3.0 (copied into `@forge-org/ui`) draws different geometry for the same names (for example a
  * rounded Folder and a 1.8 stroke), so those cannot reproduce the frames. Proposal for
  * CoreFoundry (not done here): publish this geometry. Until then the product icons live here.
  */

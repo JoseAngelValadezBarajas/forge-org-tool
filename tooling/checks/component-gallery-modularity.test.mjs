@@ -23,11 +23,9 @@ test('Component Host delegates its route, category inventory, shell, and synthet
     'catalog/inventory.ts',
     'previews/foundations.tsx',
     'previews/icons.tsx',
-    'previews/actions.tsx',
     'previews/forms.tsx',
     'previews/navigation.tsx',
     'previews/surfaces-data.tsx',
-    'previews/feedback-overlays.tsx',
     'previews/product-patterns.tsx',
     'shell/ComponentGalleryLayout.tsx',
   ];
@@ -45,11 +43,9 @@ test('Component Host delegates its route, category inventory, shell, and synthet
     'catalog/inventory',
     'previews/foundations',
     'previews/icons',
-    'previews/actions',
     'previews/forms',
     'previews/navigation',
     'previews/surfaces-data',
-    'previews/feedback-overlays',
     'previews/product-patterns',
     'shell/ComponentGalleryLayout',
   ]) {

@@ -14,9 +14,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import parity from '../../../../docs/design/design-system-parity.json';
 import { productPatternCatalogIds } from './component-gallery/catalog/product-patterns';
 import { App } from './App';
-// The lazy component gallery is now the only importer of the published library. Load it here, as the
-// application shell did before F4, so that its cost is not counted inside the first gallery test.
-import '@corefoundry-labs/forge-ui';
 
 function renderRoute(path: string) {
   const result = render(
@@ -991,22 +988,12 @@ describe('M1 application shell', () => {
     expect(within(breadcrumb).getByText('Project board')).toHaveAttribute('aria-current', 'page');
   });
 
-  it('exposes loading state and prevents native button interaction', async () => {
-    await renderRoute('/__components');
-
-    const loadingButton = screen.getByRole('button', { name: /working/i });
-    expect(loadingButton).toBeDisabled();
-    expect(loadingButton).toHaveAttribute('aria-busy', 'true');
-  });
-
   it('gives host form controls accessible names from their visible labels', async () => {
     await renderRoute('/__components');
 
-    expect(screen.getByRole('checkbox', { name: 'Unchecked' })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Read only' })).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'Off' })).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'On' })).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'Disabled' })).toBeDisabled();
+    expect(screen.getByRole('textbox', { name: 'Default textarea' })).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Search with query' })).toHaveValue('evidence');
+    expect(screen.getByRole('searchbox', { name: 'Disabled search' })).toBeDisabled();
   });
 
   it('previews the canonical PageHeader breadcrumb composition', async () => {
@@ -1042,14 +1029,11 @@ describe('M1 application shell', () => {
     expect(within(planning as HTMLElement).getByText('DEFAULT')).toBeInTheDocument();
   });
 
-  it('supports gallery interaction and dark/light switching', async () => {
+  it('supports dark/light switching in the gallery', async () => {
     await renderRoute('/__components');
 
     const gallery = screen.getByRole('heading', { name: 'Component Host' }).closest('[data-theme]');
     expect(gallery).toHaveAttribute('data-theme', 'dark');
-
-    fireEvent.click(screen.getByRole('button', { name: /increment 0/i }));
-    expect(screen.getByRole('button', { name: /increment 1/i })).toBeInTheDocument();
 
     fireEvent.change(screen.getByRole('combobox', { name: 'Preview theme' }), {
       target: { value: 'light' },
@@ -1139,7 +1123,8 @@ describe('M1 application shell', () => {
       screen.getByRole('heading', { name: 'Product-specific components' }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { name: 'Icon library' }).length).toBeGreaterThan(0);
-    expect(document.querySelectorAll('[data-icon-name]')).toHaveLength(35);
+    // Nine local icons; PanelLeft and PanelRight are code-only (not canonical Figma rows).
+    expect(document.querySelectorAll('[data-icon-name]')).toHaveLength(9);
     expect(screen.getAllByText('IMPLEMENTED_NOT_REVIEWED').length).toBeGreaterThan(0);
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search components' }), {
@@ -1150,12 +1135,26 @@ describe('M1 application shell', () => {
     expect(screen.queryByRole('heading', { name: 'Button' })).not.toBeInTheDocument();
   });
 
-  it('renders a real preview under the stable host ID for every canonical core family', async () => {
+  it('previews every implemented core family and no other under its stable host ID', async () => {
     const coreEntries = parity.inventory.filter((entry) => entry.category === 'core');
 
     await renderRoute('/__components');
 
     expect(coreEntries).toHaveLength(37);
+    expect(
+      coreEntries
+        .filter((entry) => entry.componentHost.status === 'AVAILABLE')
+        .map((entry) => entry.figmaName)
+        .sort(),
+    ).toEqual([
+      'Breadcrumbs',
+      'FilePicker',
+      'FormField',
+      'MultiSelect',
+      'SearchField',
+      'SectionHeader',
+      'Textarea',
+    ]);
     for (const entry of coreEntries) {
       expect(
         document.querySelector(`[data-component-id="${entry.componentHost.id}"]`),
@@ -1163,10 +1162,13 @@ describe('M1 application shell', () => {
       const preview = document.querySelector(
         `[data-component-preview="${entry.componentHost.id}"]`,
       );
-      expect(
-        preview?.childElementCount,
-        `${entry.figmaName} must render a real preview`,
-      ).toBeGreaterThan(0);
+      if (entry.componentHost.status === 'AVAILABLE')
+        expect(
+          preview?.childElementCount,
+          `${entry.figmaName} must render a real preview`,
+        ).toBeGreaterThan(0);
+      else
+        expect(preview?.childElementCount, `${entry.figmaName} must not claim a preview`).toBe(0);
     }
   });
 
@@ -1200,26 +1202,6 @@ describe('M1 application shell', () => {
     }
   });
 
-  it('previews the reconciled canonical Card and status variants', async () => {
-    await renderRoute('/__components');
-
-    expect(
-      document.querySelector('[data-component-preview="card"] [data-variant="elevated"]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector('[data-component-preview="status-chip"] [data-tone="info"]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector('[data-component-preview="status-chip"] [data-tone="reported"]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector('[data-component-preview="badge"] [data-tone="info"]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector('[data-component-preview="alert"] [data-tone="error"]'),
-    ).not.toBeNull();
-  });
-
   it('previews the canonical MultiSelect and FilePicker state compositions', async () => {
     await renderRoute('/__components');
 
@@ -1237,37 +1219,28 @@ describe('M1 application shell', () => {
     ).not.toBeNull();
   });
 
-  it('keeps modal previews closed until explicitly opened and lets the preview close', async () => {
-    await renderRoute('/__components');
-    const dialogPreview = document.querySelector(
-      '[data-component-preview="dialog"]',
-    ) as HTMLElement;
-    const view = within(dialogPreview);
-
-    expect(dialogPreview.querySelector('dialog[open]')).toBeNull();
-    fireEvent.click(view.getByRole('button', { name: 'Preview confirm dialog' }));
-    expect(await view.findByRole('dialog', { name: 'Confirm transfer' })).toBeInTheDocument();
-    fireEvent.click(view.getByRole('button', { name: 'Close preview' }));
-    await waitFor(() => expect(view.queryByRole('dialog')).not.toBeInTheDocument());
-  });
-
   it('distinguishes implementation gaps from implementations awaiting visual review', async () => {
     await renderRoute('/__components');
 
-    expect(document.querySelector('[data-component-id="checkbox"]')).toHaveTextContent(
+    expect(document.querySelector('[data-component-id="textarea"]')).toHaveTextContent(
       'IMPLEMENTED_NOT_REVIEWED',
     );
+    expect(document.querySelector('[data-component-id="checkbox"]')).toHaveTextContent(
+      'PARTIAL_NOT_REVIEWED',
+    );
     expect(document.querySelector('[data-component-id="card"]')).toHaveTextContent(
-      'IMPLEMENTED_NOT_REVIEWED',
+      'NOT_IMPLEMENTED',
     );
   });
 
-  it('previews every canonical icon export under its stable inventory ID', async () => {
+  it('previews every implemented canonical icon under its stable inventory ID', async () => {
     await renderRoute('/__components');
 
     const iconEntries = parity.inventory.filter((entry) => entry.category === 'icon');
     expect(iconEntries).toHaveLength(35);
-    for (const entry of iconEntries) {
+    const available = iconEntries.filter((entry) => entry.componentHost.status === 'AVAILABLE');
+    expect(available).toHaveLength(7);
+    for (const entry of available) {
       expect(
         document.querySelector(`[data-component-id="${entry.componentHost.id}"]`),
       ).not.toBeNull();
