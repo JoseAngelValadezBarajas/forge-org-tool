@@ -1,6 +1,6 @@
 // Fixture ported from CoreFoundry packages-v1.3.0, scripts/shared-components.browser.test.mjs.
 import { createRoot } from 'react-dom/client';
-import { applyTheme, createTheme, presets } from '@corefoundry-labs/forge-tokens/theme-v2';
+import { applyTheme, createTheme, presets } from '@forge-org/tokens/theme-v2';
 import { ButtonV2, FeedbackStateV2, Textarea, ThemeScope } from '@forge-org/ui';
 
 type Mode = 'light' | 'dark' | 'high-contrast';

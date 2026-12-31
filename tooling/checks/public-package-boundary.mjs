@@ -1,34 +1,31 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { FROZEN_VERSION } from './design-system-packages.mjs';
 
-// Published package -> the local workspace that replaces it (ADR-0005).
-export const REPLACEMENTS = {
-  '@corefoundry-labs/forge-tokens': 'packages/tokens',
-  '@corefoundry-labs/forge-icons': 'packages/ui',
-  '@corefoundry-labs/forge-ui': 'packages/ui',
-};
-export const REQUIRED_WORKSPACES = ['apps/web', 'packages/api-client'];
+export const REQUIRED_WORKSPACES = [
+  'apps/web',
+  'packages/api-client',
+  'packages/tokens',
+  'packages/ui',
+];
 const LOCAL_NAMES = {
   'packages/api-client': '@forge-org/api-client',
-  'packages/ui': '@forge-org/ui',
   'packages/tokens': '@forge-org/tokens',
+  'packages/ui': '@forge-org/ui',
 };
+/** The published design system was internalized (ADR-0005) and must not come back. */
+const RETIRED = /@corefoundry-labs\//;
 
-export function readManifests(root, rootPackage, webPackage) {
+export function readManifests(root, rootPackage) {
   const read = (path) =>
     existsSync(resolve(root, path)) ? JSON.parse(readFileSync(resolve(root, path), 'utf8')) : null;
   return Object.fromEntries(
-    [
-      ...(rootPackage.workspaces ?? []).map((dir) => [dir, read(`${dir}/package.json`)]),
-      ...Object.keys(REPLACEMENTS)
-        .filter((name) => webPackage.dependencies?.[name])
-        .map((name) => [name, read(`node_modules/${name}/package.json`)]),
-    ].filter(([, manifest]) => manifest),
+    ['.', ...(rootPackage.workspaces ?? [])]
+      .map((dir) => [dir, read(`${dir}/package.json`)])
+      .filter(([, manifest]) => manifest),
   );
 }
 
-export function checkPublicPackageBoundary(rootPackage, webPackage, manifests) {
+export function checkPublicPackageBoundary(rootPackage, manifests, lockfile) {
   const issues = [];
   const workspaces = rootPackage.workspaces ?? [];
   for (const dir of REQUIRED_WORKSPACES)
@@ -39,17 +36,8 @@ export function checkPublicPackageBoundary(rootPackage, webPackage, manifests) {
     else if (manifests[dir]?.name !== LOCAL_NAMES[dir] || manifests[dir].private !== true)
       issues.push(`${LOCAL_NAMES[dir]} must remain private and local`);
   }
-  for (const [name, dir] of Object.entries(REPLACEMENTS)) {
-    const version = webPackage.dependencies?.[name];
-    if (!version) {
-      if (!workspaces.includes(dir)) issues.push(`${name} was removed without ${dir}`);
-      continue;
-    }
-    if (version !== FROZEN_VERSION)
-      issues.push(`${name} is frozen at ${FROZEN_VERSION}, found ${version}`);
-    const manifest = manifests[name];
-    if (manifest?.version !== FROZEN_VERSION || manifest.private === true)
-      issues.push(`${name} must be the published ${FROZEN_VERSION} artifact`);
-  }
+  for (const [dir, manifest] of Object.entries(manifests))
+    if (RETIRED.test(JSON.stringify(manifest))) issues.push(`${dir} declares a retired package`);
+  if (RETIRED.test(lockfile)) issues.push('package-lock.json still resolves a retired package');
   return issues;
 }

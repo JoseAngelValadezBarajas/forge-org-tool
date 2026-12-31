@@ -1,4 +1,4 @@
-import '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+import '@forge-org/tokens/theme-v2/tokens.css';
 import { forwardRef, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 import styles from './ButtonV2.module.css';
 

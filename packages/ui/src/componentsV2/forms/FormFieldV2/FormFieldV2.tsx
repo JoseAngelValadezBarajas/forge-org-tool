@@ -1,4 +1,4 @@
-import '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+import '@forge-org/tokens/theme-v2/tokens.css';
 import { AlertTriangle } from '../../../icons/AlertTriangle';
 import {
   cloneElement,

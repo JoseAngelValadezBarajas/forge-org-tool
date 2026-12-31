@@ -16,7 +16,7 @@ const moved = new Set(
     .map((name) => name.trim())
     .filter(Boolean),
 );
-const published = /^@corefoundry-labs\/forge-(ui|icons)(\/|$)/;
+const published = /^@corefoundry-labs\/forge-(ui|icons|tokens)(\/|$)/;
 const offences = (file, source) =>
   uiBindings(source, file)
     .filter(({ name, from }) => published.test(from) && moved.has(name))

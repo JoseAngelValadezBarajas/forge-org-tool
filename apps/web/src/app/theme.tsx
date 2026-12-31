@@ -13,7 +13,7 @@ import {
   createTheme,
   presets,
   type Theme as ForgeTheme,
-} from '@corefoundry-labs/forge-tokens/theme-v2';
+} from '@forge-org/tokens/theme-v2';
 
 export type ThemeMode = SystemTheme | 'system' | 'high-contrast';
 /** Light/dark family used by the V1 token set (`data-theme`). */

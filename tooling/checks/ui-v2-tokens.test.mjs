@@ -8,10 +8,7 @@ const root = resolve(import.meta.dirname, '../..');
 const source = resolve(root, 'packages/ui/src');
 
 test('V2 components stay independent from V1 and use emitted V2 tokens', () => {
-  const tokensCss = readFileSync(
-    resolve(root, 'node_modules/@corefoundry-labs/forge-tokens/dist/theme-v2/tokens.css'),
-    'utf8',
-  );
+  const tokensCss = readFileSync(resolve(root, 'packages/tokens/dist/theme-v2/tokens.css'), 'utf8');
   const emitted = new Set(tokensCss.match(/--cf-v2-[a-z0-9-]+(?=:)/g) ?? []);
   const violations = [];
   const visit = (directory) => {

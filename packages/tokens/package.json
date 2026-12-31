@@ -4,7 +4,30 @@
   "version": "0.2.0",
   "license": "Apache-2.0",
   "type": "module",
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "node -e \"\""
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "exports": {
+    "./tokens.css": {
+      "types": "./dist/tokens.css.d.ts",
+      "default": "./dist/tokens.css"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./theme-v2": {
+      "types": "./dist/theme-v2/index.d.ts",
+      "import": "./dist/theme-v2/index.js"
+    },
+    "./theme-v2/tokens.css": {
+      "types": "./dist/theme-v2/tokens.css.d.ts",
+      "default": "./dist/theme-v2/tokens.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@material/material-color-utilities": "0.3.0"
   }
 }

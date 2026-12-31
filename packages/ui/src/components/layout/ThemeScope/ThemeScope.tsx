@@ -1,6 +1,6 @@
 import { forwardRef, type CSSProperties, type HTMLAttributes } from 'react';
 
-/** Structural adapter for themes produced by forge-tokens/theme-v2. */
+/** Structural adapter for themes produced by @forge-org/tokens/theme-v2. */
 export interface ThemeScopeTheme {
   readonly roles: Readonly<Record<string, string>>;
   readonly mode?: 'light' | 'dark' | 'high-contrast';
@@ -18,7 +18,7 @@ export const ThemeScope = forwardRef<HTMLDivElement, ThemeScopeProps>(function T
 ) {
   const scopedStyle: ThemeStyle = { ...style };
   for (const [role, value] of Object.entries(theme.roles)) {
-    // This adapter serializes semantic roles; palette generation stays in forge-tokens.
+    // This adapter serializes semantic roles; palette generation stays in @forge-org/tokens.
     const property =
       `--cf-v2-${role.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}` as const;
     scopedStyle[property] = value;

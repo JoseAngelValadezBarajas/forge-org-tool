@@ -1,4 +1,4 @@
-import '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+import '@forge-org/tokens/theme-v2/tokens.css';
 import { forwardRef, type TextareaHTMLAttributes } from 'react';
 import styles from './TextareaV2.module.css';
 
