@@ -1,4 +1,4 @@
-import type { Theme } from '@corefoundry-labs/forge-tokens/theme-v2';
+import type { Theme } from '@forge-org/tokens/theme-v2';
 
 /**
  * Selection colour for the shell navigation, expressed through the public Theme Engine V2.

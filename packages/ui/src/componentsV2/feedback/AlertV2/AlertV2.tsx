@@ -1,4 +1,4 @@
-import '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+import '@forge-org/tokens/theme-v2/tokens.css';
 import { Check } from '../../../icons/Check';
 import { Close } from '../../../icons/Close';
 import { forwardRef, type HTMLAttributes, type MouseEventHandler, type ReactNode } from 'react';

@@ -7,7 +7,11 @@ test-results
 apps/web/playwright-report
 contracts/generated
 contracts/openapi
-packages/tokens/src/tokens.css
+# Token sources are kept byte-identical to the internalized release (ADR-0005).
+packages/tokens/src/
+packages/tokens/scripts/
+packages/tokens/tokens.json
+packages/tokens/tsconfig.theme-v2.json
 *.lock
 *.png
 *.jpg

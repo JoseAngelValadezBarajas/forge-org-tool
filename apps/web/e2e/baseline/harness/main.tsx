@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@corefoundry-labs/forge-tokens/tokens.css';
-import '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+import '@forge-org/tokens/tokens.css';
+import '@forge-org/tokens/theme-v2/tokens.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';

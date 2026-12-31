@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createTheme, presets, validateTheme } from '@corefoundry-labs/forge-tokens/theme-v2';
+import { createTheme, presets, validateTheme } from '@forge-org/tokens/theme-v2';
 import { NAVIGATION_ROLES_DARK, navigationTheme } from './navigationTheme';
 
 describe('navigationTheme', () => {

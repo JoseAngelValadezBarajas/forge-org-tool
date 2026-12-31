@@ -1,4 +1,4 @@
-import '@corefoundry-labs/forge-tokens/tokens.css';
+import '@forge-org/tokens/tokens.css';
 
 export type { IconProps } from './IconProps.js';
 export { Close } from './icons/Close/index.js';

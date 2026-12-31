@@ -1,4 +1,4 @@
-import '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+import '@forge-org/tokens/theme-v2/tokens.css';
 import { forwardRef, type InputHTMLAttributes } from 'react';
 import type { SelectionControlName } from '../selectionControl';
 import styles from './SwitchV2.module.css';

@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- the scrollable body must be reachable by keyboard; moved unchanged (ADR-0005). */
-import '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+import '@forge-org/tokens/theme-v2/tokens.css';
 import {
   forwardRef,
   useEffect,

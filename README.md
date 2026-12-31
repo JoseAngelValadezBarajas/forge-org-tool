@@ -13,10 +13,10 @@ in [`docs/product/mvp-1.0.md`](docs/product/mvp-1.0.md).
 
 ## Scope and architecture
 
-- `@corefoundry-labs/forge-tokens`, `@corefoundry-labs/forge-icons`, and `@corefoundry-labs/forge-ui`: public, versioned visual packages published from [`forge-org-packages`](https://github.com/JoseAngelValadezBarajas/forge-org-packages) on GitHub Packages.
-- `packages/api-client`: the only package kept locally in FORGE. It is private, application-specific and never published. It is an independently buildable HTTP client with transport, error, typed capability modules, declarations, and a compatibility facade.
+- `packages/ui` (`@forge-org/ui`, components and icons) and `packages/tokens` (`@forge-org/tokens`, tokens and Theme Engine): private workspaces internalized from [`forge-org-packages`](https://github.com/JoseAngelValadezBarajas/forge-org-packages) 1.3.0, see [ADR-0005](docs/architecture/decisions/0005-internalize-design-system.md).
+- `packages/api-client`: a local workspace. It is private, application-specific and never published. It is an independently buildable HTTP client with transport, error, typed capability modules, declarations, and a compatibility facade.
 - `apps/web/src/app`: app composition, routes, shell and providers. No primitives here.
-- `apps/web/src/features/<domain>`: feature routes, domain-specific presentation and business statuses. Compose `@corefoundry-labs/forge-ui` rather than re-implementing buttons/cards.
+- `apps/web/src/features/<domain>`: feature routes, domain-specific presentation and business statuses. Compose `@forge-org/ui` rather than re-implementing buttons/cards.
 - `apps/api`: Python FastAPI modular monolith with bounded capability routers, application services, migration runner, and persistence boundary; it owns durable state, rules, provenance and contracts.
 - `apps/desktop`: Tauri 2 runtime boundary with Rust-owned capabilities and a separately certified sidecar/packaging workflow.
 - **Optional BYOC cloud mode:** the same client can talk to a Supabase project owned by the user (`packages/api-client/src/supabase.ts`, `supabase/migrations`). It is opt-in and never required: the default product is local SQLite. FORGE never creates a project or applies SQL for you; see [BYOC Supabase operation](docs/operations/byoc-supabase.md). The Android shell is cloud-only and its native certification is currently blocked, see [Android 0.1](docs/architecture/android-0.1.md).
@@ -60,5 +60,4 @@ Never commit credentials, local paths, operator databases or private backups. Th
 The product has one version, the one in the root `package.json`. The desktop manifests, the web app,
 `@forge-org/api-client`, the API (`pyproject.toml` and the FastAPI app, hence the OpenAPI contract)
 all carry that same number, and `tooling/release/release-version.mjs` fails the release when any of
-them drifts. The published `@corefoundry-labs/*` packages are versioned independently and consumed
-by exact version.
+them drifts. The private design-system workspaces are built with the product and never published.

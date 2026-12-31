@@ -3,5 +3,5 @@ declare module '*.module.css' {
   export default classes;
 }
 
-declare module '@corefoundry-labs/forge-tokens/tokens.css';
-declare module '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+declare module '@forge-org/tokens/tokens.css';
+declare module '@forge-org/tokens/theme-v2/tokens.css';

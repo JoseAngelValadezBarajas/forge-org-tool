@@ -1,4 +1,4 @@
-import '@corefoundry-labs/forge-tokens/theme-v2/tokens.css';
+import '@forge-org/tokens/theme-v2/tokens.css';
 import { forwardRef, type InputHTMLAttributes } from 'react';
 import styles from './TextInputV2.module.css';
 

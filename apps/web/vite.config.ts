@@ -27,6 +27,5 @@ export default defineConfig({
     setupFiles: ['src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     exclude: ['e2e/**'],
-    server: { deps: { inline: [/@corefoundry-labs/] } },
   },
 });
