@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { DialogV2, FormField, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { DialogV2 } from '@corefoundry-labs/forge-ui';
+import { FormField, TextInputV2 } from '@forge-org/ui';
 import { ButtonV2 } from '@forge-org/ui';
 import styles from './OrganizeDialog.module.css';
 import type { TodayItem } from './todayModel';

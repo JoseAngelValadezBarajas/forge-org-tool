@@ -15,6 +15,26 @@ export { useSystemTheme } from './hooks';
 export type { SystemTheme } from './hooks';
 export { ButtonV2 } from './componentsV2/actions/ButtonV2';
 export type { ButtonV2Props, ButtonV2Size, ButtonV2Variant } from './componentsV2/actions/ButtonV2';
+export { TextInputV2 } from './componentsV2/forms/TextInputV2';
+export type { TextInputV2Props, TextInputV2Size } from './componentsV2/forms/TextInputV2';
+export { SelectV2 } from './componentsV2/forms/SelectV2';
+export type { SelectV2Props, SelectV2Size } from './componentsV2/forms/SelectV2';
+export { CheckboxV2 } from './componentsV2/forms/CheckboxV2';
+export type { CheckboxV2Props, CheckboxV2Shape } from './componentsV2/forms/CheckboxV2';
+export { SwitchV2 } from './componentsV2/forms/SwitchV2';
+export type { SwitchV2Props } from './componentsV2/forms/SwitchV2';
+export { Textarea } from './components/forms/Textarea';
+export type { TextareaProps } from './components/forms/Textarea';
+export { FormField } from './components/forms/FormField';
+export type { FormFieldProps } from './components/forms/FormField';
+export { SearchField } from './components/forms/SearchField';
+export type { SearchFieldProps } from './components/forms/SearchField';
+export { MultiSelect } from './components/forms/MultiSelect';
+export type { MultiSelectOption, MultiSelectProps } from './components/forms/MultiSelect';
+export { FilePicker } from './components/forms/FilePicker';
+export type { FilePickerProps, FilePickerState } from './components/forms/FilePicker';
+export { Breadcrumbs } from './components/navigation/Breadcrumbs';
+export type { BreadcrumbsProps, BreadcrumbItem } from './components/navigation/Breadcrumbs';
 export { CardV2 } from './componentsV2/surfaces/CardV2';
 export type { CardV2Props, CardV2Variant } from './componentsV2/surfaces/CardV2';
 export { BadgeV2 } from './componentsV2/status/BadgeV2';
@@ -39,6 +59,8 @@ export type {
 } from './componentsV2/feedback/FeedbackStateV2';
 export { ThemeScope } from './components/layout/ThemeScope';
 export type { ThemeScopeProps, ThemeScopeTheme } from './components/layout/ThemeScope';
+export { SectionHeader } from './components/layout/SectionHeader';
+export type { SectionHeaderProps } from './components/layout/SectionHeader';
 export { StatisticV2 } from './componentsV2/data-display/StatisticV2';
 export type {
   StatisticV2Props,
@@ -55,3 +77,11 @@ export type {
 } from './componentsV2/navigation/NavigationItemV2';
 export { ListItemV2 } from './componentsV2/data-display/ListItemV2';
 export type { ListItemV2Density, ListItemV2Props } from './componentsV2/data-display/ListItemV2';
+export { TextareaV2 } from './componentsV2/forms/TextareaV2';
+export type {
+  TextareaV2Props,
+  TextareaV2Resize,
+  TextareaV2Size,
+} from './componentsV2/forms/TextareaV2';
+export { FormFieldV2 } from './componentsV2/forms/FormFieldV2';
+export type { FormFieldV2Control, FormFieldV2Props } from './componentsV2/forms/FormFieldV2';

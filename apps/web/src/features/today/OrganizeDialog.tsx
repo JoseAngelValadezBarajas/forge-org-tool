@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import type { Epic, Project } from '@forge-org/api-client';
-import { DialogV2, FormField, SelectV2, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { DialogV2 } from '@corefoundry-labs/forge-ui';
+import { FormField, SelectV2, TextInputV2 } from '@forge-org/ui';
 import { AlertV2, ButtonV2 } from '@forge-org/ui';
 import styles from './OrganizeDialog.module.css';
 import { organizeDefaults, type OrganizeValues } from './organize';

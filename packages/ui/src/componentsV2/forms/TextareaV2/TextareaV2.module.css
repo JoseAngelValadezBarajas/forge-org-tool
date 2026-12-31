@@ -1,0 +1,89 @@
+.textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding-block: var(--cf-v2-textarea-padding-block);
+  padding-inline: var(--cf-v2-field-padding);
+  border: var(--cf-v2-field-border-width) solid var(--cf-v2-outline);
+  border-radius: var(--cf-v2-field-radius);
+  background: var(--cf-v2-surface-container);
+  color: var(--cf-v2-on-surface);
+  font-family: inherit;
+  line-height: var(--cf-v2-textarea-line-height);
+  resize: vertical;
+  transition: background-color var(--cf-v2-field-transition-duration) ease;
+}
+
+.textarea[data-resize='none'] {
+  resize: none;
+}
+
+.sm {
+  min-height: var(--cf-v2-field-height-sm);
+  font-size: var(--cf-v2-field-font-size-sm);
+}
+
+.md {
+  min-height: var(--cf-v2-field-height-md);
+  font-size: var(--cf-v2-field-font-size-md);
+}
+
+.lg {
+  min-height: var(--cf-v2-field-height-lg);
+  font-size: var(--cf-v2-field-font-size-lg);
+}
+
+.textarea::placeholder {
+  color: var(--cf-v2-on-surface-variant);
+  opacity: var(--cf-v2-field-placeholder-opacity);
+}
+
+.textarea:hover:not(:disabled, [readonly]) {
+  background: var(--cf-v2-surface-container-hover);
+}
+
+.textarea[aria-invalid='true'] {
+  outline: var(--cf-v2-field-state-border-width) solid var(--cf-v2-error);
+  outline-offset: calc(-1 * var(--cf-v2-field-state-border-width));
+}
+
+.textarea:focus-visible {
+  outline: var(--cf-v2-field-state-border-width) solid var(--cf-v2-focus-ring);
+  outline-offset: calc(-1 * var(--cf-v2-field-state-border-width));
+}
+
+.textarea[readonly] {
+  opacity: var(--cf-v2-field-readonly-opacity);
+}
+
+.textarea:disabled {
+  background: var(--cf-v2-disabled);
+  opacity: var(--cf-v2-field-disabled-opacity);
+  cursor: not-allowed;
+  resize: none;
+}
+
+@media (forced-colors: active) {
+  .textarea {
+    border-color: ButtonText;
+  }
+
+  .textarea:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+
+  .textarea:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textarea {
+    transition: none;
+  }
+}

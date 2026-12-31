@@ -2,8 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { createRef, type MouseEvent, type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-// CheckboxV2 moves in F3 (ADR-0005); until then the test composes the published one.
-import { CheckboxV2 } from '@corefoundry-labs/forge-ui';
+import { CheckboxV2 } from '../../forms/CheckboxV2';
 import { ListItemV2 } from './ListItemV2';
 
 afterEach(cleanup);

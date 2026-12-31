@@ -1,5 +1,5 @@
 import { type EpicStatus } from '@forge-org/api-client';
-import { FormField, SelectV2 } from '@corefoundry-labs/forge-ui';
+import { FormField, SelectV2 } from '@forge-org/ui';
 import styles from '../PlanningPage.module.css';
 import { EpicCard, StatusOptions } from '../components';
 import type { PlanningModel } from './model';

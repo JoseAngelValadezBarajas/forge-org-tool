@@ -1,4 +1,4 @@
-import { TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { TextInputV2 } from '@forge-org/ui';
 import { ButtonV2 } from '@forge-org/ui';
 import { CriterionItem } from '../components';
 import styles from '../WorkItem.module.css';

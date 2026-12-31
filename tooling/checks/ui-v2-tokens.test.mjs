@@ -1,6 +1,6 @@
 // Ported from CoreFoundry packages-v1.3.0, packages/ui/scripts/component-architecture.test.mjs.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 
@@ -35,6 +35,32 @@ test('V2 components stay independent from V1 and use emitted V2 tokens', () => {
     }
   };
   visit(resolve(source, 'componentsV2'));
+
+  assert.deepEqual(violations, []);
+});
+
+test('UI source keeps components in canonical category directories', () => {
+  const categories = new Set([
+    ...['actions', 'data-display', 'feedback', 'forms', 'layout'],
+    ...['navigation', 'overlays', 'status', 'surfaces'],
+  ]);
+  const violations = [];
+
+  if (existsSync(resolve(source, 'primitives')))
+    violations.push('src/primitives is an abandoned component location');
+  for (const entry of readdirSync(source, { withFileTypes: true }))
+    if (entry.isFile() && entry.name.endsWith('.test.tsx'))
+      violations.push(`src/${entry.name} must be colocated with its component`);
+  const components = resolve(source, 'components');
+  for (const category of readdirSync(components, { withFileTypes: true })) {
+    if (!category.isDirectory() || !categories.has(category.name)) {
+      violations.push(`src/components/${category.name} must be a canonical category directory`);
+      continue;
+    }
+    for (const entry of readdirSync(resolve(components, category.name), { withFileTypes: true }))
+      if (!entry.isDirectory())
+        violations.push(`components/${category.name}/${entry.name} must be a component directory`);
+  }
 
   assert.deepEqual(violations, []);
 });

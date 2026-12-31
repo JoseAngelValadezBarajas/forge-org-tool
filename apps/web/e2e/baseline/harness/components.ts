@@ -1,10 +1,9 @@
 // The single switch point of the migration (ADR-0005): each phase repoints names here, and the
 // screenshots taken before the change must still match.
+export { DialogV2, DropdownMenuV2, TooltipV2 } from '@corefoundry-labs/forge-ui';
 export {
   Breadcrumbs,
   CheckboxV2,
-  DialogV2,
-  DropdownMenuV2,
   FilePicker,
   FormField,
   FormFieldV2,
@@ -16,8 +15,7 @@ export {
   Textarea,
   TextareaV2,
   TextInputV2,
-  TooltipV2,
-} from '@corefoundry-labs/forge-ui';
+} from '@forge-org/ui';
 export {
   AlertV2,
   BadgeV2,
