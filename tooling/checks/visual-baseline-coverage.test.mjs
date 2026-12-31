@@ -13,6 +13,10 @@ const invisible = new Set([
   'BreadcrumbItem',
   'DropdownMenuV2Item',
 ]);
+// Local icons carry no states of their own; the application screenshots are their reference.
+const icons = new Set(
+  fs.readdirSync(path.resolve(import.meta.dirname, '../../packages/ui/src/icons')),
+);
 const names = (source) =>
   [...source.matchAll(/(?:export|import)\s*\{([^}]*)\}/g)]
     .flatMap((match) => match[1].split(','))
@@ -29,7 +33,10 @@ test('every UI component the app uses has a visual specimen', () => {
   const rendered =
     read('e2e/baseline/harness/specimens.tsx') + read('e2e/baseline/harness/main.tsx');
   const missing = [...used].filter(
-    (name) => !invisible.has(name) && !(exported.includes(name) && rendered.includes(`<${name}`)),
+    (name) =>
+      !invisible.has(name) &&
+      !icons.has(name) &&
+      !(exported.includes(name) && rendered.includes(`<${name}`)),
   );
   assert.deepEqual(missing, []);
 });

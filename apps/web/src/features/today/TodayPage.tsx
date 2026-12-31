@@ -1,5 +1,5 @@
 import { AlertV2, ButtonV2, DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
-import { ChevronDown } from '@corefoundry-labs/forge-icons';
+import { ChevronDown } from '@forge-org/ui';
 import { FigmaIcon } from '../../design/figmaIcons';
 import { DueDateDialog } from './DueDateDialog';
 import { OrganizeDialog } from './OrganizeDialog';
