@@ -2,7 +2,9 @@
 
 Fecha: 2026-12-31. Base: `origin/main` en `3f925d1` (árbol idéntico al de `5d6b2ea`, sobre el que se hizo la auditoría). Rama: `chore/cf-002-f0-design-system`. No incluye Dependabot ni `feat/due-date-transfer`.
 
-## Veredicto: pendiente de CI
+## Veredicto: F0 completa; F1 bloqueada hasta la aprobación humana
+
+Las puertas automáticas de CI pasan en Linux sobre `f56ff67`. Eso no aprueba las referencias visuales (CI no las ejecuta) ni explica los fallos intermitentes locales (sección 2).
 
 No se internalizó ningún componente. No cambiaron `apps/web/src`, las versiones, las dependencias, CoreFoundry, Figma ni datos reales; no se publicó nada.
 
@@ -133,8 +135,36 @@ Hallazgos del ensayo:
 
 ## Puertas de CI
 
-CI_PENDING
+[PR #53](https://github.com/JoseAngelValadezBarajas/forge-org-tool/pull/53), commit `f56ff67`, primer intento (sin relanzamientos). Los commits posteriores solo cambian este informe.
+
+| Trabajo | Resultado | Detalle |
+| --- | --- | --- |
+| Quality / `web` (Ubuntu) | pasa, 21 min 32 s | formato, lint, build; `test:e2e:full`: **84 pasan, 30 omitidas, 0 fallan**; `test:acceptance:local`: 84 y 30; arquitectura 79/79, herramientas 18/18, UI 490/490 |
+| Quality / `api` | pasa, 18 s | `pytest` 149 pasan; Ruff y mypy (61 archivos) sin errores |
+| Quality / `desktop` | pasa, 14 min 56 s | 19 pruebas de Rust y 11 de Python |
+| Android Debug APK | pasa, 6 min 32 s | |
+| Snyk | pasa | |
+
+- El registro de `web` no contiene `ERR_CONNECTION`, «Failed to fetch» ni pruebas marcadas como inestables.
+- El test de comportamiento de overlays se ejecutó y pasó en escritorio.
+
+### Un paso falla dentro de un trabajo en verde
+
+`test:e2e:ux11-visual` (geometría frente a Figma) **falla**: no encuentra el título «Appearance» en `/settings`. Es consultivo (`continue-on-error: true`), por eso `web` aparece en verde con una anotación de error.
+
+No lo introduce esta rama: falla igual, en la misma línea, en la última ejecución de `main` (`3f925d1`). Mientras no se arregle, ese paso no aporta evidencia visual. F0 no lo modifica.
 
 ## Bloqueos para F1
 
-BLOCKERS_PENDING
+1. **Aprobar las referencias visuales** ([hojas](visual-review/README.md)), incluidas las dos observaciones anotadas allí.
+2. **Revisar e integrar el PR #53.** Sigue en borrador; no se ha integrado.
+3. **Autorizar F1.**
+
+Condiciones que F1 debe cumplir o asumir:
+
+- Eliminar las tres entradas `extraneous` del lockfile y ensayar la reversión de su propio commit.
+- Ejecutar `test:e2e:baseline` en Windows: CI no lo hace.
+- La causa raíz de `ERR_CONNECTION_TIMED_OUT` en local sigue sin determinar; la puerta local puede fallar por ella.
+- `ux11-visual` está roto en `main`; no sirve como señal de regresión.
+
+Antes de F5: decidir el alcance de la galería y del registro de paridad, que aún apuntan a `@corefoundry-labs`.
