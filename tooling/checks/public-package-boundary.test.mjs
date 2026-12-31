@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   REPLACEMENTS,
+  REQUIRED_WORKSPACES,
   checkPublicPackageBoundary,
   readManifests,
 } from './public-package-boundary.mjs';
@@ -37,7 +38,8 @@ test('the guard rejects an upgrade, a silent removal and a publishable replaceme
     /frozen at 1\.3\.0/,
   );
   assert.equal(
-    checkPublicPackageBoundary(rootPackage, { dependencies: {} }, manifests).length,
+    checkPublicPackageBoundary({ workspaces: REQUIRED_WORKSPACES }, { dependencies: {} }, manifests)
+      .length,
     Object.keys(REPLACEMENTS).length,
   );
   const publishable = checkPublicPackageBoundary(
