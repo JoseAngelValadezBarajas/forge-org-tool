@@ -1,6 +1,6 @@
 # ADR-0005: Internalize the consumed design system, CoreFoundry frozen at 1.3.0
 
-**Status: direction accepted 2026-12-30 (CF-001, option B). Prepared in CF-002/F0; no component has moved yet.** The freeze is final only once the owner confirms that the other consumer below needs no further package releases.
+**Status: accepted 2026-12-30 (CF-001, option B); freeze confirmed by the owner 2026-12-31. Prepared in CF-002/F0; no component has moved yet.**
 
 ## Context
 
@@ -10,7 +10,9 @@ Another consumer exists: [FormiAI-App](https://github.com/JoseAngelValadezBaraja
 
 ## Decision
 
-- CoreFoundry packages stay frozen at **1.3.0** for Forge. CoreFoundry remains the design system in Figma.
+- CoreFoundry remains the active design system in Figma. Its packages take no further functional evolution after **1.3.0**.
+- FormiAI-App stays on 1.2.0 for now and gets its own migration later.
+- No published package or version is removed, unpublished or deprecated by this decision.
 - The consumed source (tag `packages-v1.3.0`, commit `11f02a1`, Apache-2.0, attributed in `NOTICE` when copied) moves, with its tests, into private local workspaces: `packages/ui` (`@forge-org/ui`, including the icons it needs) and `packages/tokens` (`@forge-org/tokens`).
 - The move changes no code, class name, CSS variable or behaviour. V1 to V2 upgrades and redesigns are separate work.
 - `DialogV2` and `DropdownMenuV2` (and `PopoverV2`, if ever used) share the overlay layer stack held in module state. They move in one change and are never imported from two packages.
