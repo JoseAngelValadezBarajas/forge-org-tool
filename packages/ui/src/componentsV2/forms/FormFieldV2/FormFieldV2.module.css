@@ -1,0 +1,54 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-v2-form-field-gap);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--cf-v2-on-surface);
+  font-family: inherit;
+}
+
+.label {
+  display: block;
+  font-size: var(--cf-v2-form-field-label-font-size);
+  font-weight: var(--cf-v2-form-field-label-font-weight);
+  overflow-wrap: anywhere;
+}
+
+.required {
+  margin-inline-start: var(--cf-v2-form-field-required-gap);
+  color: var(--cf-v2-on-surface);
+}
+
+.hint {
+  margin: 0;
+  color: var(--cf-v2-on-surface-variant);
+  font-size: var(--cf-v2-form-field-message-font-size);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cf-v2-form-field-message-gap);
+  color: var(--cf-v2-on-surface);
+  font-size: var(--cf-v2-form-field-message-font-size);
+  overflow-wrap: anywhere;
+}
+
+.error:empty {
+  display: none;
+}
+
+.errorIcon {
+  flex: none;
+  width: var(--cf-v2-form-field-message-icon-size);
+  height: var(--cf-v2-form-field-message-icon-size);
+  color: var(--cf-v2-error);
+}
+
+@media (forced-colors: active) {
+  .errorIcon {
+    color: CanvasText;
+  }
+}

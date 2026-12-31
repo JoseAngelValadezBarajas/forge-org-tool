@@ -1,6 +1,6 @@
 # ADR-0005: Internalize the consumed design system, CoreFoundry frozen at 1.3.0
 
-**Status: accepted 2026-12-30 (CF-001, option B); freeze confirmed by the owner 2026-12-31. Prepared in CF-002/F0. F1 (workspaces and nine icons) and F2 (theme scope, system-theme hook and nine V2 components) are done.**
+**Status: accepted 2026-12-30 (CF-001, option B); freeze confirmed by the owner 2026-12-31. Prepared in CF-002/F0. F1 (workspaces and nine icons), F2 (theme scope, system-theme hook and nine V2 components) and F3 (forms, SectionHeader, Breadcrumbs) are done.**
 
 ## Context
 

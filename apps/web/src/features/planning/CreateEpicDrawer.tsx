@@ -1,5 +1,5 @@
 import { useEffect, useRef, type FormEvent } from 'react';
-import { FormField, SelectV2, TextInputV2, Textarea } from '@corefoundry-labs/forge-ui';
+import { FormField, SelectV2, TextInputV2, Textarea } from '@forge-org/ui';
 import { AlertV2, ButtonV2 } from '@forge-org/ui';
 import type { WorkspaceTag } from '@forge-org/api-client';
 import { PriorityOptions } from './components';

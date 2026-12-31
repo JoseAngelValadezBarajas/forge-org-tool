@@ -8,17 +8,15 @@ import {
   Checkbox,
   EmptyState,
   ErrorState,
-  FormField,
   Input,
   LoadingState,
   MetricCard,
   Progress,
-  SearchField,
   Select,
-  Textarea,
   Button,
   Card,
 } from '@corefoundry-labs/forge-ui';
+import { FormField, SearchField, Textarea } from '@forge-org/ui';
 
 describe('public shared component contracts', () => {
   it('renders Card as a neutral div by default and forwards native props and refs', () => {

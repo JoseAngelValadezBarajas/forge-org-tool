@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { DialogV2, SelectV2 } from '@corefoundry-labs/forge-ui';
+import { DialogV2 } from '@corefoundry-labs/forge-ui';
+import { SelectV2 } from '@forge-org/ui';
 import { ListItemV2 } from '@forge-org/ui';
 import { FigmaIcon } from '../../../../design/figmaIcons';
 import { ReminderSettings } from '../../../../features/today';

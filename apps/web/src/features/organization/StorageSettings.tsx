@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { FormField, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { FormField, TextInputV2 } from '@forge-org/ui';
 import { AlertV2, BadgeV2, ButtonV2, CardV2 } from '@forge-org/ui';
 import {
   configureStorage,

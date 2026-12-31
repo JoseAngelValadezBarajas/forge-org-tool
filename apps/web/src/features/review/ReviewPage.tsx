@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { SelectV2 } from '@corefoundry-labs/forge-ui';
+import { SelectV2 } from '@forge-org/ui';
 import { AlertV2, ButtonV2, CardV2 } from '@forge-org/ui';
 import { FigmaIcon } from '../../design/figmaIcons';
 import { ChipToggleGroup, PageHeading, SectionHeading } from '../today/index';

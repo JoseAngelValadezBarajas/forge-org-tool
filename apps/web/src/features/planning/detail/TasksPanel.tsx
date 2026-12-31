@@ -1,4 +1,4 @@
-import { TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { TextInputV2 } from '@forge-org/ui';
 import { CardV2, ButtonV2 } from '@forge-org/ui';
 import { TaskItem } from '../components';
 import styles from '../FeatureDetailPage.module.css';

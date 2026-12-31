@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Task } from '@forge-org/api-client';
-import { CheckboxV2, SelectV2, TextInputV2 } from '@corefoundry-labs/forge-ui';
+import { CheckboxV2, SelectV2, TextInputV2 } from '@forge-org/ui';
 import { ButtonV2 } from '@forge-org/ui';
 import styles from './TaskItem.module.css';
 

@@ -1,4 +1,4 @@
-import { SectionHeader } from '@corefoundry-labs/forge-ui';
+import { SectionHeader } from '@forge-org/ui';
 import { BadgeV2, ButtonV2, CardV2 } from '@forge-org/ui';
 import styles from './OrganizationEmptyState.module.css';
 /** Feature-owned composition. UI primitives remain package-owned. */
