@@ -1,10 +1,15 @@
 import ts from 'typescript';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const sourceRoots = ['packages/api-client/src', 'apps/web/src'];
+const sourceRoots = [
+  'packages/api-client/src',
+  'apps/web/src',
+  'packages/ui/src',
+  'packages/tokens/src',
+].filter((dir) => existsSync(resolve(root, dir)));
 const sourceExtensions = ['.ts', '.tsx'];
 const normalize = (file) => relative(root, file).split(sep).join('/');
 

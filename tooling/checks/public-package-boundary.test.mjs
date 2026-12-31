@@ -3,29 +3,47 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  assertPublicPackageBoundary,
-  PUBLIC_PACKAGE_NAMES,
-  LOCAL_PACKAGE_NAMES,
-  readPackageManifest,
+  REPLACEMENTS,
+  checkPublicPackageBoundary,
+  readManifests,
 } from './public-package-boundary.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
-const rootPackage = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
-const manifests = Object.fromEntries(
-  [...PUBLIC_PACKAGE_NAMES, ...LOCAL_PACKAGE_NAMES].map((name) => [
-    name,
-    readPackageManifest(root, name),
-  ]),
-);
+const read = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const rootPackage = read('package.json');
+const webPackage = read('apps/web/package.json');
+const manifests = readManifests(root, rootPackage, webPackage);
+const local = (name) => ({ name, private: true });
 
-test('keeps only api-client local in the application workspace', () => {
-  assert.doesNotThrow(() => assertPublicPackageBoundary(rootPackage, manifests));
+test('every design-system dependency is frozen or replaced by a private workspace', () => {
+  assert.deepEqual(checkPublicPackageBoundary(rootPackage, webPackage, manifests), []);
 });
 
-test('visual packages have publishable package manifests outside the app workspace', () => {
-  for (const name of PUBLIC_PACKAGE_NAMES) {
-    const manifest = manifests[name];
-    assert.equal(manifest.private, false, `${name} must be publishable`);
-    assert.match(manifest.version, /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/);
-  }
+test('the finished migration is accepted', () => {
+  const workspaces = ['apps/web', 'packages/api-client', 'packages/ui', 'packages/tokens'];
+  const migrated = {
+    'packages/api-client': local('@forge-org/api-client'),
+    'packages/ui': local('@forge-org/ui'),
+    'packages/tokens': local('@forge-org/tokens'),
+  };
+  assert.deepEqual(checkPublicPackageBoundary({ workspaces }, { dependencies: {} }, migrated), []);
+});
+
+test('the guard rejects an upgrade, a silent removal and a publishable replacement', () => {
+  const [name] = Object.keys(REPLACEMENTS);
+  const upgraded = { dependencies: { ...webPackage.dependencies, [name]: '1.4.0' } };
+  assert.match(
+    checkPublicPackageBoundary(rootPackage, upgraded, manifests).join(),
+    /frozen at 1\.3\.0/,
+  );
+  assert.equal(
+    checkPublicPackageBoundary(rootPackage, { dependencies: {} }, manifests).length,
+    Object.keys(REPLACEMENTS).length,
+  );
+  const publishable = checkPublicPackageBoundary(
+    { workspaces: [...rootPackage.workspaces, 'packages/ui'] },
+    webPackage,
+    { ...manifests, 'packages/ui': { name: '@forge-org/ui' } },
+  );
+  assert.match(publishable.join(), /must remain private/);
 });

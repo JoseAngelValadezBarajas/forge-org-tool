@@ -1,37 +1,55 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { FROZEN_VERSION } from './design-system-packages.mjs';
 
-export const PUBLIC_PACKAGE_NAMES = [
-  '@corefoundry-labs/forge-tokens',
-  '@corefoundry-labs/forge-icons',
-  '@corefoundry-labs/forge-ui',
-];
-export const LOCAL_PACKAGE_NAMES = ['@forge-org/api-client'];
+// Published package -> the local workspace that replaces it (ADR-0005).
+export const REPLACEMENTS = {
+  '@corefoundry-labs/forge-tokens': 'packages/tokens',
+  '@corefoundry-labs/forge-icons': 'packages/ui',
+  '@corefoundry-labs/forge-ui': 'packages/ui',
+};
+export const REQUIRED_WORKSPACES = ['apps/web', 'packages/api-client'];
+const LOCAL_NAMES = {
+  'packages/api-client': '@forge-org/api-client',
+  'packages/ui': '@forge-org/ui',
+  'packages/tokens': '@forge-org/tokens',
+};
 
-export function readPackageManifest(root, packageName) {
-  const manifestPath = packageName.startsWith('@forge-org/')
-    ? resolve(root, `packages/${packageName.slice('@forge-org/'.length)}/package.json`)
-    : resolve(root, 'node_modules', packageName, 'package.json');
-  return JSON.parse(readFileSync(manifestPath, 'utf8'));
+export function readManifests(root, rootPackage, webPackage) {
+  const read = (path) =>
+    existsSync(resolve(root, path)) ? JSON.parse(readFileSync(resolve(root, path), 'utf8')) : null;
+  return Object.fromEntries(
+    [
+      ...(rootPackage.workspaces ?? []).map((dir) => [dir, read(`${dir}/package.json`)]),
+      ...Object.keys(REPLACEMENTS)
+        .filter((name) => webPackage.dependencies?.[name])
+        .map((name) => [name, read(`node_modules/${name}/package.json`)]),
+    ].filter(([, manifest]) => manifest),
+  );
 }
 
-export function checkPublicPackageBoundary(rootPackage, manifests) {
+export function checkPublicPackageBoundary(rootPackage, webPackage, manifests) {
   const issues = [];
   const workspaces = rootPackage.workspaces ?? [];
-  if (JSON.stringify(workspaces) !== JSON.stringify(['apps/web', 'packages/api-client'])) {
-    issues.push('root workspaces must contain only apps/web and packages/api-client');
+  for (const dir of REQUIRED_WORKSPACES)
+    if (!workspaces.includes(dir)) issues.push(`root workspaces must contain ${dir}`);
+  for (const dir of workspaces) {
+    if (dir === 'apps/web') continue;
+    if (!LOCAL_NAMES[dir]) issues.push(`unexpected workspace ${dir}`);
+    else if (manifests[dir]?.name !== LOCAL_NAMES[dir] || manifests[dir].private !== true)
+      issues.push(`${LOCAL_NAMES[dir]} must remain private and local`);
   }
-  for (const packageName of PUBLIC_PACKAGE_NAMES) {
-    const manifest = manifests[packageName];
-    if (!manifest || manifest.private === true) issues.push(`${packageName} must be publishable`);
+  for (const [name, dir] of Object.entries(REPLACEMENTS)) {
+    const version = webPackage.dependencies?.[name];
+    if (!version) {
+      if (!workspaces.includes(dir)) issues.push(`${name} was removed without ${dir}`);
+      continue;
+    }
+    if (version !== FROZEN_VERSION)
+      issues.push(`${name} is frozen at ${FROZEN_VERSION}, found ${version}`);
+    const manifest = manifests[name];
+    if (manifest?.version !== FROZEN_VERSION || manifest.private === true)
+      issues.push(`${name} must be the published ${FROZEN_VERSION} artifact`);
   }
-  const apiClient = manifests['@forge-org/api-client'];
-  if (!apiClient || apiClient.private !== true)
-    issues.push('@forge-org/api-client must remain private and local');
   return issues;
-}
-
-export function assertPublicPackageBoundary(rootPackage, manifests) {
-  const issues = checkPublicPackageBoundary(rootPackage, manifests);
-  if (issues.length > 0) throw new Error(issues.join('; '));
 }

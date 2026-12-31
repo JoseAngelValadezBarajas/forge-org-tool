@@ -1,6 +1,12 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, relative, dirname, join, sep, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  DESIGN_SYSTEM_PACKAGES,
+  LOCAL_DESIGN_SYSTEM_DIRS,
+  UI_PACKAGES,
+  isFrom,
+} from './design-system-packages.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const walk = (dir) =>
@@ -23,21 +29,31 @@ export function issuesFor(filename, source) {
   const issues = [];
   for (const target of imports(source)) {
     if (
-      target.startsWith('@corefoundry-labs/forge-ui/src/') ||
-      target.startsWith('@forge-org/api-client/src/') ||
-      target.startsWith('@corefoundry-labs/forge-tokens/src/') ||
-      target.startsWith('@corefoundry-labs/forge-icons/src/')
+      [...DESIGN_SYSTEM_PACKAGES, '@forge-org/api-client'].some((name) =>
+        target.startsWith(`${name}/src/`),
+      )
     ) {
       issues.push(`${from}: do not deep-import package internals: ${target}`);
     }
     if (
       contained(from, 'packages/api-client') &&
-      (target.startsWith('@corefoundry-labs/forge-ui') || target.includes('/features/'))
+      (isFrom(target, UI_PACKAGES) || target.includes('/features/'))
     ) {
       issues.push(`${from}: API transport must not import UI/features: ${target}`);
     }
+    const designSystem = LOCAL_DESIGN_SYSTEM_DIRS.find((dir) => contained(from, dir));
+    if (
+      designSystem &&
+      (isFrom(target, ['@forge-org/api-client', 'react-router', 'react-router-dom']) ||
+        target.startsWith('@tauri-apps/'))
+    )
+      issues.push(`${from}: shared UI must not import application dependencies: ${target}`);
     if (target.startsWith('.')) {
       const destination = rel(resolve(root, dirname(from), target));
+      if (designSystem && !contained(destination, designSystem))
+        issues.push(`${from}: shared UI source crossed package boundary: ${target}`);
+      if (!designSystem && LOCAL_DESIGN_SYSTEM_DIRS.some((dir) => contained(destination, dir)))
+        issues.push(`${from}: import shared UI by package name, not by path: ${target}`);
       if (contained(from, 'packages/api-client') && !contained(destination, 'packages/api-client'))
         issues.push(`${from}: API client source crossed package boundary: ${target}`);
       if (contained(from, 'apps/web/src/features')) {
@@ -57,7 +73,11 @@ export function issuesFor(filename, source) {
 }
 
 export function checkRepo() {
-  const dirs = ['packages/api-client/src', 'apps/web/src'];
+  const dirs = [
+    'packages/api-client/src',
+    'apps/web/src',
+    ...LOCAL_DESIGN_SYSTEM_DIRS.map((dir) => `${dir}/src`),
+  ].filter((dir) => existsSync(resolve(root, dir)));
   return dirs.flatMap((dir) =>
     walk(resolve(root, dir)).flatMap((file) => issuesFor(rel(file), readFileSync(file, 'utf8'))),
   );
