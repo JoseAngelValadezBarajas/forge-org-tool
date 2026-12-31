@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p e2e/baseline",
     "test": "vitest run",
     "test:e2e": "node ../../tooling/e2e/run-playwright-isolated.mjs",
     "test:e2e:legacy-epic": "node ../../tooling/e2e/run-legacy-epic-e2e.mjs"
