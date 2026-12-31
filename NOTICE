@@ -5,3 +5,7 @@ This repository is an independent reconstruction. The original FORGE
 repository is preserved as separate evidence and remains subject to its own
 license. No original source code, screenshots, or other protected material
 is relicensed by this repository.
+
+packages/ui contains source copied from CoreFoundry (forge-org-packages,
+tag packages-v1.3.0, commit 11f02a1), licensed under the Apache License 2.0.
+https://github.com/JoseAngelValadezBarajas/forge-org-packages

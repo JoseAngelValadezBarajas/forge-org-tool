@@ -1,5 +1,5 @@
 import { DropdownMenuV2, type DropdownMenuV2Item } from '@corefoundry-labs/forge-ui';
-import { ChevronDown, Settings } from '@corefoundry-labs/forge-icons';
+import { ChevronDown, Settings } from '@forge-org/ui';
 import styles from './WorkspaceSwitcher.module.css';
 
 export interface WorkspaceOption {

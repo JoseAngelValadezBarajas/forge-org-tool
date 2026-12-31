@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AlertV2, TooltipV2 } from '@corefoundry-labs/forge-ui';
-import { PanelLeft, PanelRight } from '@corefoundry-labs/forge-icons';
+import { PanelLeft, PanelRight } from '@forge-org/ui';
 import { FigmaIcon } from '../../../../design/figmaIcons';
 import { useTodayCounts } from '../../../../features/today';
 import { DESTINATIONS, SIDEBAR_DESTINATIONS, type DestinationId } from '../../destinations';
