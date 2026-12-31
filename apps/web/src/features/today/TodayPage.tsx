@@ -1,4 +1,4 @@
-import { DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
+import { DropdownMenuV2 } from '@forge-org/ui';
 import { AlertV2, ButtonV2 } from '@forge-org/ui';
 import { ChevronDown } from '@forge-org/ui';
 import { FigmaIcon } from '../../design/figmaIcons';

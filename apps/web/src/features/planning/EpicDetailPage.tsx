@@ -1,5 +1,5 @@
 import { FigmaIcon } from '../../design/figmaIcons';
-import { DropdownMenuV2 } from '@corefoundry-labs/forge-ui';
+import { DropdownMenuV2 } from '@forge-org/ui';
 import { SelectV2, TextInputV2 } from '@forge-org/ui';
 import { AlertV2, ButtonV2, CardV2, FeedbackStateV2 } from '@forge-org/ui';
 import type { Feature } from '@forge-org/api-client';

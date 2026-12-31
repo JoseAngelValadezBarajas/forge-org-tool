@@ -36,7 +36,7 @@ test('production source takes moved components from @forge-org/ui', () => {
 
 test('the guard rejects a moved name taken from the published package', () => {
   assert.deepEqual(
-    offences('a.tsx', "import { ButtonV2, DialogV2 } from '@corefoundry-labs/forge-ui';"),
+    offences('a.tsx', "import { ButtonV2, Popover } from '@corefoundry-labs/forge-ui';"),
     ['a.tsx: ButtonV2 moved to @forge-org/ui'],
   );
 });

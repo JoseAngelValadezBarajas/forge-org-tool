@@ -57,6 +57,18 @@ export type {
   FeedbackStateV2Kind,
   FeedbackStateV2Props,
 } from './componentsV2/feedback/FeedbackStateV2';
+export { DialogV2 } from './componentsV2/overlays/DialogV2';
+export type { DialogV2Props, DialogV2Size } from './componentsV2/overlays/DialogV2';
+export { TooltipV2 } from './componentsV2/overlays/TooltipV2';
+export type { TooltipV2Placement, TooltipV2Props } from './componentsV2/overlays/TooltipV2';
+export { DropdownMenuV2 } from './componentsV2/overlays/DropdownMenuV2';
+export type {
+  DropdownMenuV2Action,
+  DropdownMenuV2Density,
+  DropdownMenuV2Item,
+  DropdownMenuV2Props,
+  DropdownMenuV2Separator,
+} from './componentsV2/overlays/DropdownMenuV2';
 export { ThemeScope } from './components/layout/ThemeScope';
 export type { ThemeScopeProps, ThemeScopeTheme } from './components/layout/ThemeScope';
 export { SectionHeader } from './components/layout/SectionHeader';
