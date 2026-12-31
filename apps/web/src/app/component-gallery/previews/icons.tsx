@@ -1,10 +1,10 @@
-import { Card } from '@corefoundry-labs/forge-ui';
+import { CardV2 } from '@forge-org/ui';
 import styles from '../ComponentGallery.module.css';
 import { iconCatalog } from '../catalog/icons';
 
 export function IconCatalogPreview() {
   return (
-    <Card>
+    <CardV2>
       <div className={styles.iconGrid}>
         {iconCatalog.map(([name, Icon]) => (
           <div
@@ -18,6 +18,6 @@ export function IconCatalogPreview() {
           </div>
         ))}
       </div>
-    </Card>
+    </CardV2>
   );
 }

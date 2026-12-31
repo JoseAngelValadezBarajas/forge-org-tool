@@ -8,16 +8,16 @@ import { renderFormPreview } from './forms';
 describe('form category previews', () => {
   afterEach(cleanup);
 
-  it('renders labeled input states and returns null for unrelated IDs', () => {
-    render(renderFormPreview('input'));
-    expect(screen.getByLabelText('Input preview')).toBeInTheDocument();
+  it('renders labeled field states and returns null for unrelated IDs', () => {
+    render(renderFormPreview('form-field'));
+    expect(screen.getByLabelText('Disabled field')).toBeDisabled();
     expect(renderFormPreview('card')).toBeNull();
   });
 
-  it('renders validation and disabled select states accessibly', () => {
-    render(renderFormPreview('select'));
-    expect(screen.getByLabelText('Default select')).toBeInTheDocument();
-    expect(screen.getByLabelText('Invalid select')).toHaveAttribute('aria-invalid', 'true');
-    expect(screen.getByLabelText('Disabled select')).toBeDisabled();
+  it('renders validation and disabled textarea states accessibly', () => {
+    render(renderFormPreview('textarea'));
+    expect(screen.getByLabelText('Default textarea')).toBeInTheDocument();
+    expect(screen.getByLabelText('Invalid textarea')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Disabled textarea')).toBeDisabled();
   });
 });

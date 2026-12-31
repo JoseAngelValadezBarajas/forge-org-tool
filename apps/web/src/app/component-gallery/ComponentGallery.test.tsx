@@ -30,9 +30,11 @@ describe('Component Host', () => {
     renderHost();
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search components' }), {
-      target: { value: 'Button' },
+      target: { value: 'SearchField' },
     });
-    expect(document.querySelector('[data-component-preview="button"] button')).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-component-preview="search-field"] input'),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Card' })).not.toBeInTheDocument();
 
     const gallery = screen.getByRole('heading', { name: 'Component Host' }).closest('[data-theme]');
@@ -47,26 +49,21 @@ describe('Component Host', () => {
     renderHost();
 
     expect(screen.getByRole('navigation', { name: 'Component host sections' })).toBeVisible();
-    expect(document.querySelector('[data-component-preview="button"] button')).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-component-preview="search-field"] input'),
+    ).toBeInTheDocument();
   });
 
   it('documents supported component compositions and the unconfirmed product empty-state master', () => {
     renderHost();
 
-    const cardPreview = document.querySelector('[data-component-preview="card"]');
-    const statusPreview = document.querySelector('[data-component-preview="status-chip"]');
     const headerPreview = document.querySelector('[data-component-preview="section-header"]');
-    expect(cardPreview).not.toBeNull();
-    expect(statusPreview).not.toBeNull();
     expect(headerPreview).not.toBeNull();
-    expect(within(cardPreview as HTMLElement).getByText('Elevated')).toBeInTheDocument();
-    expect(within(statusPreview as HTMLElement).getByText('Info')).toBeInTheDocument();
-    expect(within(statusPreview as HTMLElement).getByText('Reported')).toBeInTheDocument();
     expect(within(headerPreview as HTMLElement).getByText('12')).toBeInTheDocument();
     expect(screen.getByText(/exact page-20 empty-state master unconfirmed/i)).toBeInTheDocument();
   });
 
-  it('previews the CoreFoundry 1.3 adaptive components from the published package', () => {
+  it('previews the CoreFoundry 1.3 adaptive components from the local package', () => {
     renderHost();
 
     const section = screen.getByTestId('corefoundry-1-3');

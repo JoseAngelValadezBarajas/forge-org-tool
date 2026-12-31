@@ -17,28 +17,28 @@
       "figmaNodeId": "173:27",
       "figmaName": "Button",
       "sourceName": "Actions / Button",
-      "owner": "@corefoundry-labs/forge-ui/components/actions/Button/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Button",
-        "target": "@corefoundry-labs/forge-ui/components/actions/Button/Button.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/actions/Button/Button.tsx"]
+        "target": "not internalized (Button)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Button",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Button"]
+        "target": "not internalized (Button)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/actions/Button/Button.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/actions/Button/Button.module.css"]
+        "target": "not internalized (Button)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/actions/Button/Button.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/actions/Button/Button.test.tsx"]
+        "target": "not internalized (Button)",
+        "current": []
       },
       "componentHost": {
         "id": "button",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -187,7 +187,7 @@
         }
       ],
       "states": ["Default", "Hover", "Disabled", "Focused", "Pressed", "Loading"],
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -197,7 +197,7 @@
         "metadataReviewed": true,
         "designContextReviewed": true
       },
-      "implementationNotes": "All four styles and interactive states are implemented; current min-height is 40px versus the 36/38px Figma specimens. Human visual review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses ButtonV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -205,31 +205,28 @@
       "figmaNodeId": "206:690",
       "figmaName": "ButtonSize",
       "sourceName": "Actions / ButtonSize",
-      "owner": "@corefoundry-labs/forge-ui/components/actions/Button/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Button",
-        "target": "@corefoundry-labs/forge-ui/components/actions/Button/Button.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/actions/Button/Button.tsx"]
+        "target": "not internalized (Button)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#ButtonProps.size",
-        "current": [
-          "@corefoundry-labs/forge-ui/index.ts#ButtonSize",
-          "@corefoundry-labs/forge-ui/index.ts#ButtonProps.size"
-        ]
+        "target": "@forge-org/ui#ButtonProps.size",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/actions/Button/Button.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/actions/Button/Button.module.css"]
+        "target": "not internalized (ButtonSize)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/actions/Button/Button.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/actions/Button/Button.test.tsx"]
+        "target": "not internalized (ButtonSize)",
+        "current": []
       },
       "componentHost": {
         "id": "button-size",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -252,7 +249,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -262,12 +259,12 @@
         "metadataReviewed": true,
         "designContextReviewed": true
       },
-      "implementationNotes": "Integrated into the public ButtonProps.size API and previewed through the Button host entry; 100px Figma specimen bounds are references, not approved production button heights.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": [],
       "integration": {
         "component": "Button",
         "prop": "size",
-        "implemented": true
+        "implemented": false
       }
     },
     {
@@ -275,30 +272,28 @@
       "figmaNodeId": "177:150",
       "figmaName": "IconButton",
       "sourceName": "Actions / IconButton",
-      "owner": "@corefoundry-labs/forge-ui/components/actions/IconButton/",
+      "owner": "packages/ui/",
       "component": {
         "name": "IconButton",
-        "target": "@corefoundry-labs/forge-ui/components/actions/IconButton/IconButton.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/actions/IconButton/IconButton.tsx"]
+        "target": "not internalized (IconButton)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#IconButton",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#IconButton"]
+        "target": "not internalized (IconButton)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/actions/IconButton/IconButton.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/actions/IconButton/IconButton.module.css"
-        ]
+        "target": "not internalized (IconButton)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/actions/IconButton/IconButton.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/actions/IconButton/IconButton.test.tsx"]
+        "target": "not internalized (IconButton)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-button",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -327,7 +322,7 @@
         }
       ],
       "states": ["Default", "Disabled", "Focused", "Loading"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -337,7 +332,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public IconButton supports named native-button semantics, disabled and loading states; the host previews all three. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -345,31 +340,28 @@
       "figmaNodeId": "173:47",
       "figmaName": "TextInput",
       "sourceName": "Forms / TextInput",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/TextInput/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Input",
-        "target": "@corefoundry-labs/forge-ui/components/forms/TextInput/TextInput.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/TextInput/TextInput.tsx"]
+        "target": "not internalized (TextInput)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Input",
-        "current": [
-          "@corefoundry-labs/forge-ui/index.ts#TextInput",
-          "@corefoundry-labs/forge-ui/index.ts#Input"
-        ]
+        "target": "not internalized (TextInput)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/TextInput/TextInput.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/TextInput/TextInput.module.css"]
+        "target": "not internalized (TextInput)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/TextInput/TextInput.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/TextInput/TextInput.test.tsx"]
+        "target": "not internalized (TextInput)",
+        "current": []
       },
       "componentHost": {
         "id": "input",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -404,7 +396,7 @@
         }
       ],
       "states": ["Default", "Focused", "Disabled", "Error", "ReadOnly"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -414,7 +406,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public TextInput and compatibility Input aliases support native disabled, read-only and aria-invalid error styling. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses TextInputV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -422,28 +414,28 @@
       "figmaNodeId": "173:58",
       "figmaName": "Checkbox",
       "sourceName": "Forms / Checkbox",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/Checkbox/",
+      "owner": "packages/ui/src/components/forms/Checkbox/",
       "component": {
         "name": "Checkbox",
-        "target": "@corefoundry-labs/forge-ui/components/forms/Checkbox/Checkbox.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Checkbox/Checkbox.tsx"]
+        "target": "packages/ui/src/components/forms/Checkbox/Checkbox.tsx",
+        "current": ["packages/ui/src/components/forms/Checkbox/Checkbox.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Checkbox",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Checkbox"]
+        "target": "packages/ui/src/index.ts#Checkbox",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Checkbox/Checkbox.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Checkbox/Checkbox.module.css"]
+        "target": "packages/ui/src/components/forms/Checkbox/Checkbox.module.css",
+        "current": ["packages/ui/src/components/forms/Checkbox/Checkbox.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Checkbox/Checkbox.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Checkbox/Checkbox.test.tsx"]
+        "target": "packages/ui/src/components/forms/Checkbox/Checkbox.test.tsx",
+        "current": ["packages/ui/src/components/forms/Checkbox/Checkbox.test.tsx"]
       },
       "componentHost": {
         "id": "checkbox",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -478,7 +470,7 @@
         }
       ],
       "states": ["Unchecked", "Checked", "Disabled", "Focused", "Indeterminate"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "PARTIAL",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -488,7 +480,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Native checked/unchecked and disabled behavior plus the canonical indeterminate DOM state are implemented and tested. Host shows the canonical state. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Internal dependency of MultiSelect only; not part of the public API of @forge-org/ui. The application uses CheckboxV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -496,28 +488,28 @@
       "figmaNodeId": "177:160",
       "figmaName": "Select",
       "sourceName": "Forms / Select",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/Select/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Select",
-        "target": "@corefoundry-labs/forge-ui/components/forms/Select/Select.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Select/Select.tsx"]
+        "target": "not internalized (Select)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Select",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Select"]
+        "target": "not internalized (Select)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Select/Select.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Select/Select.module.css"]
+        "target": "not internalized (Select)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Select/Select.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Select/Select.test.tsx"]
+        "target": "not internalized (Select)",
+        "current": []
       },
       "componentHost": {
         "id": "select",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -546,7 +538,7 @@
         }
       ],
       "states": ["Default", "Focused", "Disabled", "Error"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -556,7 +548,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Native selection and semantic-token invalid/error visual treatment are implemented and tested. Host shows default, invalid and disabled states. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses SelectV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -564,23 +556,23 @@
       "figmaNodeId": "177:165",
       "figmaName": "Textarea",
       "sourceName": "Forms / Textarea",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/Textarea/",
+      "owner": "packages/ui/src/components/forms/Textarea/",
       "component": {
         "name": "Textarea",
-        "target": "@corefoundry-labs/forge-ui/components/forms/Textarea/Textarea.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Textarea/Textarea.tsx"]
+        "target": "packages/ui/src/components/forms/Textarea/Textarea.tsx",
+        "current": ["packages/ui/src/components/forms/Textarea/Textarea.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Textarea",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Textarea"]
+        "target": "packages/ui/src/index.ts#Textarea",
+        "current": ["packages/ui/src/index.ts#Textarea"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Textarea/Textarea.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Textarea/Textarea.module.css"]
+        "target": "packages/ui/src/components/forms/Textarea/Textarea.module.css",
+        "current": ["packages/ui/src/components/forms/Textarea/Textarea.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Textarea/Textarea.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Textarea/Textarea.test.tsx"]
+        "target": "packages/ui/src/components/forms/Textarea/Textarea.test.tsx",
+        "current": ["packages/ui/src/components/forms/Textarea/Textarea.test.tsx"]
       },
       "componentHost": {
         "id": "textarea",
@@ -632,23 +624,23 @@
       "figmaNodeId": "181:223",
       "figmaName": "FormField",
       "sourceName": "Forms / FormField",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/FormField/",
+      "owner": "packages/ui/src/components/forms/FormField/",
       "component": {
         "name": "FormField",
-        "target": "@corefoundry-labs/forge-ui/components/forms/FormField/FormField.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/FormField/FormField.tsx"]
+        "target": "packages/ui/src/components/forms/FormField/FormField.tsx",
+        "current": ["packages/ui/src/components/forms/FormField/FormField.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#FormField",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#FormField"]
+        "target": "packages/ui/src/index.ts#FormField",
+        "current": ["packages/ui/src/index.ts#FormField"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/FormField/FormField.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/FormField/FormField.module.css"]
+        "target": "packages/ui/src/components/forms/FormField/FormField.module.css",
+        "current": ["packages/ui/src/components/forms/FormField/FormField.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/FormField/FormField.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/FormField/FormField.test.tsx"]
+        "target": "packages/ui/src/components/forms/FormField/FormField.test.tsx",
+        "current": ["packages/ui/src/components/forms/FormField/FormField.test.tsx"]
       },
       "componentHost": {
         "id": "form-field",
@@ -700,25 +692,23 @@
       "figmaNodeId": "181:234",
       "figmaName": "SearchField",
       "sourceName": "Forms / SearchField",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/SearchField/",
+      "owner": "packages/ui/src/components/forms/SearchField/",
       "component": {
         "name": "SearchField",
-        "target": "@corefoundry-labs/forge-ui/components/forms/SearchField/SearchField.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/SearchField/SearchField.tsx"]
+        "target": "packages/ui/src/components/forms/SearchField/SearchField.tsx",
+        "current": ["packages/ui/src/components/forms/SearchField/SearchField.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#SearchField",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#SearchField"]
+        "target": "packages/ui/src/index.ts#SearchField",
+        "current": ["packages/ui/src/index.ts#SearchField"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/SearchField/SearchField.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/forms/SearchField/SearchField.module.css"
-        ]
+        "target": "packages/ui/src/components/forms/SearchField/SearchField.module.css",
+        "current": ["packages/ui/src/components/forms/SearchField/SearchField.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/SearchField/SearchField.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/SearchField/SearchField.test.tsx"]
+        "target": "packages/ui/src/components/forms/SearchField/SearchField.test.tsx",
+        "current": ["packages/ui/src/components/forms/SearchField/SearchField.test.tsx"]
       },
       "componentHost": {
         "id": "search-field",
@@ -764,25 +754,23 @@
       "figmaNodeId": "181:312",
       "figmaName": "MultiSelect",
       "sourceName": "Forms / MultiSelect",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/MultiSelect/",
+      "owner": "packages/ui/src/components/forms/MultiSelect/",
       "component": {
         "name": "MultiSelect",
-        "target": "@corefoundry-labs/forge-ui/components/forms/MultiSelect/MultiSelect.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/MultiSelect/MultiSelect.tsx"]
+        "target": "packages/ui/src/components/forms/MultiSelect/MultiSelect.tsx",
+        "current": ["packages/ui/src/components/forms/MultiSelect/MultiSelect.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#MultiSelect",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#MultiSelect"]
+        "target": "packages/ui/src/index.ts#MultiSelect",
+        "current": ["packages/ui/src/index.ts#MultiSelect"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/MultiSelect/MultiSelect.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/forms/MultiSelect/MultiSelect.module.css"
-        ]
+        "target": "packages/ui/src/components/forms/MultiSelect/MultiSelect.module.css",
+        "current": ["packages/ui/src/components/forms/MultiSelect/MultiSelect.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/MultiSelect/MultiSelect.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/MultiSelect/MultiSelect.test.tsx"]
+        "target": "packages/ui/src/components/forms/MultiSelect/MultiSelect.test.tsx",
+        "current": ["packages/ui/src/components/forms/MultiSelect/MultiSelect.test.tsx"]
       },
       "componentHost": {
         "id": "multi-select",
@@ -822,23 +810,23 @@
       "figmaNodeId": "206:606",
       "figmaName": "FilePicker",
       "sourceName": "Forms / FilePicker",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/FilePicker/",
+      "owner": "packages/ui/src/components/forms/FilePicker/",
       "component": {
         "name": "FilePicker",
-        "target": "@corefoundry-labs/forge-ui/components/forms/FilePicker/FilePicker.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/FilePicker/FilePicker.tsx"]
+        "target": "packages/ui/src/components/forms/FilePicker/FilePicker.tsx",
+        "current": ["packages/ui/src/components/forms/FilePicker/FilePicker.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#FilePicker",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#FilePicker"]
+        "target": "packages/ui/src/index.ts#FilePicker",
+        "current": ["packages/ui/src/index.ts#FilePicker"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/FilePicker/FilePicker.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/FilePicker/FilePicker.module.css"]
+        "target": "packages/ui/src/components/forms/FilePicker/FilePicker.module.css",
+        "current": ["packages/ui/src/components/forms/FilePicker/FilePicker.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/FilePicker/FilePicker.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/FilePicker/FilePicker.test.tsx"]
+        "target": "packages/ui/src/components/forms/FilePicker/FilePicker.test.tsx",
+        "current": ["packages/ui/src/components/forms/FilePicker/FilePicker.test.tsx"]
       },
       "componentHost": {
         "id": "file-picker",
@@ -884,30 +872,28 @@
       "figmaNodeId": "206:616",
       "figmaName": "FormActions",
       "sourceName": "Forms / FormActions",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/FormActions/",
+      "owner": "packages/ui/",
       "component": {
         "name": "FormActions",
-        "target": "@corefoundry-labs/forge-ui/components/forms/FormActions/FormActions.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/FormActions/FormActions.tsx"]
+        "target": "not internalized (FormActions)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#FormActions",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#FormActions"]
+        "target": "not internalized (FormActions)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/FormActions/FormActions.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/forms/FormActions/FormActions.module.css"
-        ]
+        "target": "not internalized (FormActions)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/FormActions/FormActions.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/FormActions/FormActions.test.tsx"]
+        "target": "not internalized (FormActions)",
+        "current": []
       },
       "componentHost": {
         "id": "form-actions",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -930,7 +916,7 @@
         }
       ],
       "states": ["Default", "Saving", "ReadOnly"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -940,7 +926,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Composable layout and canonical default, Saving and Read only states are implemented and tested. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -948,28 +934,28 @@
       "figmaNodeId": "206:670",
       "figmaName": "Radio",
       "sourceName": "Forms / Radio",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/Radio/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Radio",
-        "target": "@corefoundry-labs/forge-ui/components/forms/Radio/Radio.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Radio/Radio.tsx"]
+        "target": "not internalized (Radio)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Radio",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Radio"]
+        "target": "not internalized (Radio)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Radio/Radio.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Radio/Radio.module.css"]
+        "target": "not internalized (Radio)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Radio/Radio.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Radio/Radio.test.tsx"]
+        "target": "not internalized (Radio)",
+        "current": []
       },
       "componentHost": {
         "id": "radio",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -992,7 +978,7 @@
         }
       ],
       "states": ["Unchecked", "Checked", "Disabled"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1002,7 +988,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Radio uses native radio input semantics; the host demonstrates grouped and disabled options. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -1010,28 +996,28 @@
       "figmaNodeId": "206:683",
       "figmaName": "Switch",
       "sourceName": "Forms / Switch",
-      "owner": "@corefoundry-labs/forge-ui/components/forms/Switch/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Switch",
-        "target": "@corefoundry-labs/forge-ui/components/forms/Switch/Switch.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Switch/Switch.tsx"]
+        "target": "not internalized (Switch)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Switch",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Switch"]
+        "target": "not internalized (Switch)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Switch/Switch.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Switch/Switch.module.css"]
+        "target": "not internalized (Switch)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/forms/Switch/Switch.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/forms/Switch/Switch.test.tsx"]
+        "target": "not internalized (Switch)",
+        "current": []
       },
       "componentHost": {
         "id": "switch",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1054,7 +1040,7 @@
         }
       ],
       "states": ["Off", "On", "Disabled"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1064,7 +1050,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Switch uses a native checkbox with switch semantics and supports off, on and disabled states. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses SwitchV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1072,28 +1058,28 @@
       "figmaNodeId": "173:87",
       "figmaName": "Tab/Tabs",
       "sourceName": "Navigation / Tab",
-      "owner": "@corefoundry-labs/forge-ui/components/navigation/Tabs/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Tabs",
-        "target": "@corefoundry-labs/forge-ui/components/navigation/Tabs/Tabs.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/navigation/Tabs/Tabs.tsx"]
+        "target": "not internalized (TabTabs)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Tabs",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Tabs"]
+        "target": "not internalized (TabTabs)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/navigation/Tabs/Tabs.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/navigation/Tabs/Tabs.module.css"]
+        "target": "not internalized (TabTabs)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/navigation/Tabs/Tabs.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/navigation/Tabs/Tabs.test.tsx"]
+        "target": "not internalized (TabTabs)",
+        "current": []
       },
       "componentHost": {
         "id": "tabs",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1122,7 +1108,7 @@
         }
       ],
       "states": ["Selected", "Idle", "Focused", "Disabled"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1132,7 +1118,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Tabs implements tablist/tab/tabpanel relationships, keyboard navigation and disabled tabs. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -1140,27 +1126,23 @@
       "figmaNodeId": "177:186",
       "figmaName": "Breadcrumbs",
       "sourceName": "Breadcrumbs",
-      "owner": "@corefoundry-labs/forge-ui/components/navigation/Breadcrumbs/",
+      "owner": "packages/ui/src/components/navigation/Breadcrumbs/",
       "component": {
         "name": "Breadcrumbs",
-        "target": "@corefoundry-labs/forge-ui/components/navigation/Breadcrumbs/Breadcrumbs.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/navigation/Breadcrumbs/Breadcrumbs.tsx"]
+        "target": "packages/ui/src/components/navigation/Breadcrumbs/Breadcrumbs.tsx",
+        "current": ["packages/ui/src/components/navigation/Breadcrumbs/Breadcrumbs.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Breadcrumbs",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Breadcrumbs"]
+        "target": "packages/ui/src/index.ts#Breadcrumbs",
+        "current": ["packages/ui/src/index.ts#Breadcrumbs"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/navigation/Breadcrumbs/Breadcrumbs.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/navigation/Breadcrumbs/Breadcrumbs.module.css"
-        ]
+        "target": "packages/ui/src/components/navigation/Breadcrumbs/Breadcrumbs.module.css",
+        "current": ["packages/ui/src/components/navigation/Breadcrumbs/Breadcrumbs.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/navigation/Breadcrumbs/Breadcrumbs.test.tsx",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/navigation/Breadcrumbs/Breadcrumbs.test.tsx"
-        ]
+        "target": "packages/ui/src/components/navigation/Breadcrumbs/Breadcrumbs.test.tsx",
+        "current": ["packages/ui/src/components/navigation/Breadcrumbs/Breadcrumbs.test.tsx"]
       },
       "componentHost": {
         "id": "breadcrumbs",
@@ -1194,28 +1176,28 @@
       "figmaNodeId": "181:242",
       "figmaName": "MenuItem",
       "sourceName": "Navigation / MenuItem",
-      "owner": "@corefoundry-labs/forge-ui/components/navigation/MenuItem/",
+      "owner": "packages/ui/",
       "component": {
         "name": "MenuItem",
-        "target": "@corefoundry-labs/forge-ui/components/navigation/MenuItem/MenuItem.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/navigation/MenuItem/MenuItem.tsx"]
+        "target": "not internalized (MenuItem)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#MenuItem",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#MenuItem"]
+        "target": "not internalized (MenuItem)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/navigation/MenuItem/MenuItem.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/navigation/MenuItem/MenuItem.module.css"]
+        "target": "not internalized (MenuItem)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/navigation/MenuItem/MenuItem.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/navigation/MenuItem/MenuItem.test.tsx"]
+        "target": "not internalized (MenuItem)",
+        "current": []
       },
       "componentHost": {
         "id": "menu-item",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1238,7 +1220,7 @@
         }
       ],
       "states": ["Default", "Selected", "Disabled"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1248,7 +1230,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Default, disabled, destructive and selected states are implemented and tested. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses DropdownMenuV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1256,32 +1238,28 @@
       "figmaNodeId": "181:255",
       "figmaName": "StepperStep",
       "sourceName": "Navigation / StepperStep",
-      "owner": "@corefoundry-labs/forge-ui/components/navigation/StepperStep/",
+      "owner": "packages/ui/",
       "component": {
         "name": "StepperStep",
-        "target": "@corefoundry-labs/forge-ui/components/navigation/StepperStep/StepperStep.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/navigation/StepperStep/StepperStep.tsx"]
+        "target": "not internalized (StepperStep)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#StepperStep",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#StepperStep"]
+        "target": "not internalized (StepperStep)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/navigation/StepperStep/StepperStep.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/navigation/StepperStep/StepperStep.module.css"
-        ]
+        "target": "not internalized (StepperStep)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/navigation/StepperStep/StepperStep.test.tsx",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/navigation/StepperStep/StepperStep.test.tsx"
-        ]
+        "target": "not internalized (StepperStep)",
+        "current": []
       },
       "componentHost": {
         "id": "stepper-step",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1304,7 +1282,7 @@
         }
       ],
       "states": ["Complete", "Current", "Upcoming"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1314,7 +1292,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public StepperStep supports complete, current and upcoming ordered-step states. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -1322,28 +1300,28 @@
       "figmaNodeId": "173:65",
       "figmaName": "Card",
       "sourceName": "Surfaces / Card",
-      "owner": "@corefoundry-labs/forge-ui/components/surfaces/Card/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Card",
-        "target": "@corefoundry-labs/forge-ui/components/surfaces/Card/Card.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/surfaces/Card/Card.tsx"]
+        "target": "not internalized (Card)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Card",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Card"]
+        "target": "not internalized (Card)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/surfaces/Card/Card.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/surfaces/Card/Card.module.css"]
+        "target": "not internalized (Card)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/surfaces/Card/Card.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/surfaces/Card/Card.test.tsx"]
+        "target": "not internalized (Card)",
+        "current": []
       },
       "componentHost": {
         "id": "card",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1360,7 +1338,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1370,7 +1348,7 @@
         "metadataReviewed": true,
         "designContextReviewed": true
       },
-      "implementationNotes": "Neutral div default, typed semantic roots, and Default/Elevated variants are implemented and tested.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses CardV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1378,30 +1356,28 @@
       "figmaNodeId": "173:66",
       "figmaName": "MetricCard",
       "sourceName": "MetricCard",
-      "owner": "@corefoundry-labs/forge-ui/components/surfaces/MetricCard/",
+      "owner": "packages/ui/",
       "component": {
         "name": "MetricCard",
-        "target": "@corefoundry-labs/forge-ui/components/surfaces/MetricCard/MetricCard.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/surfaces/MetricCard/MetricCard.tsx"]
+        "target": "not internalized (MetricCard)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#MetricCard",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#MetricCard"]
+        "target": "not internalized (MetricCard)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/surfaces/MetricCard/MetricCard.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/surfaces/MetricCard/MetricCard.module.css"
-        ]
+        "target": "not internalized (MetricCard)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/surfaces/MetricCard/MetricCard.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/surfaces/MetricCard/MetricCard.test.tsx"]
+        "target": "not internalized (MetricCard)",
+        "current": []
       },
       "componentHost": {
         "id": "metric-card",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1412,7 +1388,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1422,7 +1398,7 @@
         "metadataReviewed": true,
         "designContextReviewed": true
       },
-      "implementationNotes": "Label, value and detail composition exists. Dimensions and tokens remain visually unreviewed.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses StatisticV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1430,28 +1406,28 @@
       "figmaNodeId": "173:40",
       "figmaName": "StatusChip",
       "sourceName": "Status / StatusChip",
-      "owner": "@corefoundry-labs/forge-ui/components/status/StatusChip/",
+      "owner": "packages/ui/",
       "component": {
         "name": "StatusChip",
-        "target": "@corefoundry-labs/forge-ui/components/status/StatusChip/StatusChip.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/status/StatusChip/StatusChip.tsx"]
+        "target": "not internalized (StatusChip)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#StatusChip",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#StatusChip"]
+        "target": "not internalized (StatusChip)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/status/StatusChip/StatusChip.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/status/StatusChip/StatusChip.module.css"]
+        "target": "not internalized (StatusChip)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/status/StatusChip/StatusChip.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/status/StatusChip/StatusChip.test.tsx"]
+        "target": "not internalized (StatusChip)",
+        "current": []
       },
       "componentHost": {
         "id": "status-chip",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1492,7 +1468,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1502,7 +1478,7 @@
         "metadataReviewed": true,
         "designContextReviewed": true
       },
-      "implementationNotes": "Neutral, Success, Warning, Danger, Info and Reported are supported. Accent remains an additional API tone and is not mapped to Info/Reported. The Light neutral background uses #f4f3f1 instead of #f0efed to bring secondary label contrast above 4.5:1; human visual review is pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses BadgeV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1510,28 +1486,28 @@
       "figmaNodeId": "177:172",
       "figmaName": "Badge",
       "sourceName": "Status / Badge",
-      "owner": "@corefoundry-labs/forge-ui/components/status/Badge/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Badge",
-        "target": "@corefoundry-labs/forge-ui/components/status/Badge/Badge.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/status/Badge/Badge.tsx"]
+        "target": "not internalized (Badge)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Badge",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Badge"]
+        "target": "not internalized (Badge)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/status/Badge/Badge.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/status/Badge/Badge.module.css"]
+        "target": "not internalized (Badge)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/status/Badge/Badge.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/status/Badge/Badge.test.tsx"]
+        "target": "not internalized (Badge)",
+        "current": []
       },
       "componentHost": {
         "id": "badge",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1554,7 +1530,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1565,7 +1541,7 @@
         "designContextReviewed": true,
         "contextNodeIds": ["177:170"]
       },
-      "implementationNotes": "Figma Neutral, Accent and Info tones are supported; additional legacy API tones remain available.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses BadgeV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1573,28 +1549,28 @@
       "figmaNodeId": "173:82",
       "figmaName": "Alert",
       "sourceName": "Feedback / Alert",
-      "owner": "@corefoundry-labs/forge-ui/components/feedback/Alert/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Alert",
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Alert/Alert.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Alert/Alert.tsx"]
+        "target": "not internalized (Alert)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Alert",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Alert"]
+        "target": "not internalized (Alert)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Alert/Alert.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Alert/Alert.module.css"]
+        "target": "not internalized (Alert)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Alert/Alert.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Alert/Alert.test.tsx"]
+        "target": "not internalized (Alert)",
+        "current": []
       },
       "componentHost": {
         "id": "alert",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1623,7 +1599,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1634,7 +1610,7 @@
         "designContextReviewed": true,
         "contextNodeIds": ["173:70", "173:76"]
       },
-      "implementationNotes": "Figma Info, Warning, Error and Success tones and heading/message composition are supported; danger remains a backward-compatible alias.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses AlertV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1642,30 +1618,28 @@
       "figmaNodeId": "177:182",
       "figmaName": "StatePanel",
       "sourceName": "Feedback / StatePanel",
-      "owner": "@corefoundry-labs/forge-ui/components/feedback/StatePanel/",
+      "owner": "packages/ui/",
       "component": {
         "name": "StatePanel",
-        "target": "@corefoundry-labs/forge-ui/components/feedback/StatePanel/StatePanel.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/StatePanel/StatePanel.tsx"]
+        "target": "not internalized (StatePanel)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#StatePanel",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#StatePanel"]
+        "target": "not internalized (StatePanel)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/StatePanel/StatePanel.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/feedback/StatePanel/StatePanel.module.css"
-        ]
+        "target": "not internalized (StatePanel)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/StatePanel/StatePanel.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/StatePanel/StatePanel.test.tsx"]
+        "target": "not internalized (StatePanel)",
+        "current": []
       },
       "componentHost": {
         "id": "state-panel",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1694,7 +1668,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1704,49 +1678,36 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public StatePanel supports loading, empty, read-only and error states with status/alert semantics. Human visual review remains NOT_HUMAN_REVIEWED.",
-      "relatedImplementation": [
-        {
-          "path": "@corefoundry-labs/forge-ui/components/feedback/EmptyState/EmptyState.tsx",
-          "kind": "RELATED_COMPONENT"
-        },
-        {
-          "path": "@corefoundry-labs/forge-ui/components/feedback/LoadingState/LoadingState.tsx",
-          "kind": "RELATED_COMPONENT"
-        },
-        {
-          "path": "@corefoundry-labs/forge-ui/components/feedback/ErrorState/ErrorState.tsx",
-          "kind": "RELATED_COMPONENT"
-        }
-      ]
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses FeedbackStateV2, a different visual contract that is not claimed as this master.",
+      "relatedImplementation": []
     },
     {
       "category": "core",
       "figmaNodeId": "181:300",
       "figmaName": "Progress",
       "sourceName": "Feedback / Progress",
-      "owner": "@corefoundry-labs/forge-ui/components/feedback/Progress/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Progress",
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Progress/Progress.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Progress/Progress.tsx"]
+        "target": "not internalized (Progress)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Progress",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Progress"]
+        "target": "not internalized (Progress)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Progress/Progress.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Progress/Progress.module.css"]
+        "target": "not internalized (Progress)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Progress/Progress.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Progress/Progress.test.tsx"]
+        "target": "not internalized (Progress)",
+        "current": []
       },
       "componentHost": {
         "id": "progress",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1769,7 +1730,7 @@
         }
       ],
       "states": ["Starting", "In progress", "Complete"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1779,7 +1740,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Native progressbar plus the labeled panel composition with count, bar, note and starting/in-progress/complete states are implemented and tested. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses ProgressV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1787,28 +1748,28 @@
       "figmaNodeId": "206:641",
       "figmaName": "Tooltip",
       "sourceName": "Feedback / Tooltip",
-      "owner": "@corefoundry-labs/forge-ui/components/feedback/Tooltip/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Tooltip",
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Tooltip/Tooltip.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Tooltip/Tooltip.tsx"]
+        "target": "not internalized (Tooltip)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Tooltip",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Tooltip"]
+        "target": "not internalized (Tooltip)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Tooltip/Tooltip.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Tooltip/Tooltip.module.css"]
+        "target": "not internalized (Tooltip)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Tooltip/Tooltip.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Tooltip/Tooltip.test.tsx"]
+        "target": "not internalized (Tooltip)",
+        "current": []
       },
       "componentHost": {
         "id": "tooltip",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1825,7 +1786,7 @@
         }
       ],
       "states": ["Default", "Long"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1835,7 +1796,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Tooltip associates its trigger and tooltip description accessibly; the host shows the real package export. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses TooltipV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -1843,28 +1804,28 @@
       "figmaNodeId": "206:650",
       "figmaName": "Skeleton",
       "sourceName": "Feedback / Skeleton",
-      "owner": "@corefoundry-labs/forge-ui/components/feedback/Skeleton/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Skeleton",
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Skeleton/Skeleton.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Skeleton/Skeleton.tsx"]
+        "target": "not internalized (Skeleton)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Skeleton",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Skeleton"]
+        "target": "not internalized (Skeleton)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Skeleton/Skeleton.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Skeleton/Skeleton.module.css"]
+        "target": "not internalized (Skeleton)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Skeleton/Skeleton.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Skeleton/Skeleton.test.tsx"]
+        "target": "not internalized (Skeleton)",
+        "current": []
       },
       "componentHost": {
         "id": "skeleton",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1881,7 +1842,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1891,7 +1852,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Text, title, avatar, card and canonical List skeleton shapes are implemented and tested. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -1899,28 +1860,28 @@
       "figmaNodeId": "206:660",
       "figmaName": "Toast",
       "sourceName": "Feedback / Toast",
-      "owner": "@corefoundry-labs/forge-ui/components/feedback/Toast/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Toast",
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Toast/Toast.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Toast/Toast.tsx"]
+        "target": "not internalized (Toast)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Toast",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Toast"]
+        "target": "not internalized (Toast)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Toast/Toast.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Toast/Toast.module.css"]
+        "target": "not internalized (Toast)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/feedback/Toast/Toast.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/feedback/Toast/Toast.test.tsx"]
+        "target": "not internalized (Toast)",
+        "current": []
       },
       "componentHost": {
         "id": "toast",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -1943,7 +1904,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -1953,7 +1914,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Toast supports success, error and info tones with polite/assertive live-region behavior. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -1961,32 +1922,28 @@
       "figmaNodeId": "181:271",
       "figmaName": "RecordRow",
       "sourceName": "Data / RecordRow",
-      "owner": "@corefoundry-labs/forge-ui/components/data-display/",
+      "owner": "packages/ui/",
       "component": {
         "name": "RecordRow",
-        "target": "@corefoundry-labs/forge-ui/components/data-display/RecordRow/RecordRow.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/data-display/RecordRow/RecordRow.tsx"]
+        "target": "not internalized (RecordRow)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#RecordRow",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#RecordRow"]
+        "target": "not internalized (RecordRow)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/data-display/RecordRow/RecordRow.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/data-display/RecordRow/RecordRow.module.css"
-        ]
+        "target": "not internalized (RecordRow)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/data-display/RecordRow/RecordRow.test.tsx",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/data-display/RecordRow/RecordRow.test.tsx"
-        ]
+        "target": "not internalized (RecordRow)",
+        "current": []
       },
       "componentHost": {
         "id": "record-row",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2009,7 +1966,7 @@
         }
       ],
       "states": ["Default", "Selected", "Read only"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2019,7 +1976,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Default, selected and read-only states are implemented and tested. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2027,34 +1984,28 @@
       "figmaNodeId": "181:278",
       "figmaName": "KeyValueRow",
       "sourceName": "Data / KeyValueRow",
-      "owner": "@corefoundry-labs/forge-ui/components/data-display/",
+      "owner": "packages/ui/",
       "component": {
         "name": "KeyValueRow",
-        "target": "@corefoundry-labs/forge-ui/components/data-display/KeyValueRow/KeyValueRow.tsx",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/data-display/KeyValueRow/KeyValueRow.tsx"
-        ]
+        "target": "not internalized (KeyValueRow)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#KeyValueRow",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#KeyValueRow"]
+        "target": "not internalized (KeyValueRow)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/data-display/KeyValueRow/KeyValueRow.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/data-display/KeyValueRow/KeyValueRow.module.css"
-        ]
+        "target": "not internalized (KeyValueRow)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/data-display/KeyValueRow/KeyValueRow.test.tsx",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/data-display/KeyValueRow/KeyValueRow.test.tsx"
-        ]
+        "target": "not internalized (KeyValueRow)",
+        "current": []
       },
       "componentHost": {
         "id": "key-value-row",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2071,7 +2022,7 @@
         }
       ],
       "states": ["Default", "Muted"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2081,7 +2032,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public KeyValueRow provides definition-term/value semantics and is previewed inside a description list. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2089,30 +2040,28 @@
       "figmaNodeId": "181:334",
       "figmaName": "TableRow",
       "sourceName": "Data / TableRow",
-      "owner": "@corefoundry-labs/forge-ui/components/data-display/",
+      "owner": "packages/ui/",
       "component": {
         "name": "TableRow",
-        "target": "@corefoundry-labs/forge-ui/components/data-display/TableRow/TableRow.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/data-display/TableRow/TableRow.tsx"]
+        "target": "not internalized (TableRow)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#TableRow",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#TableRow"]
+        "target": "not internalized (TableRow)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/data-display/TableRow/TableRow.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/data-display/TableRow/TableRow.module.css"
-        ]
+        "target": "not internalized (TableRow)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/data-display/TableRow/TableRow.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/data-display/TableRow/TableRow.test.tsx"]
+        "target": "not internalized (TableRow)",
+        "current": []
       },
       "componentHost": {
         "id": "table-row",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2135,7 +2084,7 @@
         }
       ],
       "states": ["Header", "Regular", "Warning"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2145,7 +2094,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public TableRow supports header, warning and data-row compositions with scoped headers where appropriate. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2153,28 +2102,28 @@
       "figmaNodeId": "206:636",
       "figmaName": "Table",
       "sourceName": "Data / Table",
-      "owner": "@corefoundry-labs/forge-ui/components/data-display/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Table",
-        "target": "@corefoundry-labs/forge-ui/components/data-display/Table/Table.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/data-display/Table/Table.tsx"]
+        "target": "not internalized (Table)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Table",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Table"]
+        "target": "not internalized (Table)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/data-display/Table/Table.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/data-display/Table/Table.module.css"]
+        "target": "not internalized (Table)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/data-display/Table/Table.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/data-display/Table/Table.test.tsx"]
+        "target": "not internalized (Table)",
+        "current": []
       },
       "componentHost": {
         "id": "table",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2191,7 +2140,7 @@
         }
       ],
       "states": ["Populated", "Empty"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2201,7 +2150,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Table supports captioned populated and empty states with scoped headers. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2209,28 +2158,28 @@
       "figmaNodeId": "206:580",
       "figmaName": "Dialog",
       "sourceName": "Overlays / Dialog",
-      "owner": "@corefoundry-labs/forge-ui/components/overlays/Dialog/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Dialog",
-        "target": "@corefoundry-labs/forge-ui/components/overlays/Dialog/Dialog.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/overlays/Dialog/Dialog.tsx"]
+        "target": "not internalized (Dialog)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Dialog",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Dialog"]
+        "target": "not internalized (Dialog)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/overlays/Dialog/Dialog.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/overlays/Dialog/Dialog.module.css"]
+        "target": "not internalized (Dialog)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/overlays/Dialog/Dialog.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/overlays/Dialog/Dialog.test.tsx"]
+        "target": "not internalized (Dialog)",
+        "current": []
       },
       "componentHost": {
         "id": "dialog",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2253,7 +2202,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2263,7 +2212,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Dialog supports confirm, destructive and busy native modal variants with title/description associations. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it. The application uses DialogV2, a different visual contract that is not claimed as this master.",
       "relatedImplementation": []
     },
     {
@@ -2271,28 +2220,28 @@
       "figmaNodeId": "206:593",
       "figmaName": "Popover",
       "sourceName": "Overlays / Popover",
-      "owner": "@corefoundry-labs/forge-ui/components/overlays/Popover/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Popover",
-        "target": "@corefoundry-labs/forge-ui/components/overlays/Popover/Popover.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/overlays/Popover/Popover.tsx"]
+        "target": "not internalized (Popover)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Popover",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Popover"]
+        "target": "not internalized (Popover)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/overlays/Popover/Popover.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/overlays/Popover/Popover.module.css"]
+        "target": "not internalized (Popover)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/overlays/Popover/Popover.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/overlays/Popover/Popover.test.tsx"]
+        "target": "not internalized (Popover)",
+        "current": []
       },
       "componentHost": {
         "id": "popover",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2309,7 +2258,7 @@
         }
       ],
       "states": ["Closed", "Open"],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2319,7 +2268,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Popover uses native details/summary disclosure; the open prop is explicitly typed and previewed. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2327,27 +2276,23 @@
       "figmaNodeId": "177:183",
       "figmaName": "SectionHeader",
       "sourceName": "SectionHeader",
-      "owner": "@corefoundry-labs/forge-ui/components/layout/SectionHeader/",
+      "owner": "packages/ui/src/components/layout/SectionHeader/",
       "component": {
         "name": "SectionHeader",
-        "target": "@corefoundry-labs/forge-ui/components/layout/SectionHeader/SectionHeader.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/layout/SectionHeader/SectionHeader.tsx"]
+        "target": "packages/ui/src/components/layout/SectionHeader/SectionHeader.tsx",
+        "current": ["packages/ui/src/components/layout/SectionHeader/SectionHeader.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#SectionHeader",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#SectionHeader"]
+        "target": "packages/ui/src/index.ts#SectionHeader",
+        "current": ["packages/ui/src/index.ts#SectionHeader"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/layout/SectionHeader/SectionHeader.module.css",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/layout/SectionHeader/SectionHeader.module.css"
-        ]
+        "target": "packages/ui/src/components/layout/SectionHeader/SectionHeader.module.css",
+        "current": ["packages/ui/src/components/layout/SectionHeader/SectionHeader.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/layout/SectionHeader/SectionHeader.test.tsx",
-        "current": [
-          "@corefoundry-labs/forge-ui/components/layout/SectionHeader/SectionHeader.test.tsx"
-        ]
+        "target": "packages/ui/src/components/layout/SectionHeader/SectionHeader.test.tsx",
+        "current": ["packages/ui/src/components/layout/SectionHeader/SectionHeader.test.tsx"]
       },
       "componentHost": {
         "id": "section-header",
@@ -2381,28 +2326,28 @@
       "figmaNodeId": "181:335",
       "figmaName": "Divider",
       "sourceName": "Divider",
-      "owner": "@corefoundry-labs/forge-ui/components/layout/Divider/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Divider",
-        "target": "@corefoundry-labs/forge-ui/components/layout/Divider/Divider.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/layout/Divider/Divider.tsx"]
+        "target": "not internalized (Divider)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#Divider",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#Divider"]
+        "target": "not internalized (Divider)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/layout/Divider/Divider.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/layout/Divider/Divider.module.css"]
+        "target": "not internalized (Divider)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/layout/Divider/Divider.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/layout/Divider/Divider.test.tsx"]
+        "target": "not internalized (Divider)",
+        "current": []
       },
       "componentHost": {
         "id": "divider",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2413,7 +2358,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2423,7 +2368,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public Divider supports semantic separator orientation and decorative mode. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2431,28 +2376,28 @@
       "figmaNodeId": "181:337",
       "figmaName": "CodeLabel",
       "sourceName": "Technical / CodeLabel",
-      "owner": "@corefoundry-labs/forge-ui/components/layout/CodeLabel/",
+      "owner": "packages/ui/",
       "component": {
         "name": "CodeLabel",
-        "target": "@corefoundry-labs/forge-ui/components/layout/CodeLabel/CodeLabel.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/layout/CodeLabel/CodeLabel.tsx"]
+        "target": "not internalized (CodeLabel)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-ui#CodeLabel",
-        "current": ["@corefoundry-labs/forge-ui/index.ts#CodeLabel"]
+        "target": "not internalized (CodeLabel)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-ui/components/layout/CodeLabel/CodeLabel.module.css",
-        "current": ["@corefoundry-labs/forge-ui/components/layout/CodeLabel/CodeLabel.module.css"]
+        "target": "not internalized (CodeLabel)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-ui/components/layout/CodeLabel/CodeLabel.test.tsx",
-        "current": ["@corefoundry-labs/forge-ui/components/layout/CodeLabel/CodeLabel.test.tsx"]
+        "target": "not internalized (CodeLabel)",
+        "current": []
       },
       "componentHost": {
         "id": "code-label",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2463,7 +2408,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2473,7 +2418,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Public CodeLabel renders its code value semantically without color-only meaning. Human visual review remains NOT_HUMAN_REVIEWED.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2481,28 +2426,28 @@
       "figmaNodeId": "208:740",
       "figmaName": "Plus",
       "sourceName": "Icon / Plus",
-      "owner": "@corefoundry-labs/forge-icons/icons/Plus/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Plus",
-        "target": "@corefoundry-labs/forge-icons/icons/Plus/Plus.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Plus/Plus.tsx"]
+        "target": "not internalized (Plus)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Plus",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Plus"]
+        "target": "not internalized (Plus)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Plus/Plus.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Plus/Plus.module.css"]
+        "target": "not internalized (Plus)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Plus/Plus.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Plus/Plus.test.tsx"]
+        "target": "not internalized (Plus)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-plus",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2513,7 +2458,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2523,7 +2468,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2531,23 +2476,23 @@
       "figmaNodeId": "208:743",
       "figmaName": "Close",
       "sourceName": "Icon / Close",
-      "owner": "@corefoundry-labs/forge-icons/icons/Close/",
+      "owner": "packages/ui/src/icons/Close/",
       "component": {
         "name": "Close",
-        "target": "@corefoundry-labs/forge-icons/icons/Close/Close.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Close/Close.tsx"]
+        "target": "packages/ui/src/icons/Close/Close.tsx",
+        "current": ["packages/ui/src/icons/Close/Close.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Close",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Close"]
+        "target": "packages/ui/src/index.ts#Close",
+        "current": ["packages/ui/src/index.ts#Close"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Close/Close.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Close/Close.module.css"]
+        "target": "packages/ui/src/icons/Close/Close.module.css",
+        "current": ["packages/ui/src/icons/Close/Close.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Close/Close.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Close/Close.test.tsx"]
+        "target": "packages/ui/src/icons/Close/Close.test.tsx",
+        "current": ["packages/ui/src/icons/Close/Close.test.tsx"]
       },
       "componentHost": {
         "id": "icon-close",
@@ -2581,28 +2526,28 @@
       "figmaNodeId": "208:746",
       "figmaName": "Chevron",
       "sourceName": "Icon / Chevron",
-      "owner": "@corefoundry-labs/forge-icons/icons/Chevron/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Chevron",
-        "target": "@corefoundry-labs/forge-icons/icons/Chevron/Chevron.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Chevron/Chevron.tsx"]
+        "target": "not internalized (Chevron)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Chevron",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Chevron"]
+        "target": "not internalized (Chevron)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Chevron/Chevron.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Chevron/Chevron.module.css"]
+        "target": "not internalized (Chevron)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Chevron/Chevron.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Chevron/Chevron.test.tsx"]
+        "target": "not internalized (Chevron)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-chevron",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2613,7 +2558,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2623,7 +2568,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2631,23 +2576,23 @@
       "figmaNodeId": "208:749",
       "figmaName": "Check",
       "sourceName": "Icon / Check",
-      "owner": "@corefoundry-labs/forge-icons/icons/Check/",
+      "owner": "packages/ui/src/icons/Check/",
       "component": {
         "name": "Check",
-        "target": "@corefoundry-labs/forge-icons/icons/Check/Check.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Check/Check.tsx"]
+        "target": "packages/ui/src/icons/Check/Check.tsx",
+        "current": ["packages/ui/src/icons/Check/Check.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Check",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Check"]
+        "target": "packages/ui/src/index.ts#Check",
+        "current": ["packages/ui/src/index.ts#Check"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Check/Check.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Check/Check.module.css"]
+        "target": "packages/ui/src/icons/Check/Check.module.css",
+        "current": ["packages/ui/src/icons/Check/Check.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Check/Check.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Check/Check.test.tsx"]
+        "target": "packages/ui/src/icons/Check/Check.test.tsx",
+        "current": ["packages/ui/src/icons/Check/Check.test.tsx"]
       },
       "componentHost": {
         "id": "icon-check",
@@ -2681,28 +2626,28 @@
       "figmaNodeId": "208:752",
       "figmaName": "Minus",
       "sourceName": "Icon / Minus",
-      "owner": "@corefoundry-labs/forge-icons/icons/Minus/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Minus",
-        "target": "@corefoundry-labs/forge-icons/icons/Minus/Minus.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Minus/Minus.tsx"]
+        "target": "not internalized (Minus)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Minus",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Minus"]
+        "target": "not internalized (Minus)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Minus/Minus.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Minus/Minus.module.css"]
+        "target": "not internalized (Minus)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Minus/Minus.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Minus/Minus.test.tsx"]
+        "target": "not internalized (Minus)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-minus",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2713,7 +2658,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2723,7 +2668,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2731,23 +2676,23 @@
       "figmaNodeId": "236:2225",
       "figmaName": "Search",
       "sourceName": "Icon / Search",
-      "owner": "@corefoundry-labs/forge-icons/icons/Search/",
+      "owner": "packages/ui/src/icons/Search/",
       "component": {
         "name": "Search",
-        "target": "@corefoundry-labs/forge-icons/icons/Search/Search.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Search/Search.tsx"]
+        "target": "packages/ui/src/icons/Search/Search.tsx",
+        "current": ["packages/ui/src/icons/Search/Search.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Search",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Search"]
+        "target": "packages/ui/src/index.ts#Search",
+        "current": ["packages/ui/src/index.ts#Search"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Search/Search.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Search/Search.module.css"]
+        "target": "packages/ui/src/icons/Search/Search.module.css",
+        "current": ["packages/ui/src/icons/Search/Search.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Search/Search.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Search/Search.test.tsx"]
+        "target": "packages/ui/src/icons/Search/Search.test.tsx",
+        "current": ["packages/ui/src/icons/Search/Search.test.tsx"]
       },
       "componentHost": {
         "id": "icon-search",
@@ -2781,28 +2726,28 @@
       "figmaNodeId": "237:826",
       "figmaName": "Menu",
       "sourceName": "Icon / Menu",
-      "owner": "@corefoundry-labs/forge-icons/icons/Menu/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Menu",
-        "target": "@corefoundry-labs/forge-icons/icons/Menu/Menu.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Menu/Menu.tsx"]
+        "target": "not internalized (Menu)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Menu",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Menu"]
+        "target": "not internalized (Menu)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Menu/Menu.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Menu/Menu.module.css"]
+        "target": "not internalized (Menu)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Menu/Menu.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Menu/Menu.test.tsx"]
+        "target": "not internalized (Menu)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-menu",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2813,7 +2758,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2823,7 +2768,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2831,28 +2776,28 @@
       "figmaNodeId": "237:829",
       "figmaName": "Edit",
       "sourceName": "Icon / Edit",
-      "owner": "@corefoundry-labs/forge-icons/icons/Edit/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Edit",
-        "target": "@corefoundry-labs/forge-icons/icons/Edit/Edit.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Edit/Edit.tsx"]
+        "target": "not internalized (Edit)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Edit",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Edit"]
+        "target": "not internalized (Edit)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Edit/Edit.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Edit/Edit.module.css"]
+        "target": "not internalized (Edit)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Edit/Edit.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Edit/Edit.test.tsx"]
+        "target": "not internalized (Edit)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-edit",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2863,7 +2808,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2873,7 +2818,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2881,28 +2826,28 @@
       "figmaNodeId": "237:833",
       "figmaName": "Trash",
       "sourceName": "Icon / Trash",
-      "owner": "@corefoundry-labs/forge-icons/icons/Trash/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Trash",
-        "target": "@corefoundry-labs/forge-icons/icons/Trash/Trash.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Trash/Trash.tsx"]
+        "target": "not internalized (Trash)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Trash",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Trash"]
+        "target": "not internalized (Trash)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Trash/Trash.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Trash/Trash.module.css"]
+        "target": "not internalized (Trash)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Trash/Trash.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Trash/Trash.test.tsx"]
+        "target": "not internalized (Trash)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-trash",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2913,7 +2858,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2923,7 +2868,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2931,28 +2876,28 @@
       "figmaNodeId": "237:836",
       "figmaName": "Download",
       "sourceName": "Icon / Download",
-      "owner": "@corefoundry-labs/forge-icons/icons/Download/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Download",
-        "target": "@corefoundry-labs/forge-icons/icons/Download/Download.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Download/Download.tsx"]
+        "target": "not internalized (Download)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Download",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Download"]
+        "target": "not internalized (Download)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Download/Download.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Download/Download.module.css"]
+        "target": "not internalized (Download)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Download/Download.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Download/Download.test.tsx"]
+        "target": "not internalized (Download)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-download",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -2963,7 +2908,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -2973,7 +2918,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -2981,28 +2926,28 @@
       "figmaNodeId": "237:839",
       "figmaName": "Upload",
       "sourceName": "Icon / Upload",
-      "owner": "@corefoundry-labs/forge-icons/icons/Upload/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Upload",
-        "target": "@corefoundry-labs/forge-icons/icons/Upload/Upload.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Upload/Upload.tsx"]
+        "target": "not internalized (Upload)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Upload",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Upload"]
+        "target": "not internalized (Upload)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Upload/Upload.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Upload/Upload.module.css"]
+        "target": "not internalized (Upload)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Upload/Upload.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Upload/Upload.test.tsx"]
+        "target": "not internalized (Upload)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-upload",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3013,7 +2958,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3023,7 +2968,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3031,28 +2976,28 @@
       "figmaNodeId": "237:842",
       "figmaName": "Filter",
       "sourceName": "Icon / Filter",
-      "owner": "@corefoundry-labs/forge-icons/icons/Filter/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Filter",
-        "target": "@corefoundry-labs/forge-icons/icons/Filter/Filter.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Filter/Filter.tsx"]
+        "target": "not internalized (Filter)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Filter",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Filter"]
+        "target": "not internalized (Filter)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Filter/Filter.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Filter/Filter.module.css"]
+        "target": "not internalized (Filter)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Filter/Filter.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Filter/Filter.test.tsx"]
+        "target": "not internalized (Filter)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-filter",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3063,7 +3008,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3073,7 +3018,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3081,28 +3026,28 @@
       "figmaNodeId": "237:845",
       "figmaName": "ArrowLeft",
       "sourceName": "Icon / ArrowLeft",
-      "owner": "@corefoundry-labs/forge-icons/icons/ArrowLeft/",
+      "owner": "packages/ui/",
       "component": {
         "name": "ArrowLeft",
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowLeft/ArrowLeft.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowLeft/ArrowLeft.tsx"]
+        "target": "not internalized (ArrowLeft)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#ArrowLeft",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#ArrowLeft"]
+        "target": "not internalized (ArrowLeft)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowLeft/ArrowLeft.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowLeft/ArrowLeft.module.css"]
+        "target": "not internalized (ArrowLeft)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowLeft/ArrowLeft.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowLeft/ArrowLeft.test.tsx"]
+        "target": "not internalized (ArrowLeft)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-arrow-left",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3113,7 +3058,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3123,7 +3068,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3131,28 +3076,28 @@
       "figmaNodeId": "237:848",
       "figmaName": "ArrowRight",
       "sourceName": "Icon / ArrowRight",
-      "owner": "@corefoundry-labs/forge-icons/icons/ArrowRight/",
+      "owner": "packages/ui/",
       "component": {
         "name": "ArrowRight",
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowRight/ArrowRight.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowRight/ArrowRight.tsx"]
+        "target": "not internalized (ArrowRight)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#ArrowRight",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#ArrowRight"]
+        "target": "not internalized (ArrowRight)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowRight/ArrowRight.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowRight/ArrowRight.module.css"]
+        "target": "not internalized (ArrowRight)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowRight/ArrowRight.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowRight/ArrowRight.test.tsx"]
+        "target": "not internalized (ArrowRight)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-arrow-right",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3163,7 +3108,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3173,7 +3118,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3181,28 +3126,28 @@
       "figmaNodeId": "237:851",
       "figmaName": "ArrowUp",
       "sourceName": "Icon / ArrowUp",
-      "owner": "@corefoundry-labs/forge-icons/icons/ArrowUp/",
+      "owner": "packages/ui/",
       "component": {
         "name": "ArrowUp",
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowUp/ArrowUp.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowUp/ArrowUp.tsx"]
+        "target": "not internalized (ArrowUp)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#ArrowUp",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#ArrowUp"]
+        "target": "not internalized (ArrowUp)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowUp/ArrowUp.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowUp/ArrowUp.module.css"]
+        "target": "not internalized (ArrowUp)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowUp/ArrowUp.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowUp/ArrowUp.test.tsx"]
+        "target": "not internalized (ArrowUp)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-arrow-up",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3213,7 +3158,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3223,7 +3168,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3231,28 +3176,28 @@
       "figmaNodeId": "237:854",
       "figmaName": "ArrowDown",
       "sourceName": "Icon / ArrowDown",
-      "owner": "@corefoundry-labs/forge-icons/icons/ArrowDown/",
+      "owner": "packages/ui/",
       "component": {
         "name": "ArrowDown",
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowDown/ArrowDown.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowDown/ArrowDown.tsx"]
+        "target": "not internalized (ArrowDown)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#ArrowDown",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#ArrowDown"]
+        "target": "not internalized (ArrowDown)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowDown/ArrowDown.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowDown/ArrowDown.module.css"]
+        "target": "not internalized (ArrowDown)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/ArrowDown/ArrowDown.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ArrowDown/ArrowDown.test.tsx"]
+        "target": "not internalized (ArrowDown)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-arrow-down",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3263,7 +3208,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3273,7 +3218,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3281,23 +3226,23 @@
       "figmaNodeId": "237:857",
       "figmaName": "AlertTriangle",
       "sourceName": "Icon / AlertTriangle",
-      "owner": "@corefoundry-labs/forge-icons/icons/AlertTriangle/",
+      "owner": "packages/ui/src/icons/AlertTriangle/",
       "component": {
         "name": "AlertTriangle",
-        "target": "@corefoundry-labs/forge-icons/icons/AlertTriangle/AlertTriangle.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/AlertTriangle/AlertTriangle.tsx"]
+        "target": "packages/ui/src/icons/AlertTriangle/AlertTriangle.tsx",
+        "current": ["packages/ui/src/icons/AlertTriangle/AlertTriangle.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#AlertTriangle",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#AlertTriangle"]
+        "target": "packages/ui/src/index.ts#AlertTriangle",
+        "current": ["packages/ui/src/index.ts#AlertTriangle"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/AlertTriangle/AlertTriangle.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/AlertTriangle/AlertTriangle.module.css"]
+        "target": "packages/ui/src/icons/AlertTriangle/AlertTriangle.module.css",
+        "current": ["packages/ui/src/icons/AlertTriangle/AlertTriangle.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/AlertTriangle/AlertTriangle.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/AlertTriangle/AlertTriangle.test.tsx"]
+        "target": "packages/ui/src/icons/AlertTriangle/AlertTriangle.test.tsx",
+        "current": ["packages/ui/src/icons/AlertTriangle/AlertTriangle.test.tsx"]
       },
       "componentHost": {
         "id": "icon-alert-triangle",
@@ -3331,28 +3276,28 @@
       "figmaNodeId": "237:861",
       "figmaName": "Info",
       "sourceName": "Icon / Info",
-      "owner": "@corefoundry-labs/forge-icons/icons/Info/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Info",
-        "target": "@corefoundry-labs/forge-icons/icons/Info/Info.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Info/Info.tsx"]
+        "target": "not internalized (Info)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Info",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Info"]
+        "target": "not internalized (Info)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Info/Info.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Info/Info.module.css"]
+        "target": "not internalized (Info)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Info/Info.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Info/Info.test.tsx"]
+        "target": "not internalized (Info)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-info",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3363,7 +3308,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3373,7 +3318,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3381,28 +3326,28 @@
       "figmaNodeId": "237:865",
       "figmaName": "Clock",
       "sourceName": "Icon / Clock",
-      "owner": "@corefoundry-labs/forge-icons/icons/Clock/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Clock",
-        "target": "@corefoundry-labs/forge-icons/icons/Clock/Clock.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Clock/Clock.tsx"]
+        "target": "not internalized (Clock)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Clock",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Clock"]
+        "target": "not internalized (Clock)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Clock/Clock.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Clock/Clock.module.css"]
+        "target": "not internalized (Clock)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Clock/Clock.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Clock/Clock.test.tsx"]
+        "target": "not internalized (Clock)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-clock",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3413,7 +3358,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3423,7 +3368,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3431,28 +3376,28 @@
       "figmaNodeId": "237:869",
       "figmaName": "Folder",
       "sourceName": "Icon / Folder",
-      "owner": "@corefoundry-labs/forge-icons/icons/Folder/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Folder",
-        "target": "@corefoundry-labs/forge-icons/icons/Folder/Folder.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Folder/Folder.tsx"]
+        "target": "not internalized (Folder)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Folder",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Folder"]
+        "target": "not internalized (Folder)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Folder/Folder.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Folder/Folder.module.css"]
+        "target": "not internalized (Folder)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Folder/Folder.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Folder/Folder.test.tsx"]
+        "target": "not internalized (Folder)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-folder",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3463,7 +3408,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3473,7 +3418,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3481,28 +3426,28 @@
       "figmaNodeId": "237:872",
       "figmaName": "GitBranch",
       "sourceName": "Icon / GitBranch",
-      "owner": "@corefoundry-labs/forge-icons/icons/GitBranch/",
+      "owner": "packages/ui/",
       "component": {
         "name": "GitBranch",
-        "target": "@corefoundry-labs/forge-icons/icons/GitBranch/GitBranch.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/GitBranch/GitBranch.tsx"]
+        "target": "not internalized (GitBranch)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#GitBranch",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#GitBranch"]
+        "target": "not internalized (GitBranch)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/GitBranch/GitBranch.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/GitBranch/GitBranch.module.css"]
+        "target": "not internalized (GitBranch)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/GitBranch/GitBranch.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/GitBranch/GitBranch.test.tsx"]
+        "target": "not internalized (GitBranch)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-git-branch",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3513,7 +3458,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3523,7 +3468,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3531,28 +3476,28 @@
       "figmaNodeId": "237:878",
       "figmaName": "Refresh",
       "sourceName": "Icon / Refresh",
-      "owner": "@corefoundry-labs/forge-icons/icons/Refresh/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Refresh",
-        "target": "@corefoundry-labs/forge-icons/icons/Refresh/Refresh.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Refresh/Refresh.tsx"]
+        "target": "not internalized (Refresh)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Refresh",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Refresh"]
+        "target": "not internalized (Refresh)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Refresh/Refresh.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Refresh/Refresh.module.css"]
+        "target": "not internalized (Refresh)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Refresh/Refresh.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Refresh/Refresh.test.tsx"]
+        "target": "not internalized (Refresh)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-refresh",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3563,7 +3508,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3573,7 +3518,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3581,28 +3526,28 @@
       "figmaNodeId": "237:881",
       "figmaName": "ExternalLink",
       "sourceName": "Icon / ExternalLink",
-      "owner": "@corefoundry-labs/forge-icons/icons/ExternalLink/",
+      "owner": "packages/ui/",
       "component": {
         "name": "ExternalLink",
-        "target": "@corefoundry-labs/forge-icons/icons/ExternalLink/ExternalLink.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ExternalLink/ExternalLink.tsx"]
+        "target": "not internalized (ExternalLink)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#ExternalLink",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#ExternalLink"]
+        "target": "not internalized (ExternalLink)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/ExternalLink/ExternalLink.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/ExternalLink/ExternalLink.module.css"]
+        "target": "not internalized (ExternalLink)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/ExternalLink/ExternalLink.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ExternalLink/ExternalLink.test.tsx"]
+        "target": "not internalized (ExternalLink)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-external-link",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3613,7 +3558,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3623,7 +3568,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3631,28 +3576,28 @@
       "figmaNodeId": "237:884",
       "figmaName": "Lock",
       "sourceName": "Icon / Lock",
-      "owner": "@corefoundry-labs/forge-icons/icons/Lock/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Lock",
-        "target": "@corefoundry-labs/forge-icons/icons/Lock/Lock.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Lock/Lock.tsx"]
+        "target": "not internalized (Lock)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Lock",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Lock"]
+        "target": "not internalized (Lock)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Lock/Lock.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Lock/Lock.module.css"]
+        "target": "not internalized (Lock)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Lock/Lock.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Lock/Lock.test.tsx"]
+        "target": "not internalized (Lock)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-lock",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3663,7 +3608,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3673,7 +3618,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3681,28 +3626,28 @@
       "figmaNodeId": "237:888",
       "figmaName": "History",
       "sourceName": "Icon / History",
-      "owner": "@corefoundry-labs/forge-icons/icons/History/",
+      "owner": "packages/ui/",
       "component": {
         "name": "History",
-        "target": "@corefoundry-labs/forge-icons/icons/History/History.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/History/History.tsx"]
+        "target": "not internalized (History)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#History",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#History"]
+        "target": "not internalized (History)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/History/History.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/History/History.module.css"]
+        "target": "not internalized (History)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/History/History.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/History/History.test.tsx"]
+        "target": "not internalized (History)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-history",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3713,7 +3658,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3723,7 +3668,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3731,28 +3676,28 @@
       "figmaNodeId": "237:891",
       "figmaName": "CheckCircle",
       "sourceName": "Icon / CheckCircle",
-      "owner": "@corefoundry-labs/forge-icons/icons/CheckCircle/",
+      "owner": "packages/ui/",
       "component": {
         "name": "CheckCircle",
-        "target": "@corefoundry-labs/forge-icons/icons/CheckCircle/CheckCircle.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/CheckCircle/CheckCircle.tsx"]
+        "target": "not internalized (CheckCircle)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#CheckCircle",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#CheckCircle"]
+        "target": "not internalized (CheckCircle)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/CheckCircle/CheckCircle.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/CheckCircle/CheckCircle.module.css"]
+        "target": "not internalized (CheckCircle)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/CheckCircle/CheckCircle.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/CheckCircle/CheckCircle.test.tsx"]
+        "target": "not internalized (CheckCircle)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-check-circle",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3763,7 +3708,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3773,7 +3718,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3781,28 +3726,28 @@
       "figmaNodeId": "237:895",
       "figmaName": "XCircle",
       "sourceName": "Icon / XCircle",
-      "owner": "@corefoundry-labs/forge-icons/icons/XCircle/",
+      "owner": "packages/ui/",
       "component": {
         "name": "XCircle",
-        "target": "@corefoundry-labs/forge-icons/icons/XCircle/XCircle.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/XCircle/XCircle.tsx"]
+        "target": "not internalized (XCircle)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#XCircle",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#XCircle"]
+        "target": "not internalized (XCircle)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/XCircle/XCircle.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/XCircle/XCircle.module.css"]
+        "target": "not internalized (XCircle)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/XCircle/XCircle.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/XCircle/XCircle.test.tsx"]
+        "target": "not internalized (XCircle)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-xcircle",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3813,7 +3758,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3823,7 +3768,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3831,28 +3776,28 @@
       "figmaNodeId": "237:899",
       "figmaName": "Bell",
       "sourceName": "Icon / Bell",
-      "owner": "@corefoundry-labs/forge-icons/icons/Bell/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Bell",
-        "target": "@corefoundry-labs/forge-icons/icons/Bell/Bell.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Bell/Bell.tsx"]
+        "target": "not internalized (Bell)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Bell",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Bell"]
+        "target": "not internalized (Bell)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Bell/Bell.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Bell/Bell.module.css"]
+        "target": "not internalized (Bell)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Bell/Bell.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Bell/Bell.test.tsx"]
+        "target": "not internalized (Bell)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-bell",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -3863,7 +3808,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -3873,7 +3818,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -3881,23 +3826,23 @@
       "figmaNodeId": "237:902",
       "figmaName": "ChevronDown",
       "sourceName": "Icon / ChevronDown",
-      "owner": "@corefoundry-labs/forge-icons/icons/ChevronDown/",
+      "owner": "packages/ui/src/icons/ChevronDown/",
       "component": {
         "name": "ChevronDown",
-        "target": "@corefoundry-labs/forge-icons/icons/ChevronDown/ChevronDown.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ChevronDown/ChevronDown.tsx"]
+        "target": "packages/ui/src/icons/ChevronDown/ChevronDown.tsx",
+        "current": ["packages/ui/src/icons/ChevronDown/ChevronDown.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#ChevronDown",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#ChevronDown"]
+        "target": "packages/ui/src/index.ts#ChevronDown",
+        "current": ["packages/ui/src/index.ts#ChevronDown"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/ChevronDown/ChevronDown.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/ChevronDown/ChevronDown.module.css"]
+        "target": "packages/ui/src/icons/ChevronDown/ChevronDown.module.css",
+        "current": ["packages/ui/src/icons/ChevronDown/ChevronDown.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/ChevronDown/ChevronDown.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ChevronDown/ChevronDown.test.tsx"]
+        "target": "packages/ui/src/icons/ChevronDown/ChevronDown.test.tsx",
+        "current": ["packages/ui/src/icons/ChevronDown/ChevronDown.test.tsx"]
       },
       "componentHost": {
         "id": "icon-chevron-down",
@@ -3931,23 +3876,23 @@
       "figmaNodeId": "237:905",
       "figmaName": "ChevronRight",
       "sourceName": "Icon / ChevronRight",
-      "owner": "@corefoundry-labs/forge-icons/icons/ChevronRight/",
+      "owner": "packages/ui/src/icons/ChevronRight/",
       "component": {
         "name": "ChevronRight",
-        "target": "@corefoundry-labs/forge-icons/icons/ChevronRight/ChevronRight.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ChevronRight/ChevronRight.tsx"]
+        "target": "packages/ui/src/icons/ChevronRight/ChevronRight.tsx",
+        "current": ["packages/ui/src/icons/ChevronRight/ChevronRight.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#ChevronRight",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#ChevronRight"]
+        "target": "packages/ui/src/index.ts#ChevronRight",
+        "current": ["packages/ui/src/index.ts#ChevronRight"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/ChevronRight/ChevronRight.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/ChevronRight/ChevronRight.module.css"]
+        "target": "packages/ui/src/icons/ChevronRight/ChevronRight.module.css",
+        "current": ["packages/ui/src/icons/ChevronRight/ChevronRight.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/ChevronRight/ChevronRight.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/ChevronRight/ChevronRight.test.tsx"]
+        "target": "packages/ui/src/icons/ChevronRight/ChevronRight.test.tsx",
+        "current": ["packages/ui/src/icons/ChevronRight/ChevronRight.test.tsx"]
       },
       "componentHost": {
         "id": "icon-chevron-right",
@@ -3981,28 +3926,28 @@
       "figmaNodeId": "237:908",
       "figmaName": "GripVertical",
       "sourceName": "Icon / GripVertical",
-      "owner": "@corefoundry-labs/forge-icons/icons/GripVertical/",
+      "owner": "packages/ui/",
       "component": {
         "name": "GripVertical",
-        "target": "@corefoundry-labs/forge-icons/icons/GripVertical/GripVertical.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/GripVertical/GripVertical.tsx"]
+        "target": "not internalized (GripVertical)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#GripVertical",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#GripVertical"]
+        "target": "not internalized (GripVertical)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/GripVertical/GripVertical.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/GripVertical/GripVertical.module.css"]
+        "target": "not internalized (GripVertical)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/GripVertical/GripVertical.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/GripVertical/GripVertical.test.tsx"]
+        "target": "not internalized (GripVertical)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-grip-vertical",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -4013,7 +3958,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -4023,7 +3968,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -4031,28 +3976,28 @@
       "figmaNodeId": "237:916",
       "figmaName": "Link",
       "sourceName": "Icon / Link",
-      "owner": "@corefoundry-labs/forge-icons/icons/Link/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Link",
-        "target": "@corefoundry-labs/forge-icons/icons/Link/Link.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Link/Link.tsx"]
+        "target": "not internalized (Link)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Link",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Link"]
+        "target": "not internalized (Link)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Link/Link.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Link/Link.module.css"]
+        "target": "not internalized (Link)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Link/Link.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Link/Link.test.tsx"]
+        "target": "not internalized (Link)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-link",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -4063,7 +4008,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -4073,7 +4018,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -4081,28 +4026,28 @@
       "figmaNodeId": "237:919",
       "figmaName": "Eye",
       "sourceName": "Icon / Eye",
-      "owner": "@corefoundry-labs/forge-icons/icons/Eye/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Eye",
-        "target": "@corefoundry-labs/forge-icons/icons/Eye/Eye.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Eye/Eye.tsx"]
+        "target": "not internalized (Eye)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Eye",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Eye"]
+        "target": "not internalized (Eye)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Eye/Eye.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Eye/Eye.module.css"]
+        "target": "not internalized (Eye)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Eye/Eye.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Eye/Eye.test.tsx"]
+        "target": "not internalized (Eye)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-eye",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -4113,7 +4058,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -4123,7 +4068,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -4131,28 +4076,28 @@
       "figmaNodeId": "237:923",
       "figmaName": "Layers",
       "sourceName": "Icon / Layers",
-      "owner": "@corefoundry-labs/forge-icons/icons/Layers/",
+      "owner": "packages/ui/",
       "component": {
         "name": "Layers",
-        "target": "@corefoundry-labs/forge-icons/icons/Layers/Layers.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Layers/Layers.tsx"]
+        "target": "not internalized (Layers)",
+        "current": []
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Layers",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Layers"]
+        "target": "not internalized (Layers)",
+        "current": []
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Layers/Layers.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Layers/Layers.module.css"]
+        "target": "not internalized (Layers)",
+        "current": []
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Layers/Layers.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Layers/Layers.test.tsx"]
+        "target": "not internalized (Layers)",
+        "current": []
       },
       "componentHost": {
         "id": "icon-layers",
-        "status": "AVAILABLE",
-        "source": "apps/web/src/app/component-gallery/ComponentGallery.tsx"
+        "status": "PLANNED",
+        "source": null
       },
       "variants": [
         {
@@ -4163,7 +4108,7 @@
         }
       ],
       "states": [],
-      "implementationStatus": "IMPLEMENTED",
+      "implementationStatus": "NOT_IMPLEMENTED",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED",
       "source": {
         "fileKey": "r10szKLgiIPVi2NBmbjTpm",
@@ -4173,7 +4118,7 @@
         "metadataReviewed": true,
         "designContextReviewed": false
       },
-      "implementationNotes": "Independently authored SVG path geometry with typed currentColor API and accessible decorative/title behavior. Redistribution rights for Figma assets were not assumed; human visual parity review remains pending.",
+      "implementationNotes": "Not internalized from CoreFoundry 1.3.0 (ADR-0005): the application does not use it.",
       "relatedImplementation": []
     },
     {
@@ -4181,23 +4126,23 @@
       "figmaNodeId": "237:926",
       "figmaName": "Settings",
       "sourceName": "Icon / Settings",
-      "owner": "@corefoundry-labs/forge-icons/icons/Settings/",
+      "owner": "packages/ui/src/icons/Settings/",
       "component": {
         "name": "Settings",
-        "target": "@corefoundry-labs/forge-icons/icons/Settings/Settings.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Settings/Settings.tsx"]
+        "target": "packages/ui/src/icons/Settings/Settings.tsx",
+        "current": ["packages/ui/src/icons/Settings/Settings.tsx"]
       },
       "publicApi": {
-        "target": "@corefoundry-labs/forge-icons#Settings",
-        "current": ["@corefoundry-labs/forge-icons/index.ts#Settings"]
+        "target": "packages/ui/src/index.ts#Settings",
+        "current": ["packages/ui/src/index.ts#Settings"]
       },
       "styles": {
-        "target": "@corefoundry-labs/forge-icons/icons/Settings/Settings.module.css",
-        "current": ["@corefoundry-labs/forge-icons/icons/Settings/Settings.module.css"]
+        "target": "packages/ui/src/icons/Settings/Settings.module.css",
+        "current": ["packages/ui/src/icons/Settings/Settings.module.css"]
       },
       "tests": {
-        "target": "@corefoundry-labs/forge-icons/icons/Settings/Settings.test.tsx",
-        "current": ["@corefoundry-labs/forge-icons/icons/Settings/Settings.test.tsx"]
+        "target": "packages/ui/src/icons/Settings/Settings.test.tsx",
+        "current": ["packages/ui/src/icons/Settings/Settings.test.tsx"]
       },
       "componentHost": {
         "id": "icon-settings",
@@ -6062,31 +6007,17 @@
   ],
   "codeOnlyComponents": [
     {
-      "name": "EmptyState",
-      "source": "@corefoundry-labs/forge-ui/components/feedback/EmptyState/EmptyState.tsx",
-      "publicApi": "@corefoundry-labs/forge-ui#EmptyState",
-      "relationship": "Related to StatePanel; not an additional canonical Figma row.",
+      "name": "PanelLeft",
+      "source": "packages/ui/src/icons/PanelLeft/PanelLeft.tsx",
+      "publicApi": "packages/ui/src/index.ts#PanelLeft",
+      "relationship": "Used by the application shell; not a canonical Figma row.",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED"
     },
     {
-      "name": "LoadingState",
-      "source": "@corefoundry-labs/forge-ui/components/feedback/LoadingState/LoadingState.tsx",
-      "publicApi": "@corefoundry-labs/forge-ui#LoadingState",
-      "relationship": "Related to StatePanel; not an additional canonical Figma row.",
-      "visualReviewStatus": "NOT_HUMAN_REVIEWED"
-    },
-    {
-      "name": "ErrorState",
-      "source": "@corefoundry-labs/forge-ui/components/feedback/ErrorState/ErrorState.tsx",
-      "publicApi": "@corefoundry-labs/forge-ui#ErrorState",
-      "relationship": "Related to StatePanel; not an additional canonical Figma row.",
-      "visualReviewStatus": "NOT_HUMAN_REVIEWED"
-    },
-    {
-      "name": "OrganizationEmptyState",
-      "source": "apps/web/src/features/organization/components/OrganizationEmptyState.tsx",
-      "publicApi": "apps/web/src/features/organization/index.ts#OrganizationEmptyState",
-      "relationship": "Closest reference is product screen 4:32; no exact page-20 master confirmed.",
+      "name": "PanelRight",
+      "source": "packages/ui/src/icons/PanelRight/PanelRight.tsx",
+      "publicApi": "packages/ui/src/index.ts#PanelRight",
+      "relationship": "Used by the application shell; not a canonical Figma row.",
       "visualReviewStatus": "NOT_HUMAN_REVIEWED"
     }
   ]

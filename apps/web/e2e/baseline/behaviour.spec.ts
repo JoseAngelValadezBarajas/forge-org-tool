@@ -7,7 +7,7 @@ test.use({ viewport: { width: 1024, height: 768 }, contextOptions: { reducedMoti
 test.beforeEach(async ({ page }, info) => {
   test.skip(info.project.name !== 'chromium-desktop', 'Sets its own viewports');
   await page.goto('/e2e/baseline/harness/behaviour.html');
-  await page.getByTestId('primary-default').waitFor();
+  await page.getByTestId('v1-control').waitFor();
   await page.evaluate(() => document.fonts.ready);
 });
 
@@ -53,13 +53,13 @@ test('FeedbackStateV2 follows scoped dynamic themes while V1 keeps its existing 
   page,
 }) => {
   const feedback = page.getByTestId('feedback-empty');
-  const button = page.getByTestId('primary-default');
+  const control = page.getByTestId('v1-control');
   const colors = async () => [
-    await css(button, 'background-color'),
-    await css(button, 'color'),
-    await css(button, 'border-top-color'),
+    await css(control, 'background-color'),
+    await css(control, 'color'),
+    await css(control, 'border-top-color'),
   ];
-  const originalButton = await colors();
+  const originalControl = await colors();
   expect(await css(feedback, 'background-color')).toBe(rgb(await css(feedback, '--cf-v2-surface')));
 
   for (const [mode, primary] of [
@@ -79,7 +79,7 @@ test('FeedbackStateV2 follows scoped dynamic themes while V1 keeps its existing 
       rgb(roles.warning),
     );
     expect(await css(spinner(page), 'border-top-color')).toBe(rgb(roles.primary));
-    expect(await colors()).toEqual(originalButton);
+    expect(await colors()).toEqual(originalControl);
   }
 });
 

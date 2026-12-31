@@ -123,7 +123,7 @@ function fixture() {
       component: { name: component, ...mapping(`${owner}${component}.tsx`) },
       publicApi: mapping(
         name === 'ButtonSize'
-          ? '@corefoundry-labs/forge-ui#ButtonProps.size'
+          ? '@forge-org/ui#ButtonProps.size'
           : `@corefoundry-labs/forge-ui#${component}`,
       ),
       styles: mapping(`${owner}${component}.module.css`),

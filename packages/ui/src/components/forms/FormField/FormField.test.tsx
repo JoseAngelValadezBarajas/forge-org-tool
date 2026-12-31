@@ -2,13 +2,11 @@ import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { describe, expect, it } from 'vitest';
 import { FormField } from './FormField';
-// TextInput (V1) does not move; the test composes the published one until F5.
-import { TextInput } from '@corefoundry-labs/forge-ui';
 describe('FormField', () => {
   it('links label, hint, and validation message to its control', () => {
     render(
       <FormField label="Workspace" hint="Shared name" error="Required">
-        <TextInput />
+        <input />
       </FormField>,
     );
     const input = screen.getByRole('textbox', { name: 'Workspace' });
@@ -20,7 +18,7 @@ describe('FormField', () => {
   it('propagates required and disabled to the native control', () => {
     const { container } = render(
       <FormField label="Feature title" required disabled>
-        <TextInput />
+        <input />
       </FormField>,
     );
 

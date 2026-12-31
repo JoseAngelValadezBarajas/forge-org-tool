@@ -1,4 +1,4 @@
-import { Card } from '@corefoundry-labs/forge-ui';
+import { CardV2 } from '@forge-org/ui';
 import styles from '../ComponentGallery.module.css';
 
 export function TokenPreview() {
@@ -19,7 +19,7 @@ export function TokenPreview() {
     'palette-info-700',
   ];
   return (
-    <Card>
+    <CardV2>
       <h4>Semantic theme tokens</h4>
       <div className={styles.tokenGrid} aria-label="Semantic token preview">
         {['bg', 'surface', 'surface-raised', 'text', 'accent', 'success', 'warning', 'danger'].map(
@@ -48,6 +48,6 @@ export function TokenPreview() {
           </div>
         ))}
       </div>
-    </Card>
+    </CardV2>
   );
 }

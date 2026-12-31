@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Button } from '@corefoundry-labs/forge-ui';
+import { ButtonV2 } from '@forge-org/ui';
 import { OrganizationEmptyState } from '../../../features/organization';
 import {
   CriterionItem,
@@ -75,7 +75,7 @@ export function renderProductPatternPreview(componentId: string): ReactNode | nu
       return (
         <div className={styles.previewStack}>
           <PageHeader title="Planning overview" eyebrow="FORGE / Preview workspace">
-            <Button variant="secondary">Create Epic</Button>
+            <ButtonV2 variant="secondary">Create Epic</ButtonV2>
           </PageHeader>
           <PageHeader
             title="Feature detail"
