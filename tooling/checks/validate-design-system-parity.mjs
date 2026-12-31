@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { DESIGN_SYSTEM_PACKAGES, isFrom } from './design-system-packages.mjs';
 
 // Frozen brief inventory: counts alone cannot detect substituted nodes.
 const canonical = {
@@ -129,7 +130,11 @@ export function validateParity(registry, { root = repositoryRoot } = {}) {
   const ids = new Set();
   const previews = new Set();
   const checkCurrentPath = (reference, label, expectedType = 'file') => {
-    if (reference.startsWith('@corefoundry-labs/') || /^https?:\/\//.test(reference)) return;
+    if (
+      isFrom(reference.split('#', 1)[0], DESIGN_SYSTEM_PACKAGES) ||
+      /^https?:\/\//.test(reference)
+    )
+      return;
     const path = reference.split('#', 1)[0];
     const absolutePath = resolve(root, path);
     const pathFromRoot = relative(root, absolutePath);

@@ -8,6 +8,8 @@ on:
       - 'apps/web/src/**'
       - 'apps/web/index.html'
       - 'packages/api-client/**'
+      - 'packages/ui/**'
+      - 'packages/tokens/**'
       - 'package.json'
       - 'package-lock.json'
   workflow_dispatch:

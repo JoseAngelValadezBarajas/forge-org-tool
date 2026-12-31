@@ -18,3 +18,10 @@
 
 - Menu items are plain `menuitem`s; the active workspace/provider is exposed as an "(active)" suffix in the accessible name instead of `aria-checked`.
 - Visual parity with Figma is not claimed (AGENTS.md rule 2); the migration is reviewed by Chromium screenshots.
+
+## Amendment 2026-12-30
+
+[ADR-0005](0005-internalize-design-system.md) supersedes where the components come from. The V2 components and Theme Engine V2 remain mandatory.
+
+- The consumed version is 1.3.0, not the 1.1.0 stated above.
+- 1.3.0 added `FormFieldV2` and `TextareaV2`. Files that still use `FormField` or `Textarea` are listed as debt in `tooling/checks/forge-v2-usage.mjs`; the list only shrinks.

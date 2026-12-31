@@ -59,3 +59,18 @@ test('cross-feature index is an explicit public surface', () => {
 test('current repository is compliant', () => {
   assert.deepEqual(checkRepo(), []);
 });
+test('the local design system packages keep the same boundaries as the published ones', () => {
+  const app = 'apps/web/src/features/planning/components/X.tsx';
+  const ui = 'packages/ui/src/components/X.tsx';
+  for (const [file, source] of [
+    [app, "import { X } from '@forge-org/ui/src/X';"],
+    [app, "import { X } from '../../../../../../packages/ui/src/X';"],
+    ['packages/api-client/src/x.ts', "import { X } from '@forge-org/ui';"],
+    [ui, "import { X } from '@forge-org/api-client';"],
+    [ui, "import { X } from 'react-router-dom';"],
+    [ui, "import { X } from '@tauri-apps/api';"],
+    [ui, "import { X } from '../../../../apps/web/src/app/App';"],
+  ])
+    assert.equal(issuesFor(file, source).length, 1, source);
+  assert.equal(issuesFor(ui, "import { X } from '@forge-org/tokens/theme-v2';").length, 0);
+});

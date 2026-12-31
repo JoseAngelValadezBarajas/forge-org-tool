@@ -15,11 +15,14 @@ test('root postinstall builds only the local API workspace after install', () =>
   });
 
   assert.equal(rootPackage.scripts.postinstall, 'npm run build:packages');
+  // One sequential build per local package, so a new workspace cannot be left unbuilt.
   assert.equal(
     rootPackage.scripts['build:packages'],
-    'npm run build --workspace=@forge-org/api-client',
+    workspaces
+      .filter((workspace) => workspace.name !== '@forge-org/web')
+      .map((workspace) => `npm run build --workspace=${workspace.name}`)
+      .join(' && '),
   );
-  assert.deepEqual(rootPackage.workspaces, ['apps/web', 'packages/api-client']);
   for (const workspace of workspaces)
     assert.notEqual(
       workspace.scripts?.prepare,
