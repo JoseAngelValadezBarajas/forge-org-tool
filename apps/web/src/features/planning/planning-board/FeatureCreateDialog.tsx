@@ -1,11 +1,5 @@
-import {
-  ButtonV2,
-  DialogV2,
-  FormField,
-  SelectV2,
-  TextInputV2,
-  Textarea,
-} from '@corefoundry-labs/forge-ui';
+import { DialogV2, FormField, SelectV2, TextInputV2, Textarea } from '@corefoundry-labs/forge-ui';
+import { ButtonV2 } from '@forge-org/ui';
 import styles from '../PlanningPage.module.css';
 import { PriorityOptions } from '../components';
 import type { PlanningModel } from './model';

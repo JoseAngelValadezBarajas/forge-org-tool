@@ -1,14 +1,6 @@
 import { Link } from 'react-router-dom';
-import {
-  AlertV2,
-  BadgeV2,
-  ButtonV2,
-  CardV2,
-  FilePicker,
-  FormField,
-  SectionHeader,
-  Textarea,
-} from '@corefoundry-labs/forge-ui';
+import { FilePicker, FormField, SectionHeader, Textarea } from '@corefoundry-labs/forge-ui';
+import { AlertV2, BadgeV2, ButtonV2, CardV2 } from '@forge-org/ui';
 import styles from './TransferPage.module.css';
 import { useTransferPage } from './useTransferPage';
 

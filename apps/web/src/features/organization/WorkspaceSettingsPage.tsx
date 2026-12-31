@@ -1,15 +1,6 @@
 import { Link } from 'react-router-dom';
-import {
-  AlertV2,
-  BadgeV2,
-  ButtonV2,
-  CardV2,
-  DialogV2,
-  FeedbackStateV2,
-  FormField,
-  TextInputV2,
-  Textarea,
-} from '@corefoundry-labs/forge-ui';
+import { DialogV2, FormField, TextInputV2, Textarea } from '@corefoundry-labs/forge-ui';
+import { AlertV2, BadgeV2, ButtonV2, CardV2, FeedbackStateV2 } from '@forge-org/ui';
 import styles from './WorkspaceSettingsPage.module.css';
 import { useWorkspaceSettingsController } from './useWorkspaceSettingsController';
 

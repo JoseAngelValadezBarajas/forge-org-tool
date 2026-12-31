@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ButtonV2, SearchField } from '@corefoundry-labs/forge-ui';
+import { SearchField } from '@corefoundry-labs/forge-ui';
+import { ButtonV2 } from '@forge-org/ui';
 import styles from './CommandPalette.module.css';
 export interface PaletteCommand {
   id: string;

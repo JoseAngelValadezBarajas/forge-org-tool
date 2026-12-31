@@ -1,4 +1,5 @@
-import { ButtonV2, DialogV2, SelectV2, TextInputV2, Textarea } from '@corefoundry-labs/forge-ui';
+import { DialogV2, SelectV2, TextInputV2, Textarea } from '@corefoundry-labs/forge-ui';
+import { ButtonV2 } from '@forge-org/ui';
 import type { Feature } from '@forge-org/api-client';
 import { PriorityOptions } from '../components';
 import styles from '../FeatureDetailPage.module.css';

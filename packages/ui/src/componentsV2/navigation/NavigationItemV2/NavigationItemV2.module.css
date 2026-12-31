@@ -1,0 +1,135 @@
+.root {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--cf-v2-navigation-item-gap);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--cf-v2-navigation-item-radius);
+  background: transparent;
+  color: var(--cf-v2-on-surface);
+  font-family: inherit;
+  font-size: var(--cf-v2-navigation-item-label-font-size);
+  font-weight: var(--cf-v2-navigation-item-font-weight);
+  line-height: 1.25;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--cf-v2-navigation-item-transition-duration) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root[data-orientation='horizontal'] {
+  width: 100%;
+  min-height: var(--cf-v2-navigation-item-height-horizontal);
+  padding-block: 0;
+  padding-inline: var(--cf-v2-navigation-item-padding-inline);
+}
+
+.root[data-orientation='vertical'] {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--cf-v2-navigation-item-gap-vertical);
+  /* In a grid cell narrower than the minimum (five items at 320 px) the item shrinks to its cell. */
+  min-width: min(var(--cf-v2-navigation-item-min-width-vertical), 100%);
+  min-height: var(--cf-v2-navigation-item-min-height-vertical);
+  padding-block: var(--cf-v2-navigation-item-padding-block-vertical);
+  padding-inline: var(--cf-v2-navigation-item-padding-inline-vertical);
+  font-size: var(--cf-v2-navigation-item-label-font-size-vertical);
+  text-align: center;
+}
+
+@media (pointer: coarse) {
+  .root[data-orientation='horizontal'] {
+    min-height: var(--cf-v2-navigation-item-touch-target);
+  }
+}
+
+.root:hover:not([data-disabled]) {
+  background: var(--cf-v2-surface-container-hover);
+}
+
+.root:active:not([data-disabled]) {
+  background: var(--cf-v2-surface-container-pressed);
+}
+
+.root[data-active] {
+  background: var(--cf-v2-primary-container);
+  color: var(--cf-v2-on-primary-container);
+}
+
+.root[data-active]:hover:not([data-disabled]),
+.root[data-active]:active:not([data-disabled]) {
+  background: var(--cf-v2-primary-container);
+}
+
+.root:focus-visible {
+  outline: var(--cf-v2-navigation-item-focus-width) solid var(--cf-v2-focus-ring);
+  outline-offset: calc(-1 * var(--cf-v2-navigation-item-focus-width));
+}
+
+.root[data-disabled] {
+  color: var(--cf-v2-on-surface-variant);
+  opacity: var(--cf-v2-navigation-item-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--cf-v2-navigation-item-icon-size);
+  height: var(--cf-v2-navigation-item-icon-size);
+  font-size: var(--cf-v2-navigation-item-icon-size);
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.root[data-orientation='vertical'] .label {
+  /* Prefer a hyphenation point over a break in the middle of a word (needs a lang attribute). */
+  hyphens: auto;
+}
+
+.root[data-orientation='horizontal'] .label {
+  flex: 1 1 auto;
+}
+
+.trailing {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: var(--cf-v2-navigation-item-meta-font-size);
+  font-weight: 400;
+}
+
+@media (forced-colors: active) {
+  .root[data-active] {
+    outline: var(--cf-v2-navigation-item-focus-width) solid Highlight;
+    outline-offset: calc(-1 * var(--cf-v2-navigation-item-focus-width));
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .root[data-disabled] {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

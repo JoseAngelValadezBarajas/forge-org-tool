@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { ThemeScope } from '@corefoundry-labs/forge-ui';
+import { ThemeScope } from '@forge-org/ui';
 import { useTheme } from '../../../theme';
 import { navigationTheme } from '../../navigationTheme';
 

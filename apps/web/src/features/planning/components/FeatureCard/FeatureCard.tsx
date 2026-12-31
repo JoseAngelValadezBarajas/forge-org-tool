@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { BadgeV2, CardV2 } from '@corefoundry-labs/forge-ui';
+import { BadgeV2, CardV2 } from '@forge-org/ui';
 import type { Feature } from '@forge-org/api-client';
 import { Link } from 'react-router-dom';
 import styles from './FeatureCard.module.css';

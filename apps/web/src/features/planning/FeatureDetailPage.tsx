@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { AlertV2, ButtonV2, CardV2, SelectV2 } from '@corefoundry-labs/forge-ui';
+import { SelectV2 } from '@corefoundry-labs/forge-ui';
+import { AlertV2, ButtonV2, CardV2 } from '@forge-org/ui';
 import { FigmaIcon } from '../../design/figmaIcons';
 import { PLANNING_COLUMN_STATUSES } from './components/KanbanColumn/KanbanColumn';
 import { PriorityOptions, StatusOptions } from './components';

@@ -12,7 +12,9 @@ const withoutStylesheet = new Set(['components/layout/ThemeScope']);
 function exportedComponents(uiDist) {
   const publicEntry = readFileSync(path.join(uiDist, 'index.d.ts'), 'utf8');
   return Array.from(
-    publicEntry.matchAll(/from ['"]\.\/((?:components|icons)\/[^'"]+?)(?:\/index\.js)?['"]/g),
+    publicEntry.matchAll(
+      /from ['"]\.\/((?:components|componentsV2|icons)\/[^'"]+?)(?:\/index\.js)?['"]/g,
+    ),
     ([, componentPath]) => componentPath,
   );
 }

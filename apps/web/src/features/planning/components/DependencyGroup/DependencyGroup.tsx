@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CardV2 } from '@corefoundry-labs/forge-ui';
+import { CardV2 } from '@forge-org/ui';
 import styles from './DependencyGroup.module.css';
 
 export type DependencyGroupState = 'Blocked' | 'Clear' | 'Archived';
